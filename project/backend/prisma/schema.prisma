@@ -1,0 +1,347 @@
+// Prisma Schema for ReqQuality (SE121 Capstone Project 1)
+// Designed in Sprint 2 by Nguyen Le Duc Huy (24520680) & Tran Huu Quoc Huong (24520644)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum ProjectRole {
+  PROJECT_MANAGER
+  DEVELOPER
+  TESTER
+}
+
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum RequirementType {
+  FUNCTIONAL
+  NON_FUNCTIONAL
+  USER_STORY
+}
+
+enum RequirementPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum RequirementStatus {
+  DRAFT
+  UNDER_REVIEW
+  APPROVED
+  IN_DEVELOPMENT
+  VERIFIED
+  DEPRECATED
+}
+
+enum TestPlanStatus {
+  PLANNING
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum TestPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum TestCaseStatus {
+  DRAFT
+  READY
+  DEPRECATED
+}
+
+enum ExecutionStatus {
+  PASSED
+  FAILED
+  BLOCKED
+  SKIPPED
+}
+
+enum DefectSeverity {
+  BLOCKER
+  CRITICAL
+  MAJOR
+  MINOR
+  TRIVIAL
+}
+
+enum DefectPriority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum DefectStatus {
+  NEW
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  RETEST
+  CLOSED
+  REOPENED
+  REJECTED
+}
+
+enum LinkType {
+  COVERS
+  VERIFIES
+  DEFECT_OF
+}
+
+enum LinkStatus {
+  VALID
+  NEEDS_REVIEW
+  BROKEN
+}
+
+// ==========================================
+// MODELS
+// ==========================================
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  fullName     String   @map("full_name")
+  avatarUrl    String?  @map("avatar_url")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  ownedProjects       Project[]            @relation("ProjectOwner")
+  projectMembers      ProjectMember[]
+  createdRequirements Requirement[]        @relation("RequirementCreator")
+  assignedRequirements Requirement[]       @relation("RequirementAssignee")
+  modifiedVersions    RequirementVersion[] @relation("VersionModifier")
+  leadTestPlans       TestPlan[]           @relation("TestPlanLead")
+  authoredTestCases   TestCase[]           @relation("TestCaseAuthor")
+  testExecutions      TestExecution[]      @relation("ExecutionTester")
+  reportedDefects     Defect[]             @relation("DefectReporter")
+  assignedDefects     Defect[]             @relation("DefectAssignee")
+
+  @@map("users")
+}
+
+model Project {
+  id          String        @id @default(uuid())
+  key         String        @unique
+  name        String
+  description String?       @db.Text
+  status      ProjectStatus @default(ACTIVE)
+  startDate   DateTime?     @map("start_date") @db.Date
+  targetDate  DateTime?     @map("target_date") @db.Date
+  ownerId     String        @map("owner_id")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  owner             User               @relation("ProjectOwner", fields: [ownerId], references: [id])
+  members           ProjectMember[]
+  requirements      Requirement[]
+  testPlans         TestPlan[]
+  testCases         TestCase[]
+  defects           Defect[]
+  traceabilityLinks TraceabilityLink[]
+
+  @@map("projects")
+}
+
+model ProjectMember {
+  id        String      @id @default(uuid())
+  projectId String      @map("project_id")
+  userId    String      @map("user_id")
+  role      ProjectRole
+  joinedAt  DateTime    @default(now()) @map("joined_at")
+
+  // Relations
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId])
+  @@map("project_members")
+}
+
+model Requirement {
+  id             String              @id @default(uuid())
+  reqCode        String              @map("req_code")
+  projectId      String              @map("project_id")
+  title          String
+  description    String              @db.Text
+  type           RequirementType     @default(FUNCTIONAL)
+  priority       RequirementPriority @default(MEDIUM)
+  status         RequirementStatus   @default(DRAFT)
+  currentVersion String              @default("v1.0") @map("current_version")
+  storyPoints    Int?                @default(0) @map("story_points")
+  createdById    String              @map("created_by_id")
+  assignedToId   String?             @map("assigned_to_id")
+  createdAt      DateTime            @default(now()) @map("created_at")
+  updatedAt      DateTime            @updatedAt @map("updated_at")
+
+  // Relations
+  project           Project              @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdBy         User                 @relation("RequirementCreator", fields: [createdById], references: [id])
+  assignedTo        User?                @relation("RequirementAssignee", fields: [assignedToId], references: [id])
+  versions          RequirementVersion[]
+  traceabilityLinks TraceabilityLink[]
+
+  @@unique([projectId, reqCode])
+  @@index([projectId, status])
+  @@map("requirements")
+}
+
+model RequirementVersion {
+  id            String              @id @default(uuid())
+  requirementId String              @map("requirement_id")
+  versionNumber String              @map("version_number")
+  title         String
+  description   String              @db.Text
+  type          RequirementType
+  priority      RequirementPriority
+  changeReason  String?             @map("change_reason") @db.Text
+  modifiedById  String              @map("modified_by_id")
+  createdAt     DateTime            @default(now()) @map("created_at")
+
+  // Relations
+  requirement Requirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  modifiedBy  User        @relation("VersionModifier", fields: [modifiedById], references: [id])
+
+  @@unique([requirementId, versionNumber])
+  @@map("requirement_versions")
+}
+
+model TestPlan {
+  id           String         @id @default(uuid())
+  planCode     String         @map("plan_code")
+  projectId    String         @map("project_id")
+  title        String
+  description  String?        @db.Text
+  status       TestPlanStatus @default(ACTIVE)
+  startDate    DateTime?      @map("start_date") @db.Date
+  endDate      DateTime?      @map("end_date") @db.Date
+  leadTesterId String         @map("lead_tester_id")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  // Relations
+  project    Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  leadTester User       @relation("TestPlanLead", fields: [leadTesterId], references: [id])
+  testCases  TestCase[]
+
+  @@unique([projectId, planCode])
+  @@map("test_plans")
+}
+
+model TestCase {
+  id             String         @id @default(uuid())
+  testCode       String         @map("test_code")
+  projectId      String         @map("project_id")
+  testPlanId     String?        @map("test_plan_id")
+  title          String
+  preconditions  String?        @db.Text
+  testSteps      Json           @default("[]") @map("test_steps")
+  expectedResult String         @map("expected_result") @db.Text
+  priority       TestPriority   @default(MEDIUM)
+  status         TestCaseStatus @default(READY)
+  needsReview    Boolean        @default(false) @map("needs_review")
+  authorId       String         @map("author_id")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  // Relations
+  project           Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  testPlan          TestPlan?          @relation(fields: [testPlanId], references: [id], onDelete: SetNull)
+  author            User               @relation("TestCaseAuthor", fields: [authorId], references: [id])
+  executions        TestExecution[]
+  traceabilityLinks TraceabilityLink[]
+
+  @@unique([projectId, testCode])
+  @@map("test_cases")
+}
+
+model TestExecution {
+  id             String          @id @default(uuid())
+  testCaseId     String          @map("test_case_id")
+  executedById   String          @map("executed_by_id")
+  status         ExecutionStatus
+  actualResult   String?         @map("actual_result") @db.Text
+  executionNotes String?         @map("execution_notes") @db.Text
+  durationMs     Int?            @default(0) @map("duration_ms")
+  executedAt     DateTime        @default(now()) @map("executed_at")
+
+  // Relations
+  testCase   TestCase @relation(fields: [testCaseId], references: [id], onDelete: Cascade)
+  executedBy User     @relation("ExecutionTester", fields: [executedById], references: [id])
+  defects    Defect[]
+
+  @@map("test_executions")
+}
+
+model Defect {
+  id                String         @id @default(uuid())
+  defectCode        String         @map("defect_code")
+  projectId         String         @map("project_id")
+  testExecutionId   String?        @map("test_execution_id")
+  title             String
+  description       String         @db.Text
+  stepsToReproduce  String         @map("steps_to_reproduce") @db.Text
+  severity          DefectSeverity @default(MAJOR)
+  priority          DefectPriority @default(MEDIUM)
+  status            DefectStatus   @default(NEW)
+  reporterId        String         @map("reporter_id")
+  assigneeId        String?        @map("assignee_id")
+  resolutionNotes   String?        @map("resolution_notes") @db.Text
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+  closedAt          DateTime?      @map("closed_at")
+
+  // Relations
+  project           Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  testExecution     TestExecution?     @relation(fields: [testExecutionId], references: [id], onDelete: SetNull)
+  reporter          User               @relation("DefectReporter", fields: [reporterId], references: [id])
+  assignee          User?              @relation("DefectAssignee", fields: [assigneeId], references: [id])
+  traceabilityLinks TraceabilityLink[]
+
+  @@unique([projectId, defectCode])
+  @@map("defects")
+}
+
+model TraceabilityLink {
+  id            String     @id @default(uuid())
+  projectId     String     @map("project_id")
+  requirementId String     @map("requirement_id")
+  testCaseId    String     @map("test_case_id")
+  defectId      String?    @map("defect_id")
+  linkType      LinkType   @default(COVERS) @map("link_type")
+  status        LinkStatus @default(VALID)
+  createdAt     DateTime   @default(now()) @map("created_at")
+  updatedAt     DateTime   @updatedAt @map("updated_at")
+
+  // Relations
+  project     Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requirement Requirement @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+  testCase    TestCase    @relation(fields: [testCaseId], references: [id], onDelete: Cascade)
+  defect      Defect?     @relation(fields: [defectId], references: [id], onDelete: SetNull)
+
+  @@index([requirementId])
+  @@index([testCaseId])
+  @@index([defectId])
+  @@map("traceability_links")
+}
