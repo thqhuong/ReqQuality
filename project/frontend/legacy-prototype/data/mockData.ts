@@ -10,6 +10,7 @@ export interface Requirement {
   code: string;
   title: string;
   description: string;
+  acceptanceCriteria?: string;
   type: 'FUNCTIONAL' | 'NON_FUNCTIONAL' | 'USER_STORY';
   priority: 'HIGH' | 'MEDIUM' | 'LOW';
   status: 'DRAFT' | 'UNDER_REVIEW' | 'APPROVED' | 'IN_DEVELOPMENT' | 'VERIFIED' | 'DEPRECATED';
@@ -21,6 +22,7 @@ export interface Requirement {
     version: string;
     title: string;
     description: string;
+    acceptanceCriteria?: string;
     changeReason: string;
     modifiedBy: string;
     date: string;
@@ -78,6 +80,7 @@ export const INITIAL_REQUIREMENTS: Requirement[] = [
     code: 'ECOMM-REQ-001',
     title: 'Xác thực người dùng bằng JWT Token bảo mật',
     description: 'Hệ thống cho phép đăng nhập qua API bằng email/password, cấp JWT Access Token (1h) và Refresh Token (7d). Phân quyền vai trò RBAC.',
+    acceptanceCriteria: '• Given email và mật khẩu chính xác, When gửi POST /auth/login, Then trả về HTTP 200 kèm JWT token\n• Khóa tài khoản tạm thời 15 phút nếu nhập sai quá 5 lần\n• Token hết hạn trả về HTTP 401 Unauthorized',
     type: 'FUNCTIONAL',
     priority: 'HIGH',
     status: 'APPROVED',
@@ -90,6 +93,7 @@ export const INITIAL_REQUIREMENTS: Requirement[] = [
         version: 'v1.0',
         title: 'Đăng nhập cơ bản bằng session cookie',
         description: 'Đăng nhập bằng session lưu trên bộ nhớ server.',
+        acceptanceCriteria: '• Lưu session trên Redis server\n• Cookie hết hạn sau 24h',
         changeReason: 'Chuyển sang kiến trúc Stateless JWT Token theo chuẩn bảo mật ISO 25010.',
         modifiedBy: 'Trần Hữu Quốc Hướng',
         date: '2026-09-18',
@@ -101,6 +105,7 @@ export const INITIAL_REQUIREMENTS: Requirement[] = [
     code: 'ECOMM-REQ-002',
     title: 'Thêm sản phẩm vào giỏ hàng & kiểm tra tồn kho thời gian thực',
     description: 'Người dùng có thể chọn số lượng và thêm vào giỏ. Hệ thống phải kiểm tra số lượng tồn kho theo thời gian thực và không cho phép mua vượt quá số lượng.',
+    acceptanceCriteria: '• Chỉ cho phép thêm sản phẩm có số lượng tồn kho > 0\n• Từ chối và hiển thị thông báo nếu số lượng mua > tồn kho\n• Giỏ hàng cập nhật số lượng và thành tiền ngay lập tức',
     type: 'FUNCTIONAL',
     priority: 'HIGH',
     status: 'IN_DEVELOPMENT',
@@ -114,6 +119,7 @@ export const INITIAL_REQUIREMENTS: Requirement[] = [
     code: 'ECOMM-REQ-003',
     title: 'Áp dụng mã khuyến mãi giảm giá đơn hàng',
     description: 'Cho phép áp dụng voucher giảm giá phần trăm hoặc tiền mặt, kiểm tra điều kiện giá trị đơn hàng tối thiểu và hạn sử dụng voucher.',
+    acceptanceCriteria: '• Mã giảm giá phải còn hạn sử dụng và chưa vượt quá số lượt dùng\n• Đơn hàng đạt giá trị tối thiểu mới được áp dụng\n• Không cho phép cộng dồn 2 mã giảm giá trên cùng 1 đơn hàng',
     type: 'FUNCTIONAL',
     priority: 'MEDIUM',
     status: 'UNDER_REVIEW',
@@ -126,6 +132,7 @@ export const INITIAL_REQUIREMENTS: Requirement[] = [
     code: 'ECOMM-REQ-004',
     title: 'Thời gian đáp ứng của API sản phẩm dưới 200ms (Hiệu năng)',
     description: 'Thời gian phản hồi trung bình của API GET /api/v1/products phải nhỏ hơn 200ms khi chịu tải 50 requests đồng thời theo chuẩn ISO 25010.',
+    acceptanceCriteria: '• P95 Latency < 200ms với 50 concurrent requests\n• Error rate < 0.1% trong 10 phút kiểm thử tải',
     type: 'NON_FUNCTIONAL',
     priority: 'HIGH',
     status: 'APPROVED',
