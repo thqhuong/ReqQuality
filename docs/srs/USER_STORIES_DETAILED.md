@@ -1,262 +1,248 @@
-# ĐẶC TẢ CHI TIẾT USER STORIES & TIÊU CHÍ NGHIỆM THU (DETAILED USER STORIES & ACCEPTANCE CRITERIA)
+# Đặc tả User Story và tiêu chí nghiệm thu ReqQuality
 
-> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM  
-> **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)  
-> **Người thực hiện**: **Trần Hữu Quốc Hướng** (MSSV: `24520644` - Trưởng nhóm)  
-> **Sprint phụ trách**: Sprint 2 (21/09/2026 - 04/10/2026)  
-> **Mã tài liệu**: `DOC-SRS-02` | Phiên bản: `v1.0`
+> Mã tài liệu: DOC-SRS-02 · Phiên bản: 2.0 · Ngày rà soát: 10/10/2026.
+> Sprint 2: 28/09–11/10/2026 · Nhóm 05: Quốc Hướng (trưởng nhóm), Đức Huy.
+> **Trạng thái: Bản phân tích đã được AI rà soát, chờ hai thành viên xác nhận.**
 
----
+| Kiểm soát tài liệu | Nội dung |
+| --- | --- |
+| Phụ trách yêu cầu | Trần Hữu Quốc Hướng; phần kiểm thử/lỗi do Nguyễn Lê Đức Huy phối hợp |
+| Review của nhóm | Quốc Hướng: chờ xác nhận; Đức Huy: chờ xác nhận |
+| Nguồn phạm vi | [Noi Dung.md](../../Noi%20Dung.md) |
+| Nguồn quy tắc | [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md), [IMPLEMENTATION_MODEL.md](../architecture/IMPLEMENTATION_MODEL.md), [IMPLEMENTED_API.md](../architecture/IMPLEMENTED_API.md), [schema.prisma](../../project/backend/prisma/schema.prisma) và controller/service hiện có |
+| Lịch sử | Bản trước rà soát giữ tại [bản lưu 10/10](../archive/sprint2-pre-review-20261010/srs/USER_STORIES_DETAILED.md) |
+| Giới hạn | AC là kết quả mong đợi để kiểm tra; đọc mã tĩnh không xác nhận runtime, UAT, GVHD duyệt hay hai thành viên đã hoàn thành trước đây |
 
-## 1. Quy chuẩn Đặc tả User Story
+## 1. Quy tắc dùng chung
 
-Mỗi User Story trong hệ thống ReqQuality được biên soạn chi tiết theo cấu trúc:
-1. **User Story ID & Title**: Định danh duy nhất theo cú pháp `US-<Number>`.
-2. **Thuộc Epic**: Định danh Epic cha.
-3. **Vai trò (Actor)**: `Project Manager`, `Developer`, `Tester`, hoặc `All`.
-4. **Mô tả cốt lõi**: `Là một... tôi muốn... để...` (As a... I want to... So that...).
-5. **Độ phức tạp (Story Points)**: Fibonacci ($1, 2, 3, 5, 8$).
-6. **Mức độ ưu tiên (MoSCoW)**: `Must Have`, `Should Have`, `Could Have`.
-7. **Quy tắc Nghiệp vụ (Business Rules)**: Các ràng buộc logic hệ thống phải tuân thủ.
-8. **Tiêu chí Nghiệm thu (Acceptance Criteria - Gherkin Format)**: Kịch bản BDD cụ thể (`Given - When - Then`).
+Mỗi Story giữ ID của [Product Backlog](PRODUCT_BACKLOG.md), có actor, giá trị nghiệp vụ, quy tắc và AC Given–When–Then. Story point và ưu tiên là ước lượng nội bộ, không phải phần trăm tiến độ.
 
----
+1. JWT xác định người dùng; vai trò lấy từ ProjectMember theo từng dự án. Tất cả ID tham chiếu phải thuộc đúng dự án và người dùng phải có membership. UI ẩn nút không thay thế kiểm tra ở API.
+2. Requirement có ID ổn định. Mỗi lần lưu nội dung tạo RequirementVersion mới theo thứ tự v1, v2, v3…; working head và approved baseline được phân biệt. Không dùng major/minor trong hợp đồng hiện tại.
+3. Snapshot giữ title, description, acceptanceCriteria, type, priority, storyPoints, lý do và người sửa. Nội dung cũ không bị ghi đè; submit/approve cập nhật metadata review của snapshot.
+4. Chỉ phê duyệt baseline mới làm liên kết cũ NEEDS_REVIEW. Lưu nháp giữ baseline và bằng chứng kiểm thử của baseline cũ.
+5. RequirementTestCase là quan hệ nhiều–nhiều, duy nhất theo cặp Requirement–TestCase, lưu reviewedVersionId; không chứa defectId. TestPlanCase cho phép một test ở nhiều kế hoạch.
+6. Review liên kết và chạy test là hai việc độc lập. Execution lưu revision/nội dung test và toàn bộ tập version yêu cầu đang hoạt động; PASS cũ không xác minh cấu hình mới. Sửa test, archive yêu cầu/test hoặc thay tập liên kết cũng có thể làm bằng chứng cũ không còn hiện hành dù không duyệt baseline mới.
+7. Lỗi từ FAILED giữ execution nguồn; lỗi thủ công giữ phiên bản yêu cầu. Một execution có thể sinh nhiều lỗi; lỗi thủ công không làm tăng coverage.
+8. Archive/deprecate giữ lịch sử. Khi dự án ARCHIVED, chặn ghi requirement, plan/case/link/execution/defect và membership; PM vẫn có thể quản trị metadata/trạng thái project, thành viên vẫn đánh dấu thông báo của mình đã đọc. Các mutation có expectedRevision trả 409 khi dữ liệu đã đổi.
+9. DRAFT/UNDER_REVIEW/APPROVED là trạng thái review của snapshot. VERIFIED của ma trận là kết quả tổng hợp kiểm thử, không phải lệnh đổi Requirement.status. IN_DEVELOPMENT/VERIFIED còn có trong enum nhưng chưa có luồng API đổi tiến độ; xem mục 5.
 
-## 2. Danh mục Chi tiết Các User Stories
+## 2. Ma trận vai trò
 
-### EPIC-01: Quản lý Dự án & Phân quyền Thành viên (Project & Member Management)
+| Hành động trong dự án đã tham gia | PM | Developer | Tester |
+| --- | --- | --- | --- |
+| Xem dự án, thành viên, yêu cầu, test, execution, lỗi, ma trận, dashboard; export | Có | Có | Có |
+| Quản lý dự án/thành viên | Có | Không | Không |
+| Tạo yêu cầu; sửa working head DRAFT; gửi duyệt | Có | Có | Không |
+| Tạo nháp mới khi working head đã gửi/đã duyệt; duyệt baseline; archive yêu cầu | Có | Không | Không |
+| Tạo/sửa/archive Test Plan và Test Case; link/unlink/review | Không | Không | Có |
+| Chạy test; tạo lỗi; chọn test xác minh; retest đóng/mở lại lỗi | Không | Không | Có |
+| Phân công/phân công lại hoặc từ chối lỗi | Có | Không | Không |
+| Bắt đầu/resolve lỗi được giao | Không | Có | Không |
+| Xem/đánh dấu đã đọc thông báo của mình | Có | Có | Có |
 
-#### US-01: Đăng nhập & Xác thực Danh tính (Authentication with JWT)
-- **Actor**: All Users
-- **Story Points**: 3 | **Priority**: Must Have
-- **Phụ trách**: Nguyễn Lê Đức Huy
-- **Mô tả**:
-  - *Là một* người dùng hệ thống,
-  - *Tôi muốn* đăng nhập bằng email và mật khẩu được mã hóa an toàn,
-  - *Để* truy cập vào không gian làm việc và thực hiện các quyền hạn được phân bổ trong dự án.
-- **Quy tắc nghiệp vụ**:
-  - Mật khẩu phải có độ dài tối thiểu 8 ký tự, bao gồm chữ hoa, chữ thường và chữ số.
-  - Sau khi đăng nhập thành công, hệ thống cấp một cặp `accessToken` (thời hạn 1 giờ) và `refreshToken` (thời hạn 7 ngày).
-  - Khóa tài khoản tạm thời 15 phút nếu nhập sai mật khẩu quá 5 lần liên tiếp.
-- **Tiêu chí nghiệm thu (Acceptance Criteria)**:
-  ```gherkin
-  Scenario: Đăng nhập thành công với thông tin chính xác
-    Given Người dùng đã có tài khoản kích hoạt trên hệ thống với email "huong@uit.edu.vn"
-    When Người dùng nhập email "huong@uit.edu.vn" và mật khẩu chính xác
-      And Nhấn nút "Sign In"
-    Then Hệ thống trả về mã HTTP 200 kèm JWT access token
-      And Điều hướng người dùng đến trang "Dashboard Dự Án"
-      And Lưu trữ phiên đăng nhập an toàn trong HttpOnly Cookie hoặc Auth Header
+Tài khoản đã xác thực có thể tạo dự án mới và trở thành PM trong dự án đó; không cần có vai trò PM toàn cục.
 
-  Scenario: Đăng nhập thất bại do sai mật khẩu
-    Given Người dùng đã đăng ký tài khoản
-    When Người dùng nhập sai mật khẩu và nhấn "Sign In"
-    Then Hệ thống trả về mã HTTP 401 Unauthorized
-      And Hiển thị thông báo lỗi "Email hoặc mật khẩu không chính xác"
-      And Không cấp JWT token
-  ```
+## 3. Danh mục 25 Story
 
----
+### EPIC-01 — Dự án và thành viên
 
-#### US-02: Tạo mới & Quản lý Thông tin Dự án
-- **Actor**: Project Manager (PM)
-- **Story Points**: 3 | **Priority**: Must Have
-- **Phụ trách**: Trần Hữu Quốc Hướng
-- **Mô tả**:
-  - *Là một* Project Manager,
-  - *Tôi muốn* tạo một dự án mới kèm mã nhận diện (Project Key),
-  - *Để* tổ chức các hiện vật yêu cầu, ca kiểm thử và báo cáo lỗi riêng biệt cho dự án đó.
-- **Quy tắc nghiệp vụ**:
-  - Mã dự án (Project Key) phải là chuỗi chữ in hoa từ 2 đến 6 ký tự (Ví dụ: `REQ`, `ECOMM`, `PAY`), là duy nhất trên toàn hệ thống.
-  - Người tạo dự án mặc định được gán vai trò `Project Manager` (Owner) của dự án đó.
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Tạo dự án mới thành công
-    Given Người dùng đăng nhập thành công với quyền Project Manager
-    When Người dùng điền tên dự án "Hệ Thống Bán Hàng Trực Tuyến", mã key "ECOMM", mô tả dự án
-      And Nhấn nút "Tạo Dự Án"
-    Then Hệ thống tạo thành công bản ghi Project trong CSDL
-      And Tự động gán người dùng là Project Manager trong bảng ProjectMember
-      And Chuyển hướng người dùng đến trang tổng quan của dự án ECOMM
-  ```
+#### US-01: Đăng ký và đăng nhập
+- **Actor / phụ trách / ước lượng:** Người dùng / Đức Huy / 3 SP, Must.
+- **Story:** Là người dùng, tôi muốn đăng ký và đăng nhập để truy cập các dự án mình tham gia.
+- **Quy tắc:** Đăng ký dùng email, họ tên, mật khẩu 10–72 ký tự và tối đa 72 byte UTF-8; bcrypt cost 12 trong mã hiện có. Access token hiện có thời hạn 8 giờ; chưa có refresh-token hoặc khóa tài khoản 15 phút. API giới hạn số request xác thực theo IP.
+- **AC:** Given tài khoản hợp lệ đang hoạt động, When đăng nhập đúng email/mật khẩu, Then nhận access token và xem được danh sách dự án được phép truy cập.
+- **AC lỗi:** Given sai mật khẩu hoặc tài khoản ngừng hoạt động, When đăng nhập, Then nhận 401 và không được cấp token; dữ liệu đăng ký không hợp lệ bị từ chối, email trùng trả xung đột.
 
----
+#### US-02: Tạo và quản lý dự án
+- **Actor / phụ trách / ước lượng:** Người dùng xác thực; PM quản lý dự án / Quốc Hướng / 3 SP, Must.
+- **Story:** Là người dùng, tôi muốn tạo một dự án để tổ chức riêng yêu cầu, kiểm thử và lỗi.
+- **Quy tắc:** Key 2–10 ký tự, bắt đầu bằng chữ, chỉ A–Z và 0–9; server chuẩn hóa in hoa và kiểm tra duy nhất. Người tạo thành PM. Ngày kết thúc không trước ngày bắt đầu.
+- **AC:** Given đã đăng nhập, When tạo dự án hợp lệ với key ECOMM, Then Project và membership PM được tạo, có thể mở không gian ECOMM.
+- **AC lỗi:** Given dữ liệu ngày/key không hợp lệ hoặc key trùng, When lưu, Then không tạo dự án trùng/sai và hiển thị lỗi. Developer/Tester trong dự án không sửa metadata dự án.
 
-#### US-03: Mời Thành viên & Phân quyền Vai trò (RBAC)
-- **Actor**: Project Manager (PM)
-- **Story Points**: 5 | **Priority**: Must Have
-- **Phụ trách**: Trần Hữu Quốc Hướng
-- **Mô tả**:
-  - *Là một* Project Manager,
-  - *Tôi muốn* mời thành viên tham gia dự án bằng email và chỉ định một trong 3 vai trò: `Project Manager`, `Developer`, `Tester`,
-  - *Để* phân bổ công việc và kiểm soát quyền hạn thao tác trên các hiện vật của dự án.
-- **Quy tắc nghiệp vụ**:
-  - Một người dùng chỉ có đúng một vai trò duy nhất trong một dự án tại một thời điểm.
-  - `Project Manager`: Toàn quyền trên mọi module (Dự án, Yêu cầu, Kiểm thử, Lỗi, Báo cáo).
-  - `Developer`: Quyền xem và cập nhật trạng thái yêu cầu, phân công và giải quyết lỗi (Defects). Không có quyền xóa dự án hoặc phê duyệt phiên bản yêu cầu.
-  - `Tester`: Toàn quyền trên module Kiểm thử (Tạo Test Plan, Test Case, Test Run) và module Lỗi (Mở lỗi, Kiểm thử lại, Đóng lỗi). Quyền xem yêu cầu để liên kết test.
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Phân quyền thành công vai trò Tester cho thành viên
-    Given Project Manager đang ở trang "Cài đặt Thành viên" của dự án ECOMM
-    When PM nhập email "huy@uit.edu.vn", chọn vai trò "Tester" và nhấn "Mời Thành viên"
-    Then Hệ thống thêm người dùng "huy@uit.edu.vn" vào danh sách thành viên với role "TESTER"
-      And Thành viên "huy@uit.edu.vn" có quyền tạo và thực thi Test Case trong dự án ECOMM
-  ```
+#### US-03: Thêm và phân quyền thành viên
+- **Actor / phụ trách / ước lượng:** PM / Quốc Hướng / 5 SP, Must.
+- **Story:** Là PM, tôi muốn thêm tài khoản đã đăng ký bằng email và chọn vai trò để phối hợp đúng quyền.
+- **Quy tắc:** Mỗi cặp project–user chỉ có một membership; ba vai trò PM/Developer/Tester. Chưa gửi email mời. Không xóa/hạ vai trò PM cuối cùng.
+- **AC:** Given tài khoản đích đã đăng ký, When PM thêm với role TESTER, Then thành viên xuất hiện và được phép thao tác kiểm thử trong đúng dự án.
+- **AC lỗi:** Given email không tồn tại hoặc thao tác làm mất PM cuối cùng, When lưu, Then từ chối, giữ membership hiện có.
 
----
+#### US-04: Xem danh tính và chuyển dự án
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Quốc Hướng / 2 SP, Should.
+- **Story:** Là thành viên nhiều dự án, tôi muốn xem danh tính và chuyển dự án để làm việc trong đúng ngữ cảnh.
+- **Quy tắc:** Danh sách chỉ gồm dự án có membership; role có thể khác nhau giữa các dự án. Không bổ sung chức năng chỉnh sửa hồ sơ.
+- **AC:** Given tham gia A và B với hai role khác nhau, When chọn B hoặc mở deep link B, Then URL, dữ liệu và quyền thuộc B; cache A không hiển thị thành dữ liệu B.
+- **AC lỗi:** Given không tham gia C, When mở URL C bằng JWT hợp lệ, Then bị từ chối truy cập.
 
-### EPIC-02: Quản lý Yêu cầu Phần mềm & Phiên bản (Requirements Management & Versioning)
+### EPIC-02 — Yêu cầu và phiên bản
 
-#### US-05: Tạo mới Yêu cầu Phần mềm (FR / NFR)
-- **Actor**: Project Manager / Developer
-- **Story Points**: 5 | **Priority**: Must Have
-- **Phụ trách**: Trần Hữu Quốc Hướng
-- **Mô tả**:
-  - *Là một* thành viên dự án,
-  - *Tôi muốn* tạo mới một yêu cầu phần mềm với đầy đủ thông tin phân loại (FR / NFR / User Story) và độ ưu tiên,
-  - *Để* đưa vào Product Backlog phục vụ cho việc lập kế hoạch phát triển.
-- **Quy tắc nghiệp vụ**:
-  - Mã định danh yêu cầu được tự động sinh theo mẫu: `<ProjectKey>-REQ-<AutoIncrement>` (Ví dụ: `ECOMM-REQ-001`).
-  - Phân loại (Type): `FUNCTIONAL` (FR), `NON_FUNCTIONAL` (NFR), hoặc `USER_STORY`.
-  - Độ ưu tiên (Priority): `HIGH`, `MEDIUM`, `LOW`.
-  - Phiên bản ban đầu luôn là `v1.0`.
-  - Trạng thái khởi tạo luôn là `DRAFT`.
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Tạo mới yêu cầu chức năng thành công
-    Given Người dùng đã truy cập vào module Yêu Cầu của dự án ECOMM
-    When Người dùng nhập tiêu đề "Đăng nhập bằng tài khoản Google", phân loại "FUNCTIONAL", độ ưu tiên "HIGH"
-      And Nhập mô tả các bước xử lý và tiêu chí AC
-      And Nhấn "Tạo Yêu Cầu"
-    Then Hệ thống sinh mã yêu cầu "ECOMM-REQ-001"
-      And Trạng thái hiển thị là "Draft", phiên bản là "v1.0"
-      And Xuất hiện trong danh sách Product Backlog của dự án
-  ```
+#### US-05: Tạo FR/NFR/User Story
+- **Actor / phụ trách / ước lượng:** PM hoặc Developer / Quốc Hướng / 5 SP, Must.
+- **Story:** Là thành viên phụ trách yêu cầu, tôi muốn tạo hiện vật FR/NFR/User Story để quản lý backlog tập trung.
+- **Quy tắc:** Type FUNCTIONAL/NON_FUNCTIONAL/USER_STORY; priority HIGH/MEDIUM/LOW. Mô tả và AC tách riêng. Server sinh mã theo project và tạo snapshot v1 DRAFT; chưa có baseline.
+- **AC:** Given dự án cho phép ghi, When tạo yêu cầu có title, description, type và AC, Then có ID/mã duy nhất, working head v1 và approvedVersionId rỗng.
+- **AC lỗi:** Given Tester hoặc ID assignee ngoài dự án, When tạo, Then từ chối, không tạo hiện vật trái quyền/liên dự án.
 
----
+#### US-06: Tìm kiếm và lọc backlog
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Quốc Hướng / 3 SP, Must.
+- **Story:** Là thành viên, tôi muốn tìm theo mã/tiêu đề và lọc để tập trung vào yêu cầu cần xử lý.
+- **Quy tắc:** Lọc type/status/priority/assignee, phân trang; backlog là tập Requirement có type USER_STORY, không phải bảng dữ liệu độc lập.
+- **AC:** Given có FR, NFR và User Story, When lọc USER_STORY và priority HIGH, Then chỉ trả yêu cầu phù hợp trong dự án; tổng số kết quả và phân trang khớp bộ lọc.
+- **AC lỗi:** Given không có kết quả, When tìm kiếm, Then hiển thị trạng thái không có kết quả và cho phép xóa bộ lọc.
 
-#### US-08: Chỉnh sửa & Nâng cấp Phiên bản Yêu cầu (Requirement Versioning)
-- **Actor**: Project Manager
-- **Story Points**: 8 | **Priority**: Must Have
-- **Phụ trách**: Trần Hữu Quốc Hướng
-- **Mô tả**:
-  - *Là một* Project Manager,
-  - *Tôi muốn* chỉnh sửa một yêu cầu đã được phê duyệt và hệ thống tự động sinh phiên bản tiếp theo (`v1.1`, `v2.0`),
-  - *Để* theo dõi lịch sử tiến hóa của yêu cầu và kiểm soát các tác động đến kiểm thử.
-- **Quy tắc nghiệp vụ**:
-  - Yêu cầu ở trạng thái `APPROVED` khi được chỉnh sửa sẽ tự động chuyển sang phiên bản mới:
-    - Nếu chỉnh sửa nhỏ (Minor update): phiên bản tăng từ `v1.0` $\rightarrow$ `v1.1`.
-    - Nếu thay đổi lớn (Major update): phiên bản tăng từ `v1.0` $\rightarrow$ `v2.0`.
-  - Hệ thống sao lưu một bản chụp (snapshot) của phiên bản cũ vào bảng `RequirementVersion` bao gồm nội dung cũ, người sửa và lý do sửa đổi.
-  - Tự động đánh dấu cờ `NEEDS_REVIEW` trên các `TestCase` đang liên kết với yêu cầu này.
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Cập nhật yêu cầu đã Approved tạo phiên bản mới và gắn cờ cảnh báo
-    Given Yêu cầu "ECOMM-REQ-001" đang có phiên bản "v1.0" và trạng thái "APPROVED"
-      And Đã có Test Case "ECOMM-TC-001" liên kết với yêu cầu này
-    When PM sửa đổi nội dung yêu cầu, chọn loại thay đổi "Minor", nhập lý do "Bổ sung xác thực 2 bước" và nhấn "Lưu Phiên Bản"
-    Then Phiên bản của yêu cầu chuyển thành "v1.1"
-      And Hệ thống lưu bản snapshot v1.0 vào lịch sử phiên bản
-      And Trạng thái liên kết của "ECOMM-TC-001" chuyển sang "NEEDS_REVIEW"
-      And Gửi cảnh báo trên Dashboard về việc có Test Case cần rà soát lại
-  ```
+#### US-07: Gửi duyệt và phê duyệt baseline
+- **Actor / phụ trách / ước lượng:** PM/Developer gửi duyệt; PM duyệt / Quốc Hướng / 3 SP, Must.
+- **Story:** Là PM, tôi muốn duyệt đúng snapshot đã gửi để thống nhất nội dung có hiệu lực.
+- **Quy tắc:** DRAFT → UNDER_REVIEW → APPROVED; gửi/duyệt có expectedRevision. Chỉ PM duyệt; baseline trỏ snapshot đã duyệt.
+- **AC:** Given working head đã gửi đúng revision, When PM approve, Then approvedVersionId đổi sang snapshot đó, ghi người/thời điểm duyệt và đánh các link khác version NEEDS_REVIEW.
+- **AC lỗi:** Given Developer gọi approve hoặc revision cũ, When gửi lệnh, Then trả 403/409 phù hợp, baseline không đổi.
 
----
+#### US-08: Lưu thay đổi thành snapshot mới
+- **Actor / phụ trách / ước lượng:** PM; Developer khi working head DRAFT / Quốc Hướng / 8 SP, Must.
+- **Story:** Là người phụ trách yêu cầu, tôi muốn lưu nội dung mới có lịch sử để kiểm soát thay đổi.
+- **Quy tắc:** Mỗi lần lưu tạo snapshot v(n+1) DRAFT, giữ baseline cũ; không cho Developer sửa head đã UNDER_REVIEW/APPROVED. PM có thể tạo draft mới.
+- **AC:** Given baseline v1 đã có PASS, When PM lưu nháp v2, Then v1 vẫn là baseline, snapshot v1 giữ nguyên và chưa đánh link suspect.
+- **AC tiếp nối:** Given nháp v2 đã gửi duyệt, When PM duyệt v2, Then baseline đổi và link tới v1 cần rà soát; PASS v1 chỉ còn là lịch sử.
+- **AC lỗi:** Given hai người cùng revision, When cùng cập nhật, Then một lệnh xung đột; không để snapshot hoặc revision ghi dở dang.
 
-### EPIC-03 & EPIC-04: Quản lý Kiểm thử & Vòng đời Lỗi (Test Management & Defect Tracking)
+#### US-09: Xem lịch sử yêu cầu
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Quốc Hướng / 5 SP, Should.
+- **Story:** Là thành viên, tôi muốn xem các snapshot và nội dung thay đổi để hiểu lý do yêu cầu tiến hóa.
+- **Quy tắc:** Xem sequence/version, nội dung, AC, người/lý do sửa và metadata duyệt. Hợp đồng hiện có trả snapshots; không coi đó là bằng chứng đã có công cụ diff tự động.
+- **AC:** Given v1 đã duyệt và v2 đang nháp, When mở lịch sử, Then phân biệt working head/baseline và đọc được nội dung của từng version mà không sửa bản cũ.
 
-#### US-11: Thiết kế Ca Kiểm thử (Test Case Authoring)
-- **Actor**: Tester
-- **Story Points**: 5 | **Priority**: Must Have
-- **Phụ trách**: Nguyễn Lê Đức Huy
-- **Mô tả**:
-  - *Là một* Tester,
-  - *Tôi muốn* tạo một ca kiểm thử với đầy đủ tiền điều kiện, các bước thực hiện, dữ liệu test và kết quả mong đợi, đồng thời liên kết trực tiếp với yêu cầu chức năng,
-  - *Để* chuẩn bị tài liệu kiểm thử và thiết lập mối liên kết truy vết.
-- **Quy tắc nghiệp vụ**:
-  - Mã định danh test case sinh tự động: `<ProjectKey>-TC-<AutoIncrement>` (Ví dụ: `ECOMM-TC-001`).
-  - Bắt buộc phải chọn ít nhất một `Requirement ID` để liên kết nhằm chống tình trạng ca kiểm thử không rõ nguồn gốc.
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Tạo Test Case có liên kết với Requirement thành công
-    Given Tester truy cập vào trang tạo Test Case của dự án ECOMM
-    When Tester nhập tiêu đề "Kiểm tra đăng nhập khi sai mật khẩu"
-      And Chọn liên kết với yêu cầu "ECOMM-REQ-001"
-      And Nhập Preconditions, các bước thực hiện và Expected Result
-      And Nhấn "Lưu Ca Kiểm Thử"
-    Then Hệ thống tạo mã "ECOMM-TC-001"
-      And Thiết lập bản ghi liên kết Traceability giữa REQ-001 và TC-001
-      And Tỷ lệ bao phủ kiểm thử của REQ-001 được cập nhật thành "Covered"
-  ```
+### EPIC-03 — Kế hoạch và ca kiểm thử
 
----
+#### US-10: Lập Test Plan
+- **Actor / phụ trách / ước lượng:** Tester / Đức Huy / 3 SP, Must.
+- **Story:** Là Tester, tôi muốn lập kế hoạch với mục tiêu/phạm vi/điều kiện để tổ chức một đợt kiểm thử.
+- **Quy tắc:** Plan có objectives, scope, entryCriteria, exitCriteria, environment, ngày và danh sách test; một test có thể thuộc nhiều plan qua TestPlanCase.
+- **AC:** Given test thuộc cùng dự án, When tạo/sửa plan chọn các test đó, Then plan lưu đủ nội dung và membership kế hoạch; thêm vào plan khác không lấy test ra khỏi plan cũ.
+- **AC lỗi:** Given test ID thuộc dự án khác, When lưu plan, Then từ chối, không tạo quan hệ sai project.
 
-#### US-14 & US-15: Thực thi Kiểm thử & Báo cáo Lỗi Tức thì
-- **Actor**: Tester
-- **Story Points**: 8 | **Priority**: Must Have
-- **Phụ trách**: Nguyễn Lê Đức Huy
-- **Mô tả**:
-  - *Là một* Tester,
-  - *Tôi muốn* ghi nhận kết quả thực thi ca kiểm thử (Pass/Fail/Blocked) và nếu thất bại, có thể mở ngay một báo cáo Defect tự động kế thừa thông tin từ Test Case,
-  - *Để* tiết kiệm thời gian báo cáo và bảo toàn tính toàn vẹn của chuỗi truy vết $\text{Req} \rightarrow \text{Test} \rightarrow \text{Bug}$.
-- **Quy tắc nghiệp vụ**:
-  - Khi Test Case được đánh dấu là `FAILED`, giao diện hiển thị nút hành động nhanh: "Tạo Lỗi Ngay (Log Defect)".
-  - Hệ thống tự động điền sẵn: Tiêu đề lỗi, Các bước tái hiện (lấy từ Test Steps), Kết quả mong đợi, và tự động liên kết với `TestCase ID` và `Requirement ID` liên quan.
-  - Defect mới được tạo mặc định có trạng thái `NEW`.
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Ghi nhận kết quả Failed và tạo Defect liên kết tức thì
-    Given Tester đang thực thi ca kiểm thử "ECOMM-TC-001" trong kế hoạch "Sprint 1 Test Plan"
-    When Tester chọn trạng thái "FAILED", nhập kết quả thực tế "Hệ thống báo lỗi 500 thay vì hiển thị thông báo hợp lệ"
-      And Nhấn nút "Tạo Defect"
-    Then Hệ thống tạo mới Defect mã "ECOMM-BUG-001" ở trạng thái "NEW"
-      And Defect tự động gắn liên kết truy vết với "ECOMM-TC-001" và "ECOMM-REQ-001"
-      And Trạng thái của ca kiểm thử hiển thị cờ đỏ "Failed" trên bảng điều khiển
-  ```
+#### US-11: Thiết kế và cập nhật Test Case
+- **Actor / phụ trách / ước lượng:** Tester / Đức Huy / 5 SP, Must.
+- **Story:** Là Tester, tôi muốn lưu tiền điều kiện, bước chạy, dữ liệu và kết quả mong đợi để ca kiểm thử có thể lặp lại.
+- **Quy tắc:** TestCase có DRAFT/READY; tạo case và tạo link là hai thao tác. Case chưa link được lưu trong thư viện nhưng chưa được chạy; sửa case tăng revision.
+- **AC:** Given dữ liệu test hợp lệ, When tạo READY case, Then có mã/ID và nội dung test được lưu; có thể chọn plan cùng dự án.
+- **AC lịch sử:** Given đã có execution, When sửa steps/expectedResult, Then execution cũ giữ snapshot/revision cũ và không còn là PASS hiện hành.
 
----
+#### US-12: Liên kết Test Case với baseline yêu cầu
+- **Actor / phụ trách / ước lượng:** Tester / Đức Huy / 5 SP, Must.
+- **Story:** Là Tester, tôi muốn liên kết test với một hoặc nhiều yêu cầu để biết test bao phủ nội dung nào.
+- **Quy tắc:** Chỉ baseline đã duyệt; cặp Requirement–TestCase duy nhất. Unlink thay coverage hiện tại, không xóa snapshot execution.
+- **AC:** Given A và B đều có baseline, When link cùng case tới A/B, Then có hai RequirementTestCase với reviewedVersionId tương ứng, không nhân bản case.
+- **AC lỗi:** Given yêu cầu chưa có baseline hoặc khác dự án, When link, Then từ chối; tạo lại cùng cặp không tạo bản sao.
 
-### EPIC-05: Ma trận Truy vết Hai chiều (Traceability Matrix & Impact Analysis)
+#### US-13: Tra cứu thư viện kiểm thử
+- **Actor / phụ trách / ước lượng:** Mọi thành viên xem; Tester chỉnh sửa / Đức Huy / 3 SP, Should.
+- **Story:** Là thành viên, tôi muốn lọc case theo plan, priority, trạng thái và nhu cầu review để chọn đúng việc cần làm.
+- **Quy tắc:** needsReview được suy ra từ các link; không gộp kết quả execution và trạng thái DRAFT/READY của case.
+- **AC:** Given case thuộc hai plans và có một link suspect, When lọc plan tương ứng và needsReview=true, Then case xuất hiện với cảnh báo và các baseline liên quan.
 
-#### US-19: Xem Ma trận Truy vết Hai chiều (Bidirectional Traceability Matrix)
-- **Actor**: All Roles (PM, Dev, Tester)
-- **Story Points**: 8 | **Priority**: Must Have
-- **Phụ trách**: Trần Hữu Quốc Hướng & Nguyễn Lê Đức Huy
-- **Mô tả**:
-  - *Là một* thành viên dự án (PM/Dev/Tester),
-  - *Tôi muốn* xem một bảng ma trận truy vết hai chiều tổng hợp,
-  - *Để* theo dõi xuyên suốt từ Yêu cầu $\rightarrow$ Ca kiểm thử $\rightarrow$ Báo cáo lỗi và nhận diện nhanh các điểm yếu chất lượng trong hệ thống.
-- **Quy tắc nghiệp vụ**:
-  - Ma trận hiển thị dạng lưới: Mỗi hàng là một Yêu cầu (ID, Title, Version, Status).
-  - Cột kế tiếp: Danh sách các Test Cases liên kết kèm trạng thái thực thi mới nhất (Pass/Fail/Not Run/Needs Review).
-  - Cột tiếp theo: Danh sách các Bugs đang mở liên quan kèm mức độ nghiêm trọng (Severity).
-  - Cột cuối: Đánh giá tình trạng bao phủ (Fully Covered, Uncovered / Orphan, At Risk).
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Hiển thị đầy đủ chuỗi truy vết trên Ma trận
-    Given Dự án ECOMM có REQ-001 liên kết với TC-001 và TC-001 có Bug BUG-001 đang mở
-    When Người dùng truy cập vào trang "Ma Trận Truy Vết"
-    Then Hệ thống hiển thị hàng REQ-001 với các cột:
-      | Yêu Cầu | Ca Kiểm Thử | Trạng Thái Test | Báo Cáo Lỗi | Đánh Giá Rủi Ro |
-      | ECOMM-REQ-001 (v1.1) | ECOMM-TC-001 | FAILED | ECOMM-BUG-001 (Critical) | CÓ LỖI CHƯA ĐÓNG |
-  ```
+### EPIC-04 — Execution và lỗi
 
----
+#### US-14: Ghi nhận execution
+- **Actor / phụ trách / ước lượng:** Tester / Đức Huy / 5 SP, Must.
+- **Story:** Là Tester, tôi muốn ghi kết quả lần chạy để lưu bằng chứng kiểm thử theo đúng cấu hình.
+- **Quy tắc:** READY case có ít nhất một link và tất cả link đã review; truyền expectedRevision và toàn bộ expectedRequirementVersionIds. Outcome PASSED/FAILED/BLOCKED/SKIPPED.
+- **AC:** Given cấu hình hiện hành đã review, When ghi outcome và actualResult, Then tạo execution mới với test snapshot, revision, tập version, người/thời điểm; có thể thuộc plan.
+- **AC lỗi:** Given baseline hoặc revision đã đổi sau mở form, When lưu, Then 409, giữ nội dung form; không tự review link hoặc dùng PASS cũ.
 
-#### US-20: Cảnh báo Yêu cầu Mồ côi (Orphan Requirements Detection)
-- **Actor**: Project Manager / Tester
-- **Story Points**: 3 | **Priority**: Must Have
-- **Phụ trách**: Trần Hữu Quốc Hướng
-- **Mô tả**:
-  - *Là một* Project Manager hoặc Tester,
-  - *Tôi muốn* hệ thống tự động phát hiện và cảnh báo các yêu cầu chưa có bất kỳ Test Case nào kiểm tra (Orphan Requirements),
-  - *Để* Tester kịp thời bổ sung kịch bản kiểm thử, tránh việc phát hành tính năng chưa được kiểm định.
-- **Tiêu chí nghiệm thu**:
-  ```gherkin
-  Scenario: Phát hiện và cảnh báo yêu cầu chưa có kiểm thử
-    Given Dự án có yêu cầu "ECOMM-REQ-003" chưa được gắn với bất kỳ Test Case nào
-    When Người dùng xem trang Ma trận Truy vết hoặc Dashboard
-    Then Yêu cầu ECOMM-REQ-003 được tô màu cam cảnh báo với huy hiệu "Orphan / Uncovered"
-      And Thẻ thống kê Dashboard hiển thị số lượng yêu cầu chưa kiểm thử tăng lên 1
-  ```
+#### US-15: Tạo lỗi từ FAILED hoặc phát hiện thủ công
+- **Actor / phụ trách / ước lượng:** Tester / Đức Huy / 5 SP, Must.
+- **Story:** Là Tester, tôi muốn ghi lỗi kèm nguồn và phiên bản bị ảnh hưởng để người sửa có thể tái hiện.
+- **Quy tắc:** EXECUTION phải trỏ FAILED; MANUAL chọn ít nhất một baseline đã duyệt. Severity BLOCKER/CRITICAL/MAJOR/MINOR/TRIVIAL, priority HIGH/MEDIUM/LOW; lỗi mới NEW.
+- **AC:** Given execution FAILED, When mở lỗi với severity/priority đã kiểm tra, Then giữ execution phát hiện và phiên bản nguồn; một FAILED có thể sinh nhiều lỗi.
+- **AC thủ công:** Given lỗi không phát hiện từ lần chạy, When tạo MANUAL với baseline liên quan, Then có truy vết về version nhưng coverage không tăng.
+
+#### US-16: Phân công và xử lý lỗi
+- **Actor / phụ trách / ước lượng:** PM phân công; Developer được giao xử lý / Đức Huy / 5 SP, Must.
+- **Story:** Là PM/Developer, tôi muốn giao lỗi và ghi cách xử lý để Tester biết khi nào cần retest.
+- **Quy tắc:** NEW/ASSIGNED/IN_PROGRESS/REOPENED được PM phân công hoặc phân công lại về ASSIGNED. Developer được giao chuyển ASSIGNED/REOPENED → IN_PROGRESS → RESOLVED; ghi resolutionNotes.
+- **AC:** Given lỗi được giao cho Dev A, When A start rồi resolve, Then có lịch sử trạng thái, người/thời điểm và thông báo chờ retest; lỗi chưa CLOSED.
+- **AC lỗi:** Given Dev B không được giao hoặc Developer gọi close, When thao tác, Then từ chối; PM có thể reject có lý do theo vòng đời hiện hành.
+
+#### US-17: Retest và đóng/mở lại lỗi
+- **Actor / phụ trách / ước lượng:** Tester / Đức Huy / 5 SP, Must.
+- **Story:** Là Tester, tôi muốn chọn cấu hình xác minh và chạy lại để đóng lỗi bằng bằng chứng mới.
+- **Quy tắc mục tiêu:** Sau lần RESOLVED gần nhất, xác nhận READY case phủ tất cả requirements nguồn bằng links đã review; pin revision/baseline. Retest tạo execution mới và history trong một transaction, không nhận PASS/execution cũ.
+- **AC:** Given lỗi RESOLVED/RETEST và target còn hiện hành, When retest PASSED/FAILED/BLOCKED/SKIPPED, Then lần lượt CLOSED/REOPENED/RETEST/RETEST; giữ execution phát hiện.
+- **AC lỗi:** Given revision/baseline đổi sau chọn target, When retest, Then 409 và yêu cầu chọn lại.
+- **AC cần kiểm chứng:** Given target được chọn trước lần RESOLVED mới nhất, When retest, Then phải yêu cầu xác nhận lại sau xử lý. Mã tĩnh hiện chưa bảo đảm thứ tự thời gian này; xem mục 5, không ghi AC này đã đạt.
+
+#### US-18: Tra cứu lỗi
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Đức Huy / 5 SP, Should.
+- **Story:** Là thành viên, tôi muốn xem danh sách và lọc lỗi để ưu tiên xử lý.
+- **Quy tắc:** Danh sách lọc status/assignee/search; hiển thị severity/priority/source riêng. Bản phân tích không yêu cầu Kanban ngoài màn hình danh sách hiện có.
+- **AC:** Given lỗi ở nhiều trạng thái, When lọc assignee và trạng thái, Then chỉ thấy lỗi phù hợp trong dự án, mở chi tiết đọc được nguồn và lịch sử.
+
+### EPIC-05 — Truy vết
+
+#### US-19: Xem ma trận truy vết hai chiều
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Quốc Hướng và Đức Huy / 8 SP, Must.
+- **Story:** Là thành viên, tôi muốn xem Requirement → Test Case → Bug để đánh giá bằng chứng và tìm việc cần xử lý.
+- **Quy tắc:** Ma trận phân biệt approved baseline với pending draft; kết quả hiện hành phải đúng revision test và toàn bộ tập baseline. ORPHAN/NEEDS_REVIEW/IN_PROGRESS/AT_RISK/VERIFIED là trạng thái tổng hợp.
+- **AC:** Given yêu cầu có test với FAILED và lỗi đang mở, When mở ma trận, Then có thể đi tới test/execution/lỗi và truy ngược nguồn; hai lỗi từ một execution không nhân coverage.
+- **AC lịch sử:** Given baseline đổi, When xem hàng, Then PASS cũ không hiển thị như bằng chứng đạt hiện hành; vẫn có thể đọc lịch sử.
+
+#### US-20: Phát hiện yêu cầu chưa có test
+- **Actor / phụ trách / ước lượng:** Mọi thành viên xem; PM/Tester điều phối / Quốc Hướng / 3 SP, Must.
+- **Story:** Là PM/Tester, tôi muốn nhận biết orphan để bổ sung kiểm thử và tránh sót yêu cầu.
+- **Quy tắc:** Orphan tính mọi requirement chưa archive/deprecated, kể cả draft, không có test hoạt động. Baseline coverage là chỉ số khác.
+- **AC:** Given yêu cầu hoạt động chưa có test, When xem dashboard/ma trận, Then hiển thị ORPHAN; thêm link tới test hoạt động làm coverage thay đổi, không tự tạo PASS.
+
+#### US-21: Rà soát tác động baseline mới
+- **Actor / phụ trách / ước lượng:** Tester; PM duyệt baseline / Quốc Hướng / 5 SP, Must.
+- **Story:** Là Tester, tôi muốn biết từng link cần rà soát để không dùng test/bằng chứng sai phiên bản.
+- **Quy tắc:** Duyệt mới đánh link cũ NEEDS_REVIEW và gửi thông báo; review ghi baseline hiện hành, người/thời điểm. needsReview của test còn true nếu ít nhất một link vẫn suspect.
+- **AC:** Given test T link A/B và link B đang NEEDS_REVIEW, When baseline A đổi và Tester review A, Then chỉ link A được cập nhật; link B vẫn giữ cảnh báo, không tạo execution.
+- **AC thông báo:** Given có thông báo baseline/lỗi liên quan, When người nhận mở và đánh dấu đã đọc, Then chỉ thông báo của chính người dùng thay readAt và có đường dẫn hiện vật.
+
+#### US-22: Truy ngược từ lỗi tới yêu cầu
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Đức Huy / 3 SP, Should.
+- **Story:** Là Developer, tôi muốn biết lỗi phát hiện trên test/version nào để sửa đúng nội dung.
+- **Quy tắc:** EXECUTION truy qua execution và ExecutionRequirementVersion; MANUAL truy DefectRequirementVersion. Retest không thay nguồn phát hiện.
+- **AC:** Given lỗi đã retest trên baseline mới, When xem nguồn phát hiện, Then vẫn đọc được snapshot và version lúc phát hiện, đồng thời phân biệt execution retest mới.
+
+### EPIC-06 — Chỉ số và báo cáo
+
+#### US-23: Dashboard tiến độ và kiểm thử
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Quốc Hướng / 5 SP, Must.
+- **Story:** Là thành viên, tôi muốn xem chỉ số và công việc cần xử lý để điều phối tiến độ.
+- **Quy tắc:** Coverage liên kết và baseline coverage riêng; pass rate PASSED/(PASSED+FAILED+BLOCKED) từ execution mới nhất hợp cấu hình; SKIPPED thống kê riêng. Mẫu số 0 trả null/“Chưa có dữ liệu”; không điểm ISO tùy ý.
+- **AC:** Given project không có dữ liệu, When xem dashboard, Then không hiển thị 0% như đã đo; Given baseline đổi, When tải lại, Then PASS cũ không được cộng vào kết quả hiện hành.
+
+#### US-24: Phân bố mức độ nghiêm trọng của lỗi
+- **Actor / phụ trách / ước lượng:** Mọi thành viên / Quốc Hướng / 3 SP, Should.
+- **Story:** Là PM/Tester, tôi muốn xem phân bố severity để tập trung vào lỗi ảnh hưởng luồng chính.
+- **Quy tắc:** Đủ năm severity; phân biệt severity, priority, lỗi mở và toàn bộ lỗi; dữ liệu lấy cùng nguồn metrics.
+- **AC:** Given lỗi với nhiều severity, When xem phân bố, Then số lượng theo nhãn khớp dữ liệu đang thống kê; không suy ra ứng dụng đạt ISO/IEC 25010.
+
+#### US-25: Xuất dữ liệu và báo cáo tổng hợp
+- **Actor / phụ trách / ước lượng:** Mọi thành viên; PM tổng hợp báo cáo học phần / Quốc Hướng / 5 SP, Must.
+- **Story:** Là thành viên, tôi muốn xuất yêu cầu/lỗi/ma trận để rà soát và chuẩn bị báo cáo tiến độ.
+- **Quy tắc:** CSV theo bộ lọc, toàn bộ kết quả phù hợp không giới hạn trang; HTML tổng hợp có thể in PDF. Chỉ số toàn dự án có nhãn riêng, CSV bảo vệ formula injection và giữ tiếng Việt.
+- **AC:** Given bảng đã lọc, When export CSV, Then dữ liệu khớp bộ lọc và không biến nội dung bắt đầu bằng = thành công thức.
+- **AC báo cáo:** Given export HTML, When in PDF, Then có báo cáo tổng hợp đọc được. Báo cáo học phần theo mẫu GVHD vẫn do nhóm xác nhận nội dung và xuất riêng, không coi export là tự nộp.
+
+## 4. Đối chiếu thiết kế và Use Case
+
+Nguồn thiết kế là [FIGMA_3_SCREENS_SPECIFICATION.md](../architecture/FIGMA_3_SCREENS_SPECIFICATION.md). Link/frame dưới đây chỉ làm tham chiếu thiết kế đã lưu; **chưa mở lại Figma hoặc xác minh prototype trực tiếp trong đợt rà soát 10/10**. Không dùng checklist thiết kế lịch sử làm bằng chứng nhóm đã nghiệm thu.
+
+| Frame tham chiếu | Story | Use Case | Dữ liệu và hành động | Quyền / endpoint chính |
+| --- | --- | --- | --- | --- |
+| [Danh sách yêu cầu 5:9](https://www.figma.com/design/4JT0ugQTzr8pIGg304ik0a/Untitled?node-id=5-9) | US-05, US-06, US-20 | UC-02, UC-07 | Requirement/head/baseline; xem, tìm, lọc, tạo; coverage riêng pass rate | Mọi thành viên xem; PM/Dev tạo; GET/POST /api/v1/projects/:projectId/requirements |
+| [Chi tiết yêu cầu 5:262](https://www.figma.com/design/4JT0ugQTzr8pIGg304ik0a/Untitled?node-id=5-262) | US-07, US-08, US-09, US-21, US-22 | UC-02, UC-03, UC-07 | Snapshot, AC, lịch sử, links, test, lỗi; lưu nháp/gửi/duyệt | PM/Dev theo trạng thái head; PM approve; GET/PATCH /requirements/:id, GET /versions, POST /submit, POST /approve trong project |
+| [Ma trận 5:450](https://www.figma.com/design/4JT0ugQTzr8pIGg304ik0a/Untitled?node-id=5-450) | US-19, US-20, US-21, US-22 | UC-03, UC-07 | Baseline → test/execution → lỗi; orphan/suspect/lỗi mở | Mọi thành viên xem; Tester review; GET /api/v1/projects/:projectId/traceability, POST /links/:id/review |
+
+Mapping đủ 25 ID tới Use Case và thực thể nằm trong [USE_CASE_SPECIFICATIONS.md](USE_CASE_SPECIFICATIONS.md), mục 4.
+
+## 5. Điểm chưa chốt và giới hạn cần nhóm xác nhận
+
+1. **Chính sách review:** mã hiện có cho PM duyệt yêu cầu mình tạo; cần Quốc Hướng/Đức Huy xác nhận có yêu cầu tách người tạo/người duyệt hay không. Đề tài chưa bắt buộc bổ sung cơ chế này.
+2. **Tiến độ yêu cầu:** IN_DEVELOPMENT/VERIFIED có trong enum nhưng chưa có endpoint thao tác riêng. Bản này dùng reviewStatus và trạng thái tổng hợp ma trận; nếu nhóm cần vòng đời tiến độ riêng thì phải chốt quyền/điều kiện trước khi bổ sung.
+3. **Retest sau xử lý:** AC US-17 yêu cầu chọn/xác nhận target sau RESOLVED gần nhất. Rà soát tĩnh [defects.service.ts](../../project/backend/src/modules/defects/defects.service.ts) cho thấy verification có thể chọn trước RESOLVED và retest chưa kiểm tra thứ tự thời gian. Đây là hạn chế triển khai cần sửa/kiểm thử riêng, chưa phải AC đã đạt.
+4. Chỉ tiêu hiệu năng và trải nghiệm trong nghiên cứu cũ là mục tiêu tham khảo, chưa có phép đo trong đợt này. Nhóm cần chốt môi trường/khối lượng dữ liệu và ngưỡng nghiệm thu trước khi ghi đạt.
+5. Quốc Hướng và Đức Huy cần xác nhận AC, role matrix và mapping trước khi ghi “nhóm đã hoàn thành phân tích”. Đợt này không chạy build/test hoặc kiểm chứng deployment.

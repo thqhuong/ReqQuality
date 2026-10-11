@@ -2,12 +2,13 @@ import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ProjectRole } from '@prisma/client';
 import { ROLES_KEY } from '../decorators/roles.decorator';
+import { AccessService } from '../access.service';
 
 @Injectable()
 export class RolesGuard implements CanActivate {
-  constructor(private reflector: Reflector) {}
+  constructor(private reflector: Reflector, private access: AccessService) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const requiredRoles = this.reflector.getAllAndOverride<ProjectRole[]>(ROLES_KEY, [
       context.getHandler(),
       context.getClass(),
@@ -15,10 +16,11 @@ export class RolesGuard implements CanActivate {
     if (!requiredRoles) {
       return true;
     }
-    const { user } = context.switchToHttp().getRequest();
-    if (!user || !user.role) {
+    const { user, params } = context.switchToHttp().getRequest();
+    if (!user?.id || !params?.projectId) {
       return false;
     }
-    return requiredRoles.includes(user.role);
+    await this.access.requireMember(params.projectId, user.id, requiredRoles);
+    return true;
   }
 }

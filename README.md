@@ -1,141 +1,172 @@
-# SE121 - Đồ án 1: Hệ Thống Quản Lý Yêu Cầu & Chất Lượng Dự Án Phần Mềm (ReqQuality)
+# ReqQuality — Quản lý yêu cầu và chất lượng dự án phần mềm
 
-[![Course](https://img.shields.io/badge/Course-SE121%20Đồ%20án%201-blue.svg)](https://se.uit.edu.vn)
-[![Institution](https://img.shields.io/badge/Institution-UIT--VNUHCM-red.svg)](https://www.uit.edu.vn)
-[![Group](https://img.shields.io/badge/Group-Nhóm%2005-orange.svg)](#thông-tin-dự-án)
-[![Node.js](https://img.shields.io/badge/Node.js-v22+-green.svg)](https://nodejs.org/)
-[![Frontend](https://img.shields.io/badge/Frontend-React%20%7C%20TypeScript-61dafb.svg)](https://react.dev)
-[![Backend](https://img.shields.io/badge/Backend-NestJS%20%7C%20TypeScript-ea2845.svg)](https://nestjs.com)
-[![Database](https://img.shields.io/badge/Database-PostgreSQL%20%7C%20Supabase-336791.svg)](https://supabase.com)
+**SE121 · Đồ án 1 · Đề tài 119 · Nhóm 05 · UIT–VNUHCM**
 
----
+GVHD: ThS. Võ Tuấn Kiệt · Thời gian chính thức: **07/09–26/12/2026**.
 
-## 1. Giới thiệu tổng quan (Introduction)
+> **Timeline hiệu chỉnh 27/09/2026:** Báo cáo ngày 27/09 là báo cáo lần 1 của Sprint 1 (14/09-27/09), chỉ phản ánh giai đoạn tìm hiểu. Sprint 2 bắt đầu 28/09. Sprint 8 diễn ra 21/12-26/12 để nghiệm thu và dự phòng.
 
-Trong quy trình kỹ thuật phần mềm, việc quản lý yêu cầu (Requirements Management) và đảm bảo chất lượng (Software Quality Assurance - SQA) thường bị phân mảnh qua nhiều công cụ và tài liệu rời rạc (Google Docs, Excel, Jira, Trello, Bugzilla,...). Khi yêu cầu thay đổi, nhóm dự án rất khó xác định các ca kiểm thử (Test Cases) nào cần cập nhật và các lỗi (Defects/Bugs) phát sinh liên quan trực tiếp đến yêu cầu nào.
+> **Trạng thái báo cáo khi chuẩn bị xuất bản 11/10/2026:** Lần 1 đã nộp theo xác nhận của người dùng ngày 10/10; [bản submitted](reports/submitted%20%28important%29/my_version_27-9.pdf) là nguồn nội dung đã báo cáo. [Báo cáo lần 2](reports/Nhom05_20261011.pdf) là dự thảo chờ Quốc Hướng và Đức Huy đọc lại, chưa xác nhận nộp. Đây là chỉ mục hiện hành, không phải snapshot của một ngày phát triển trong tháng 9.
 
-Dự án **ReqQuality** (Đề tài STT 119 - Đồ án 1) tập trung giải quyết bài toán cốt lõi:
-- **Tập trung hóa hiện vật**: Quản lý tập trung Dự án, Thành viên, Product Backlog, User Story, Yêu cầu chức năng (FR), Yêu cầu phi chức năng (NFR), và Phiên bản yêu cầu (Requirement Versioning).
-- **Chu trình đảm bảo chất lượng**: Lập Test Plan, thiết kế Test Case, ghi nhận Test Execution, và quản lý vòng đời Defect/Bug Tracking.
-- **Truy vết hai chiều (Bi-directional Traceability)**: Xây dựng mối liên kết ma trận truy vết khép kín:
-  $$\text{Requirement} \longleftrightarrow \text{Test Case} \longleftrightarrow \text{Bug/Defect}$$
-- **Kiểm soát tác động & báo cáo**: Giúp Project Manager, Developer và Tester phát hiện kịp thời các yêu cầu mồ côi (chưa có test case), test case thất bại, và tỷ lệ lỗi trên từng phân hệ.
+ReqQuality tập trung yêu cầu, baseline, ca kiểm thử, lượt thực thi và lỗi của nhóm phát triển phần mềm. Khi baseline thay đổi, các liên kết cần rà soát được hiển thị riêng với kết quả kiểm thử lịch sử. Dữ liệu được lưu qua REST API và PostgreSQL.
 
----
+| Thành viên | Vai trò và trách nhiệm |
+| --- | --- |
+| **Trần Hữu Quốc Hướng — 24520644** | **Trưởng nhóm**; kiến trúc, tiến độ, quản lý yêu cầu/backlog, frontend, prompt engineering |
+| **Nguyễn Lê Đức Huy — 24520680** | Đồng phát triển; dữ liệu, SQA, kiểm thử/lỗi, kiểm thử tích hợp và tài liệu |
 
-## 2. Thông tin đề tài & Nhân sự (Project Info)
+Hai thành viên review chéo. Phạm vi/lịch chính thức ở [Noi Dung.md](Noi%20Dung.md). Trạng thái triển khai và nghiệm thu được theo dõi tại [kế hoạch cải tổ](docs/REQQUALITY_IMPLEMENTATION_PLAN.md); không suy ra trạng thái nộp báo cáo từ file có sẵn.
 
-- **Môn học**: Đồ án 1 (Mã môn: **SE121**)
-- **Khoa / Trường**: Khoa Kỹ thuật Phần mềm - Trường Đại học Công nghệ Thông tin (UIT - VNUHCM)
-- **Mã đề tài**: **STT 119**
-- **Nhóm thực hiện**: **Nhóm 05**
-- **Giảng viên hướng dẫn (GVHD)**: **ThS. Võ Tuấn Kiệt** (Email: `kietvt@uit.edu.vn`)
+## Cách thức làm việc và Báo cáo tiến độ định kỳ
 
-### Danh sách thành viên:
+Theo quy định làm việc chính thức từ GVHD ThS. Võ Tuấn Kiệt:
 
-| STT | MSSV | Họ và tên | Vai trò | Trách nhiệm chính |
-| :---: | :---: | :--- | :---: | :--- |
-| 1 | `24520644` | **Trần Hữu Quốc Hướng** | **Trưởng nhóm (Leader)** | Quản lý tiến độ, kiến trúc hệ thống, phân hệ Quản lý Yêu cầu (Requirements Engineering) & Backlog |
-| 2 | `24520680` | **Nguyễn Lê Đức Huy** | **Đồng phát triển (Co-Developer)** | Thiết kế CSDL, phân hệ Quản lý Chất lượng (SQA), Test Management & Defect Tracking |
+- **Tần suất & Thời hạn**: Cứ mỗi **hai tuần**, vào **cuối ngày Chủ nhật**, nhóm nộp báo cáo tiến độ cho thầy theo mẫu đính kèm.
+- **Nội dung báo cáo**: Tổng kết ngắn gọn những gì đã làm trong 2 tuần qua và dự định làm trong 2 tuần kế tiếp. Nếu có khó khăn/vướng mắc gì thì cũng báo cáo luôn.
+- **Định dạng & Đặt tên file**: Chuyển file báo cáo thành định dạng **PDF**, đặt tên theo format `Nhom<Số Nhóm>_<Ngày Báo Cáo>.pdf` (với nhóm là `Nhom05_YYYYMMDD.pdf`, ví dụ: `Nhom05_20260913.pdf`).
+- **Thư mục upload báo cáo**: Upload vào [Google Drive SE121 - Báo cáo Tiến độ](https://drive.google.com/drive/folders/1bczCzY-9eyE_PovDRjLZi7I5uljXtgx4?usp=sharing) (sử dụng tài khoản email sinh viên của trường `@uit.edu.vn`).
+- **Tài liệu & Mẫu báo cáo**: Dùng [DOCX submitted lần 1](reports/submitted%20%28important%29/my_version_27-9.docx) làm chuẩn hình thức; [mẫu Markdown](reports/MAU_BAO_CAO_TIEN_DO.md) hỗ trợ soạn nội dung. Xem [chuẩn định dạng](reports/REPORT_FORMAT_STANDARD.md) và [hướng dẫn báo cáo](reports/README.md).
 
----
-
-## 3. Kiến trúc hệ thống (System Architecture)
-
-Hệ thống được thiết kế theo mô hình client-server 3 tầng hiện đại, tối ưu cho khả năng mở rộng, bảo trì và triển khai độc lập:
-
-```mermaid
-graph TD
-    subgraph Client Layer ["Tầng Trình Diễn (Frontend)"]
-        UI["React 19 + TypeScript + Vite<br/>TailwindCSS / Lucide Icons<br/>(Triển khai: Vercel)"]
-    end
-
-    subgraph API Layer ["Tầng Dịch Vụ & Xử Lý (Backend)"]
-        API["NestJS REST API (TypeScript)<br/>JWT Auth + RBAC Guard<br/>Swagger / OpenAPI Specs<br/>(Triển khai: Render)"]
-    end
-
-    subgraph Data Layer ["Tầng Dữ Liệu & Lưu Trữ (Database)"]
-        DB[("PostgreSQL Database<br/>Prisma ORM<br/>(Lưu trữ: Supabase)")]
-    end
-
-    UI -->|"HTTPS / RESTful API (JSON)"| API
-    API -->|"Prisma Client / Connection Pool"| DB
-```
-
-### Luồng nghiệp vụ truy vết cốt lõi (Traceability Chain):
+## Kiến trúc và luồng chính
 
 ```mermaid
 flowchart LR
-    REQ["Requirement<br/>(FR / NFR / User Story)"] -->|"1 : N (Covers)"| TC["Test Case<br/>(Preconditions, Steps, Expected)"]
-    TC -->|"1 : N (Executes)"| TE["Test Execution<br/>(Pass / Fail / Blocked)"]
-    TE -->|"1 : N (Reports on Fail)"| BUG["Defect / Bug<br/>(Severity, Priority, Status)"]
-    BUG -.->|"Traces Back"| REQ
+    UI["React + TypeScript<br/>Vite / React Router / TanStack Query"] -->|JWT + REST| API["NestJS API<br/>Quyền theo membership của project"]
+    API -->|Prisma 6| DB[(PostgreSQL 15)]
+    R["Requirement + baseline"] --> L["Liên kết cần rà soát"]
+    L --> T["Test Case"]
+    T --> E["Test Execution + snapshots"]
+    E --> D["Defect"]
+    D --> RT["Execution retest mới"]
 ```
 
----
+- Project/thành viên, FR/NFR/User Story, phiên bản và duyệt baseline.
+- Test Plan/Test Case, quan hệ nhiều–nhiều với yêu cầu, rà soát và thực thi.
+- Lỗi phát hiện từ test hoặc thủ công; phân công, resolve, retest và lịch sử.
+- Truy vết, dashboard, thông báo trong ứng dụng, CSV và chế độ in báo cáo.
+- Không có AI/RAG, tích hợp Git/CI/CD, coverage dashboard hay Quality Gate trong sản phẩm Đồ án 1. Coverage bên dưới dùng để kiểm thử chính mã nguồn ReqQuality.
 
-## 4. Cấu trúc thư mục (Directory Structure)
+## Chạy local bằng npm
 
-```text
-SE121-DoAn1-Nhom05/
-├── .github/                 # GitHub Workflows & Issue / PR Templates
-├── charter/                 # Project Charter & Đề cương chi tiết đã duyệt
-├── docs/                    # Tài liệu đặc tả kỹ thuật & học thuật
-│   ├── srs/                 # Đặc tả yêu cầu phần mềm (SRS, User Stories, Use Cases)
-│   ├── architecture/        # Thiết kế kiến trúc, Domain Model, ERD, Traceability Matrix
-│   ├── sqa/                 # Kế hoạch & tiêu chí chất lượng ISO/IEC 25010, Test Plan
-│   └── prompts/             # Nhật ký Prompt Engineering phục vụ nghiên cứu & phát triển
-├── project/                 # Mã nguồn toàn bộ hệ thống
-│   ├── backend/             # NestJS API, Modules (auth, projects, requirements, tests, defects)
-│   ├── frontend/            # React + TypeScript Web App
-│   └── database/            # Prisma Schema, Migrations, Seeds
-├── reports/                 # Báo cáo tiến độ định kỳ 2 tuần/lần (Bi-weekly Reports)
-└── presentations/           # Slide báo cáo & tài liệu bảo vệ
-```
+Cần **Node.js 22**, npm và **PostgreSQL 15**. Chạy các lệnh từ thư mục môn học. Tạo database trống dành riêng cho ReqQuality; không dùng database chứa dữ liệu cần giữ của hệ thống khác.
 
----
+Backend, terminal thứ nhất:
 
-## 5. Lộ trình 8 Sprint thực hiện (Project Roadmap)
-
-| Sprint | Giai đoạn | Nhiệm vụ Quốc Hướng (Leader) | Nhiệm vụ Đức Huy (Co-Dev) | Trạng thái |
-| :---: | :---: | :--- | :--- | :---: |
-| **1** | **07/09 - 20/09** | Nghiên cứu RE; phân tích bài toán, mục tiêu, phạm vi; đề cương & backlog sơ bộ. | Nghiên cứu SQA, ISO/IEC 25010; quy trình Test Plan/Case/Defect; tiêu chí chất lượng. | **Hoàn thành** |
-| **2** | **21/09 - 04/10** | Xây dựng User Story chi tiết, Use Case Specifications & Domain Model. | Thiết kế ERD CSDL PostgreSQL, quy trình kiểm thử, Defect state machine, ma trận truy vết. | **Hoàn thành** |
-| **3** | **05/10 - 18/10** | Thiết kế UI/UX Frontend, module Project & Backlog Management. | Thiết kế Backend NestJS, JWT Auth, RBAC, API cơ sở. | Chuẩn bị |
-| **4** | **19/10 - 01/11** | Phát triển module FR/NFR, Requirement Versioning & liên kết Requirement - Test Case. | Phát triển Test Plan, Test Case module, kịch bản & quy tắc kiểm thử. | Kế hoạch |
-| **5** | **02/11 - 15/11** | Phát triển Test Execution, đồng bộ ma trận truy vết. | Phát triển Defect Tracking & liên kết Test Case - Bug. | Kế hoạch |
-| **6** | **16/11 - 29/11** | Tích hợp luồng lõi, Dashboard chỉ số, thông báo & Export báo cáo. | Kiểm thử tích hợp hệ thống, đo lường chất lượng, bản thảo báo cáo. | Kế hoạch |
-| **7** | **30/11 - 13/12** | Hoàn thiện tài liệu báo cáo, triển khai demo (Vercel/Render), chuẩn bị slide/video. | Kiểm thử nghiệm thu (UAT), xử lý bug tồn đọng, kịch bản demo. | Kế hoạch |
-| **8** | **14/12 - 26/12** | Tự rà soát phạm vi/truy vết, đóng gói sản phẩm & nghiệm thu cuối kỳ. | Kiểm thử lần cuối, đối chiếu checklist nghiệm thu, dự phòng buffer. | Kế hoạch |
-
----
-
-## 6. Hướng dẫn cài đặt & Khởi chạy (Getting Started)
-
-### Yêu cầu môi trường:
-- Node.js >= v20.0.0
-- npm >= v10.0.0 hoặc pnpm >= v9.0.0
-- PostgreSQL >= v15 (hoặc Supabase account)
-
-### Khởi chạy Backend:
-```bash
-cd project/backend
-npm install
-# Cấu hình file .env từ .env.example
-npx prisma generate
-npx prisma db push
+```powershell
+Set-Location project/backend
+npm ci
+Copy-Item .env.example .env
+# Edit .env: DATABASE_URL, JWT_SECRET, CORS_ORIGIN, PORT.
+npm run prisma:generate
+npx prisma migrate deploy
+npm run prisma:seed
 npm run start:dev
 ```
 
-### Khởi chạy Frontend:
-```bash
-cd project/frontend
-npm install
+`.env` backend cần `DATABASE_URL` trỏ đúng database, `JWT_SECRET` ít nhất 32 ký tự, `CORS_ORIGIN=http://localhost:5173`, `PORT=4000`. `migrate deploy` áp dụng migration đã lưu trong Git; không dùng `db push` thay thế lịch sử migration. Seed dành cho dữ liệu mẫu phát triển, không tự chạy trên dịch vụ public.
+
+Frontend, terminal thứ hai từ thư mục môn học:
+
+```powershell
+Set-Location project/frontend
+npm ci
+Copy-Item .env.example .env
 npm run dev
 ```
 
----
+Mở [ứng dụng local](http://localhost:5173); API tại [health endpoint](http://localhost:4000/api/v1/health). Frontend đọc `VITE_API_BASE_URL=http://localhost:4000/api/v1` khi khởi động/build. Đổi cổng API cần sửa biến và khởi động lại Vite.
 
-## 7. Giấy phép & Bản quyền (License)
+Có thể chỉ chạy PostgreSQL bằng `docker compose up -d postgres` trong `project`, rồi dùng npm cho hai ứng dụng. Backend local khi đó dùng `postgresql://reqquality:reqquality_local_only@localhost:5433/reqquality?schema=public` theo cấu hình mặc định. Đây là thông tin local mẫu.
 
-Đồ án được thực hiện phục vụ học phần **SE121 - Đồ án 1** tại Trường Đại học Công nghệ Thông tin - ĐHQG-HCM. Bản quyền thuộc về Nhóm 05 (Trần Hữu Quốc Hướng & Nguyễn Lê Đức Huy).
+## Chạy toàn bộ bằng Docker
+
+Cần Docker Engine/Docker Desktop đang hoạt động. Từ thư mục môn học:
+
+```powershell
+Set-Location project
+docker compose config --quiet
+docker compose up --build -d
+docker compose --profile tools run --rm seed
+docker compose ps
+```
+
+Mở [ứng dụng Docker](http://localhost:8080). Nginx phục vụ SPA và chuyển `/api/` tới backend. Database dùng volume `postgres_data`; dừng/chạy lại container không xóa dữ liệu. Backend chạy migration trước khi phục vụ; nếu lỗi, kiểm tra `docker compose logs backend`.
+
+| Thành phần | Local npm | Docker Compose |
+| --- | --- | --- |
+| Frontend | `http://localhost:5173` | `http://localhost:8080` |
+| API | `http://localhost:4000/api/v1` | `http://localhost:4000/api/v1` hoặc `/api/v1` qua nginx |
+| PostgreSQL | Theo `DATABASE_URL` | `localhost:5433`; nội bộ Docker `postgres:5432` |
+
+Có thể sao chép `project/.env.example` thành `project/.env` để đổi cổng. Chỉ chạy một backend trên cổng 4000 tại một thời điểm. `docker compose down` dừng dịch vụ và giữ volume.
+
+## Tài khoản và kịch bản demo
+
+Sau seed database phát triển, mật khẩu chung là **`ReqQuality123!`**:
+
+| Email | Vai trò trong dự án thương mại điện tử |
+| --- | --- |
+| `pm@reqquality.local` | Project Manager |
+| `dev@reqquality.local` | Developer |
+| `tester@reqquality.local` | Tester |
+
+Seed có yêu cầu, test, lỗi và project thứ hai để kiểm tra cách ly quyền. Dùng từng tài khoản đăng nhập; UI không có bộ đổi vai trò giả lập.
+
+1. PM tạo yêu cầu, gửi duyệt rồi duyệt baseline.
+2. Tester tạo/chọn test, liên kết yêu cầu và xác nhận rà soát.
+3. PM lưu nháp phiên bản mới: baseline vẫn giữ nguyên. Sau khi PM duyệt mới, liên kết cần rà soát.
+4. Tester rà soát, chạy FAIL và tạo lỗi với severity/priority thích hợp.
+5. PM phân công Developer; Developer bắt đầu xử lý rồi chuyển RESOLVED.
+6. Tester bắt đầu retest, tạo lượt thực thi mới: PASS đóng lỗi, FAIL mở lại, BLOCKED/SKIPPED giữ RETEST.
+7. Kiểm tra ma trận, dashboard, lịch sử; refresh để xác minh dữ liệu tồn tại.
+
+## Kiểm thử và mức kiểm chứng
+
+Trong mỗi thư mục ứng dụng:
+
+```powershell
+npm run build
+npm test -- --runInBand
+npm run test:cov -- --runInBand
+```
+
+Kiểm thử tích hợp backend cần `TEST_DATABASE_URL` trỏ database riêng có tên kết thúc `_test`; xem lệnh migration/chạy trong [biên bản nghiệm thu](docs/sqa/IMPLEMENTATION_ACCEPTANCE.md). Nếu thiếu biến, các suite tích hợp bị skip; kết quả skip không đạt gate xuất bản. Kiểm tra đích database trước migration và không trỏ test vào database phát triển/demo. Gate coverage khi xuất bản là **≥70% lines, branches, statements và functions** theo cấu hình Jest; phải đối chiếu báo cáo thực tế.
+
+**Đã kiểm chứng ngày 24/09/2026:**
+
+| Phần | Kết quả | Coverage lines / branches |
+| --- | --- | --- |
+| Backend | 100/100 test: 78 unit + 22 API với PostgreSQL thực | 98,10% / 90,34% |
+| Frontend | 103/103 test với Jest/React Testing Library | 94,74% / 88,03% |
+| Trình duyệt Chromium | 2/2 kịch bản xuyên suốt qua API thật | Không cộng vào coverage unit |
+
+Build frontend/backend thành công. Browser đã kiểm tra dữ liệu tồn tại sau refresh, luồng ba vai trò, thay baseline làm mất hiệu lực PASS cũ, CSV đúng bộ lọc, dialog/menu bằng bàn phím và màn hình 1440/1024/390px.
+
+Chạy E2E trong `project/frontend` khi API, Vite và database kiểm thử riêng đã khởi động:
+
+```powershell
+npx playwright install chromium
+npm run test:e2e
+```
+
+Mặc định E2E dùng `http://127.0.0.1:5173`, API `http://127.0.0.1:4000/api/v1` và tài khoản demo đã seed. Có thể đặt `E2E_BASE_URL`, `E2E_API_URL`, `E2E_DEMO_PASSWORD`. Khi kiểm tra xuất bản, dùng database mới riêng cho browser, migrate rồi seed hai lần để đối chiếu tính lặp an toàn; không dùng database demo hiện có. Luồng workflow tạo tài khoản/project thử nghiệm riêng và giữ dữ liệu để đối chiếu.
+
+Tại lần cập nhật cấu hình 22/09/2026, `docker compose config --quiet` đã hợp lệ; chưa xác nhận build/run Docker hoặc triển khai cloud. Kết quả kiểm thử ứng dụng được cập nhật trong biên bản nghiệm thu theo log thực tế.
+
+Số liệu 22–24/09 trên đây là bằng chứng lịch sử. Kiểm tra trước khi xuất bản phải chạy trên checkout sạch của cây commit; ghi kết quả mới với ngày và môi trường thực tế, không ghi đè ngày hoặc số liệu cũ.
+
+## Demo cloud và tài liệu
+
+Đã chuẩn bị [Render blueprint](render.yaml), [Vercel SPA config](project/frontend/vercel.json) và [hướng dẫn triển khai](docs/DEPLOYMENT.md). Đây là cấu hình để triển khai Vercel/Render/Supabase, không phải xác nhận dịch vụ đã đưa lên cloud.
+
+| Tài liệu | Vai trò |
+| --- | --- |
+| [Kế hoạch cải tổ](docs/REQQUALITY_IMPLEMENTATION_PLAN.md) | Quyết định, checklist, phân công |
+| [API đã triển khai](docs/architecture/IMPLEMENTED_API.md) | Endpoint và hợp đồng frontend/backend |
+| [Mô hình hiện hành](docs/architecture/IMPLEMENTATION_MODEL.md) | Domain, versioning, truy vết |
+| [Nghiệm thu và SQA](docs/sqa/IMPLEMENTATION_ACCEPTANCE.md) | Tình huống, số liệu, bằng chứng kiểm thử |
+| [Nhật ký prompt](docs/prompts/2026-09-22-implementation.md) | Mục tiêu, input, output, giới hạn kiểm chứng |
+
+Cấu trúc chính: `project/frontend`, `project/backend` (schema/migration/seed ở `prisma`), `docs`, `charter`, `reports`, `presentations`. Các bản báo cáo nháp cũ được giữ tại `reports/archive/pre-publication-20261011/`; bản phân tích trước rà soát ở `docs/archive/sprint2-pre-review-20261010/`. Đây là các bản lưu có nguồn, không tự coi là snapshot Git theo ngày ghi trong nội dung; đọc ghi chú trước khi dùng thiết kế cũ.
+
+Đồ án phục vụ học phần SE121 tại UIT–VNUHCM. Bản quyền thuộc Nhóm 05 (Trần Hữu Quốc Hướng và Nguyễn Lê Đức Huy).

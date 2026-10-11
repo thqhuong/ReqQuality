@@ -1,134 +1,86 @@
-# PRODUCT BACKLOG SƠ BỘ & PHÂN RÃ HỆ THỐNG (PRODUCT BACKLOG & SYSTEM DECOMPOSITION)
+# Product Backlog ReqQuality
 
-> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM  
-> **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)  
-> **Người thực hiện**: **Trần Hữu Quốc Hướng** (MSSV: `24520644` - Trưởng nhóm)  
-> **Sprint phụ trách**: Sprint 1 (07/09/2026 - 20/09/2026)  
-> **Mã tài liệu**: `DOC-BACKLOG-01` | Phiên bản: `v1.0`
+> Mã tài liệu: DOC-BACKLOG-01 · Phiên bản: 2.0 · Ngày rà soát: 10/10/2026.
+> Nhóm 05 — SE121 · Sprint 2: 28/09–11/10/2026.
+> **Trạng thái: Bản phân tích đã được AI rà soát, chờ hai thành viên xác nhận.**
 
----
+Quốc Hướng là trưởng nhóm và phụ trách yêu cầu/frontend; Đức Huy phụ trách dữ liệu/backend/SQA. Bảng này giữ 25 ID và ước lượng hiện có, chỉnh cách diễn đạt theo [phạm vi chính thức](../../Noi%20Dung.md), [phụ lục SRS](IMPLEMENTATION_AMENDMENT.md) và [mô hình hiện hành](../architecture/IMPLEMENTATION_MODEL.md). Bản cũ nằm trong [archive](../archive/sprint2-pre-review-20261010/srs/PRODUCT_BACKLOG.md).
 
-## 1. Cấu trúc Phân rã Sản phẩm (Product Breakdown Structure - PBS)
+Ưu tiên Must/Should thể hiện nhu cầu; SP là ước lượng độ phức tạp theo Fibonacci. Không dùng SP, sự tồn tại file hoặc mã nguồn để suy ra phần trăm hoàn thành. AC chi tiết tại [USER_STORIES_DETAILED.md](USER_STORIES_DETAILED.md); Use Case và mapping tại [USE_CASE_SPECIFICATIONS.md](USE_CASE_SPECIFICATIONS.md). Hai thành viên chưa được ghi nhận đã review bộ tài liệu này.
 
-Hệ thống ReqQuality được tổ chức thành **6 Epics lớn**, bao phủ toàn bộ các yêu cầu chức năng và kỹ thuật đã cam kết trong đề cương:
+## 1. Phân rã sản phẩm
 
 ```mermaid
-graph TD
-    ROOT["Hệ Thống ReqQuality (Đề tài 119)"]
-    
-    EPIC1["EPIC-01: Quản lý Dự án & Thành viên (RBAC)"]
-    EPIC2["EPIC-02: Quản lý Yêu cầu & Phiên bản (Req & Versioning)"]
-    EPIC3["EPIC-03: Quản lý Kế hoạch & Ca Kiểm thử (Test Management)"]
-    EPIC4["EPIC-04: Thực thi Kiểm thử & Quản lý Lỗi (Execution & Defects)"]
-    EPIC5["EPIC-05: Ma trận Truy vết & Tác động (Traceability Matrix)"]
-    EPIC6["EPIC-06: Dashboard & Báo cáo Tiến độ (Dashboard & Reports)"]
-    
-    ROOT --> EPIC1
-    ROOT --> EPIC2
-    ROOT --> EPIC3
-    ROOT --> EPIC4
-    ROOT --> EPIC5
-    ROOT --> EPIC6
+flowchart TD
+    ROOT["ReqQuality — Requirement → Test Case → Bug"]
+    ROOT --> E1["EPIC-01: Dự án và thành viên"]
+    ROOT --> E2["EPIC-02: Yêu cầu và phiên bản"]
+    ROOT --> E3["EPIC-03: Kế hoạch và ca kiểm thử"]
+    ROOT --> E4["EPIC-04: Execution và lỗi"]
+    ROOT --> E5["EPIC-05: Truy vết"]
+    ROOT --> E6["EPIC-06: Chỉ số và báo cáo"]
 ```
 
----
+## 2. Backlog và đầu ra phân tích
 
-## 2. Quy ước Ước lượng & Độ ưu tiên
+Tất cả dòng dưới đây có trạng thái **AC đã được AI soạn/rà soát, chờ nhóm xác nhận**. Chúng không phải danh sách chức năng đã nghiệm thu.
 
-- **Story Points (SP)**: Ước lượng độ phức tạp theo dãy số Fibonacci ($1, 2, 3, 5, 8, 13$).
-- **Độ ưu tiên (MoSCoW Method)**:
-  - **Must Have (M)**: Bắt buộc phải có trong phiên bản nghiệm thu Đồ án 1.
-  - **Should Have (S)**: Nên có, gia tăng giá trị nghiệp vụ mạnh mẽ.
-  - **Could Have (C)**: Có thể có nếu còn thời gian dự phòng.
-  - **Won't Have (W)**: Nằm ngoài phạm vi Đồ án 1 (dành cho Đồ án 2).
-- **Phân công trách nhiệm**:
-  - **Quốc Hướng**: Quản lý yêu cầu, phân tích tác động, giao diện người dùng, dashboard, báo cáo.
-  - **Đức Huy**: Quản lý chất lượng, kế hoạch kiểm thử, ca kiểm thử, vòng đời defect, CSDL PostgreSQL.
+| ID | Nhu cầu | Actor | SP | Ưu tiên | Phụ trách chính | Use Case |
+| --- | --- | --- | ---: | --- | --- | --- |
+| US-01 | Đăng ký/đăng nhập; JWT nhận diện người dùng | Người dùng | 3 | Must | Đức Huy | UC-09 |
+| US-02 | Tạo dự án và quản lý metadata | Người dùng xác thực / PM | 3 | Must | Quốc Hướng | UC-01 |
+| US-03 | Thêm tài khoản đã đăng ký, đổi/gỡ membership; giữ PM cuối cùng | PM | 5 | Must | Quốc Hướng | UC-13 |
+| US-04 | Xem danh tính và chuyển dự án đúng dữ liệu/quyền | Mọi thành viên | 2 | Should | Quốc Hướng | UC-10 |
+| US-05 | Tạo FR/NFR/User Story, AC riêng, snapshot đầu | PM/Developer | 5 | Must | Quốc Hướng | UC-02 |
+| US-06 | Tìm kiếm/lọc/phân trang Requirement; backlog theo USER_STORY | Mọi thành viên | 3 | Must | Quốc Hướng | UC-02 |
+| US-07 | Gửi duyệt và PM approve đúng revision/baseline | PM/Developer gửi; PM duyệt | 3 | Must | Quốc Hướng | UC-02 |
+| US-08 | Lưu snapshot v1/v2…; nháp không đổi baseline | PM; Developer sửa DRAFT | 8 | Must | Quốc Hướng | UC-02 |
+| US-09 | Xem nội dung/lý do/lịch sử snapshot và baseline | Mọi thành viên | 5 | Should | Quốc Hướng | UC-02 |
+| US-10 | Lập Test Plan: mục tiêu, phạm vi, entry/exit, môi trường, test | Tester | 3 | Must | Đức Huy | UC-14 |
+| US-11 | Tạo/sửa ca kiểm thử; giữ lịch sử execution khi revision đổi | Tester | 5 | Must | Đức Huy | UC-04 |
+| US-12 | Link/unlink TestCase với nhiều baseline; cặp link duy nhất | Tester | 5 | Must | Đức Huy | UC-04 |
+| US-13 | Tra cứu/lọc thư viện ca kiểm thử theo plan/status/priority/review | Mọi thành viên xem; Tester sửa | 3 | Should | Đức Huy | UC-04 |
+| US-14 | Ghi execution bất biến theo revision test và tập baseline | Tester | 5 | Must | Đức Huy | UC-05 |
+| US-15 | Tạo lỗi EXECUTION từ FAILED hoặc MANUAL với baseline | Tester | 5 | Must | Đức Huy | UC-06 |
+| US-16 | PM phân công/reject; Developer được giao start/resolve | PM/Developer | 5 | Must | Đức Huy | UC-06 |
+| US-17 | Chọn target xác minh, retest mới và đóng/mở lại lỗi | Tester | 5 | Must | Đức Huy | UC-11 |
+| US-18 | Danh sách lỗi, lọc, chi tiết nguồn và lịch sử | Mọi thành viên | 5 | Should | Đức Huy | UC-06 |
+| US-19 | Ma trận Requirement → Test Case → Bug, hiện hành và lịch sử | Mọi thành viên | 8 | Must | Quốc Hướng và Đức Huy | UC-07 |
+| US-20 | Nhận diện requirement hoạt động chưa có test | Mọi thành viên; PM/Tester điều phối | 3 | Must | Quốc Hướng | UC-07 |
+| US-21 | NEEDS_REVIEW khi baseline đổi; review từng link; thông báo | Tester; PM duyệt baseline | 5 | Must | Quốc Hướng | UC-03, UC-12 |
+| US-22 | Truy ngược lỗi về execution/version lúc phát hiện | Mọi thành viên | 3 | Should | Đức Huy | UC-07 |
+| US-23 | Dashboard coverage/pass rate/tiến độ; null khi mẫu số 0 | Mọi thành viên | 5 | Must | Quốc Hướng | UC-08 |
+| US-24 | Phân bố đủ 5 severity, phân biệt priority và trạng thái lỗi | Mọi thành viên | 3 | Should | Quốc Hướng | UC-08 |
+| US-25 | CSV theo bộ lọc, HTML/in PDF để hỗ trợ báo cáo | Mọi thành viên; PM tổng hợp báo cáo học phần | 5 | Must | Quốc Hướng | UC-15 |
 
----
+## 3. Tổng nỗ lực và phân công
 
-## 3. Danh mục Chi tiết Product Backlog
+| Phạm vi | Số Story | SP |
+| --- | ---: | ---: |
+| Must | 19 | 89 |
+| Should | 6 | 21 |
+| Tổng | 25 | 110 |
+| Quốc Hướng phụ trách chính | 13 | 55 |
+| Đức Huy phụ trách chính | 11 | 47 |
+| Phối hợp US-19 | 1 | 8 |
 
-### EPIC-01: Quản lý Dự án & Phân quyền Thành viên (Project & Member Management)
-*Mục tiêu: Cung cấp nền tảng quản trị không gian làm việc cho các nhóm phát triển và cơ chế phân quyền RBAC cho 3 vai trò: Project Manager, Developer, Tester.*
+Tổng 110 SP được cộng từ từng dòng, sửa sai số 114 SP/25 SP Should ở bản lịch sử. Không tăng phạm vi để khớp số tổng cũ. Ước lượng vẫn cần hai thành viên xác nhận lại; review chéo và tổng hợp báo cáo là việc chung, không quy thành số Story riêng.
 
-| Story ID | Tên User Story | Vai trò | Tóm tắt nhu cầu & Giá trị | SP | Priority | Phụ trách chính |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: |
-| **US-01** | Đăng ký & Đăng nhập hệ thống | User | Đăng nhập bằng tài khoản bảo mật JWT để truy cập không gian làm việc. | 3 | **Must** | Đức Huy |
-| **US-02** | Tạo mới & Quản lý Dự án | PM | Tạo dự án mới, cấu hình mã dự án (Key), mô tả và thời gian thực hiện. | 3 | **Must** | Quốc Hướng |
-| **US-03** | Mời & Phân quyền Thành viên | PM | Mời thành viên tham gia dự án và gán vai trò: Project Manager, Developer, hoặc Tester. | 5 | **Must** | Quốc Hướng |
-| **US-04** | Xem thông tin Hồ sơ & Chuyển đổi Dự án | All | Xem danh sách các dự án mình tham gia và chuyển đổi linh hoạt. | 2 | **Should** | Quốc Hướng |
+## 4. Trọng tâm Sprint 2 và hai tuần kế tiếp
 
----
+| Mốc | Quốc Hướng — trưởng nhóm | Đức Huy | Đầu ra chung |
+| --- | --- | --- | --- |
+| Trước khi chốt báo cáo 11/10 | Rà soát Story/Use Case, vai trò, Project/Requirement/Version và điểm chưa chốt | Rà soát ERD, Test Plan/Case/Execution/Defect, coverage và bằng chứng retest | Một bộ thuật ngữ/quan hệ/AC nhất quán; hai người xác nhận, ghi rõ hạn chế |
+| Sprint 3, 12/10–25/10 | Thiết kế frontend quản lý project/member/backlog, UI PM và ngữ cảnh chuyển dự án | Thiết kế backend/database, JWT/membership và API project/member | Đối chiếu thiết kế với prototype hiện có; kiểm chứng nền tảng theo kế hoạch học phần |
 
-### EPIC-02: Quản lý Yêu cầu Phần mềm & Phiên bản (Requirements Management & Versioning)
-*Mục tiêu: Quản lý tập trung mọi loại yêu cầu phần mềm (FR, NFR, User Stories), theo dõi vòng đời trạng thái và lịch sử phiên bản.*
+Sprint 2 ghi nhận phân tích và review; phần prototype/mã có sẵn là nguồn tham khảo. Trạng thái runtime và kết quả kiểm thử không được chuyển từ nhật ký 22–24/09 sang kỳ 28/09–11/10 nếu chưa có kiểm chứng mới.
 
-| Story ID | Tên User Story | Vai trò | Tóm tắt nhu cầu & Giá trị | SP | Priority | Phụ trách chính |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: |
-| **US-05** | Tạo mới Yêu cầu Phần mềm | PM/Dev | Khởi tạo yêu cầu với mã định danh, tiêu đề, mô tả, phân loại (FR/NFR/User Story) và mức ưu tiên. | 5 | **Must** | Quốc Hướng |
-| **US-06** | Phân loại & Lọc Backlog Yêu cầu | All | Lọc yêu cầu theo loại (FR/NFR), trạng thái, độ ưu tiên hoặc tìm kiếm từ khóa. | 3 | **Must** | Quốc Hướng |
-| **US-07** | Phê duyệt & Chuyển trạng thái Yêu cầu | PM | Phê duyệt yêu cầu từ `Draft` $\rightarrow$ `UnderReview` $\rightarrow$ `Approved` để bắt đầu phát triển. | 3 | **Must** | Quốc Hướng |
-| **US-08** | Cập nhật & Tạo Phiên bản Mới (Versioning) | PM | Chỉnh sửa yêu cầu đã phê duyệt, hệ thống tự sinh phiên bản tiếp theo (`v1.1`, `v2.0`) và lưu snapshot lịch sử. | 8 | **Must** | Quốc Hướng |
-| **US-09** | Xem Lịch sử Thay đổi (Change Log & Diff) | All | Xem danh sách các phiên bản cũ và chi tiết sự khác biệt (diff) giữa các phiên bản. | 5 | **Should** | Quốc Hướng |
+## 5. Quyết định và giới hạn
 
----
-
-### EPIC-03: Quản lý Kế hoạch & Ca Kiểm thử (Test Planning & Test Case Management)
-*Mục tiêu: Hỗ trợ đội ngũ QA/Tester tổ chức kế hoạch kiểm thử theo chuẩn ISO 29119 / IEEE 829 và thiết kế ca kiểm thử chi tiết.*
-
-| Story ID | Tên User Story | Vai trò | Tóm tắt nhu cầu & Giá trị | SP | Priority | Phụ trách chính |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: |
-| **US-10** | Tạo Kế hoạch Kiểm thử (Test Plan) | Tester | Tạo đợt kiểm thử với mục tiêu, phạm vi sprint và tiêu chí bắt đầu/kết thúc. | 3 | **Must** | Đức Huy |
-| **US-11** | Thiết kế Ca Kiểm thử (Test Case Authoring) | Tester | Nhập ca kiểm thử với tiền điều kiện, các bước thực hiện, dữ liệu test và kết quả mong đợi. | 5 | **Must** | Đức Huy |
-| **US-12** | Liên kết Ca Kiểm thử với Yêu cầu | Tester | Gán trực tiếp Test Case với một hoặc nhiều Requirement để phục vụ truy vết. | 5 | **Must** | Đức Huy |
-| **US-13** | Quản lý & Lọc Thư viện Ca Kiểm thử | Tester | Xem danh sách test cases, nhóm theo Test Plan hoặc lọc theo độ ưu tiên/trạng thái. | 3 | **Should** | Đức Huy |
-
----
-
-### EPIC-04: Thực thi Kiểm thử & Quản lý Vòng đời Lỗi (Execution & Defect Tracking)
-*Mục tiêu: Cho phép Tester chạy kiểm thử thực tế, ghi nhận kết quả và mở báo cáo lỗi với vòng đời trạng thái chặt chẽ.*
-
-| Story ID | Tên User Story | Vai trò | Tóm tắt nhu cầu & Giá trị | SP | Priority | Phụ trách chính |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: |
-| **US-14** | Thực thi Kiểm thử (Log Test Execution) | Tester | Ghi nhận kết quả chạy test case: `Passed`, `Failed`, `Blocked`, hoặc `Skipped` kèm kết quả thực tế. | 5 | **Must** | Đức Huy |
-| **US-15** | Báo cáo Lỗi Tức thì từ Test Case Thất bại | Tester | Khi test case bị `Failed`, hệ thống hỗ trợ mở Defect với 1 cú nhấp chuột, tự động trích xuất thông tin liên quan. | 5 | **Must** | Đức Huy |
-| **US-16** | Phân công & Cập nhật Trạng thái Lỗi | PM/Dev | PM phân công lỗi cho Developer; Developer chuyển trạng thái sang `In Progress` và `Resolved`. | 5 | **Must** | Đức Huy |
-| **US-17** | Kiểm thử lại & Đóng Lỗi (Retest & Close) | Tester | Tester kiểm thử lại lỗi đã sửa; nếu đạt chuyển sang `Closed`, nếu chưa đạt chuyển sang `Reopened`. | 5 | **Must** | Đức Huy |
-| **US-18** | Bảng Theo dõi Lỗi Trực quan (Defect Board) | All | Xem danh sách lỗi theo dạng bảng hoặc Kanban cột trạng thái, lọc theo mức độ nghiêm trọng (Severity). | 5 | **Should** | Đức Huy |
-
----
-
-### EPIC-05: Ma trận Truy vết Hai chiều & Phân tích Tác động (Traceability & Impact Analysis)
-*Mục tiêu: Điểm nhấn cốt lõi của Đề tài 119 - Trực quan hóa mối liên kết khép kín Requirement $\longleftrightarrow$ Test Case $\longleftrightarrow$ Bug và cảnh báo tác động.*
-
-| Story ID | Tên User Story | Vai trò | Tóm tắt nhu cầu & Giá trị | SP | Priority | Phụ trách chính |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: |
-| **US-19** | Xem Ma trận Truy vết Hai chiều | All | Bảng ma trận tổng hợp trực quan: mỗi hàng hiển thị Requirement, các Test Cases liên kết và các Bugs phát sinh. | 8 | **Must** | Quốc Hướng & Đức Huy |
-| **US-20** | Cảnh báo Yêu cầu Mồ côi (Orphan Requirements) | PM/QA | Hệ thống tự động phát hiện và làm nổi bật các yêu cầu chưa có bất kỳ Test Case nào kiểm tra. | 3 | **Must** | Quốc Hướng |
-| **US-21** | Cảnh báo Tác động khi Cập nhật Phiên bản | Tester | Khi một yêu cầu nâng phiên bản, hệ thống cảnh báo và đánh dấu cờ "Cần kiểm thử lại" trên các test cases liên quan. | 5 | **Must** | Quốc Hướng |
-| **US-22** | Truy vết Ngược từ Lỗi về Yêu cầu (Backward Trace) | Dev | Từ một lỗi cụ thể, dễ dàng truy vết ngược lại xem lỗi này thuộc ca kiểm thử nào và bắt nguồn từ yêu cầu gốc nào. | 3 | **Should** | Đức Huy |
-
----
-
-### EPIC-06: Dashboard Chỉ số Chất lượng & Báo cáo Tiến độ (Dashboard & Reporting)
-*Mục tiêu: Cung cấp bức tranh toàn cảnh về tiến độ, chất lượng và hỗ trợ tự động hóa xuất báo cáo 2 tuần/lần.*
-
-| Story ID | Tên User Story | Vai trò | Tóm tắt nhu cầu & Giá trị | SP | Priority | Phụ trách chính |
-| :---: | :--- | :---: | :--- | :---: | :---: | :---: |
-| **US-23** | Dashboard Tổng quan Tiến độ & Chất lượng | All | Thống kê số lượng yêu cầu, tỷ lệ bao phủ test case, tỷ lệ pass/fail, số lỗi còn tồn đọng. | 5 | **Must** | Quốc Hướng |
-| **US-24** | Biểu đồ Phân bố Lỗi theo Mức độ Nghiêm trọng | PM/QA | Biểu đồ phân bổ lỗi (Blocker, Critical, Major, Minor) phục vụ đánh giá tiêu chí nghiệm thu. | 3 | **Should** | Quốc Hướng |
-| **US-25** | Xuất Báo cáo Tiến độ Định kỳ | PM | Tạo và xuất nội dung báo cáo tiến độ chuẩn bị cho đợt nộp 2 tuần/lần theo mẫu của GVHD ThS. Võ Tuấn Kiệt. | 5 | **Must** | Quốc Hướng |
-
----
-
-## 4. Tổng kết Nỗ lực & Lộ trình Triển khai
-
-- **Tổng số User Stories**: **25 User Stories**.
-- **Tổng số Story Points ước tính**: **114 Story Points**.
-  - Must Have: **89 Story Points** (Ưu tiên số 1 hoàn thành trong các Sprint 3 đến 6).
-  - Should Have: **25 Story Points** (Hoàn thiện trong Sprint 6 và 7).
-- **Phân bổ theo vai trò phụ trách**:
-  - Trần Hữu Quốc Hướng: 13 User Stories (~58 SP)
-  - Nguyễn Lê Đức Huy: 11 User Stories (~48 SP)
-  - Phối hợp chung: 1 User Story (~8 SP)
+- Giữ RequirementTestCase nhiều–nhiều, execution snapshot và tập version; không dùng bảng link chứa bộ ba requirement/test/defect.
+- Version tăng theo sequence v1/v2…; không UI major/minor trong hợp đồng hiện có.
+- PM không có quyền thực thi kiểm thử thay Tester; Developer không duyệt baseline hoặc đóng lỗi. Không dùng role switcher như cơ chế phân quyền.
+- US-25 xuất dữ liệu/tổng hợp HTML để hỗ trợ báo cáo; không tự tạo nội dung xác nhận theo mẫu GVHD hoặc tự nộp.
+- Thông báo trong ứng dụng được mô tả trong US-16/US-21 và UC-12, không tạo Epic ngoài phạm vi.
+- Không AI/RAG, GitHub/GitLab, commit/PR traceability, CI/CD dashboard, static analysis, Quality Gate hoặc microservices trong sản phẩm Đồ án 1. Kiểm thử mã ứng dụng là hoạt động phát triển, không thêm tính năng đo code coverage cho dự án khách hàng.
+- Các câu hỏi về người duyệt độc lập, trạng thái tiến độ yêu cầu và hạn chế retest sau RESOLVED được ghi tập trung ở [User Stories, mục 5](USER_STORIES_DETAILED.md).

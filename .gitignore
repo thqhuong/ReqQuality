@@ -61,6 +61,11 @@ jspm_packages/
 .env.production.local
 .env.local
 
+# Local development database and browser verification artifacts
+.local/
+test-results/
+playwright-report/
+
 # Stores VSCode versions used for testing
 .vscode-test
 
@@ -79,3 +84,10 @@ desktop.ini
 ~$*.docx
 ~$*.xlsx
 ~$*.pptx
+
+# Publication-local exclusions
+tmp/
+.worktrees/
+.superpowers/
+.env.*
+!.env.example

@@ -1,0 +1,169 @@
+{
+  "description": "Bản workspace trước rà soát 10/10/2026; tên thư mục kế thừa từ nguồn.",
+  "source_workspace": "D:\\Hoc\\HK5\\SE121 - Đồ án 1",
+  "source_backup": "backup-20261011-143025",
+  "source_collected_at": "2026-10-11T14:30:28.238909+07:00",
+  "prepared_at": "2026-10-11T14:34:24.123492+07:00",
+  "timezone": "Asia/Saigon",
+  "git_head_at_collection": "b565704e1b7f8d197a0a7375224866b7614daa11",
+  "git_snapshot_claim": false,
+  "preservation": "Copied from the verified workspace backup, not reconstructed from Git history.",
+  "files": [
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/architecture/DATABASE_ERD.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/architecture/DATABASE_ERD.md",
+      "sha256": "be5616d6413accfc514877363c76fdce981a9157c3f3c57be0a1a5cd2229ef35",
+      "size_bytes": 18307,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/architecture/DOMAIN_MODEL.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/architecture/DOMAIN_MODEL.md",
+      "sha256": "fe5438a49687ea0e459cb9d3bb009a3903c250829eae194380b7fe0e13c1aab5",
+      "size_bytes": 12148,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/architecture/TRACEABILITY_MATRIX_AND_TEST_FLOW.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/architecture/TRACEABILITY_MATRIX_AND_TEST_FLOW.md",
+      "sha256": "d3a8be304900b2a4a07e87d82c9a56cdb0546d4d82374acac8208142a8405a4f",
+      "size_bytes": 10682,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/sqa/TEST_PROCESS_AND_DEFECT_LIFECYCLE.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/sqa/TEST_PROCESS_AND_DEFECT_LIFECYCLE.md",
+      "sha256": "e3e8b15ae29d0c4b3790f9c94acee20ec2c78d648537b975299aeb800cbec504",
+      "size_bytes": 11910,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/srs/PRODUCT_BACKLOG.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/PRODUCT_BACKLOG.md",
+      "sha256": "8db91b880495dd04864f7c333206854fa46b048c9baba083742016ab5c42a84a",
+      "size_bytes": 11471,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/srs/SYSTEM_SCOPE_AND_VISION.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/SYSTEM_SCOPE_AND_VISION.md",
+      "sha256": "6521c4d8cdecbeae168e68b6d975d7848b8a87620e0afff098d8a91a6b931380",
+      "size_bytes": 10643,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/srs/USE_CASE_SPECIFICATIONS.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/USE_CASE_SPECIFICATIONS.md",
+      "sha256": "2972ec1aaaaf14449d48fcda0d57b194f4371ffe9e8a9ef2281ea75168a7cb5d",
+      "size_bytes": 15363,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "docs/archive/sprint2-pre-review-20261010/srs/USER_STORIES_DETAILED.md",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/USER_STORIES_DETAILED.md",
+      "sha256": "9d6a52bf1d023ec11aa24b9f4678967d9b7f35a6d3d8476e8ace880b45a8d6cc",
+      "size_bytes": 16660,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    }
+  ],
+  "broken_relative_link_exception_count": 10,
+  "broken_relative_link_exceptions": [
+    {
+      "id": "archive-link-01",
+      "path": "docs/archive/sprint2-pre-review-20261010/architecture/DATABASE_ERD.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_MODEL.md",
+      "current_reference_path": "docs/architecture/IMPLEMENTATION_MODEL.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-02",
+      "path": "docs/archive/sprint2-pre-review-20261010/architecture/DOMAIN_MODEL.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_MODEL.md",
+      "current_reference_path": "docs/architecture/IMPLEMENTATION_MODEL.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-03",
+      "path": "docs/archive/sprint2-pre-review-20261010/architecture/TRACEABILITY_MATRIX_AND_TEST_FLOW.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_MODEL.md",
+      "current_reference_path": "docs/architecture/IMPLEMENTATION_MODEL.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-04",
+      "path": "docs/archive/sprint2-pre-review-20261010/sqa/TEST_PROCESS_AND_DEFECT_LIFECYCLE.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_ACCEPTANCE.md",
+      "current_reference_path": "docs/sqa/IMPLEMENTATION_ACCEPTANCE.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-05",
+      "path": "docs/archive/sprint2-pre-review-20261010/sqa/TEST_PROCESS_AND_DEFECT_LIFECYCLE.md",
+      "line": 3,
+      "original_target": "../architecture/IMPLEMENTATION_MODEL.md",
+      "current_reference_path": "docs/architecture/IMPLEMENTATION_MODEL.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-06",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/PRODUCT_BACKLOG.md",
+      "line": 3,
+      "original_target": "../REQQUALITY_IMPLEMENTATION_PLAN.md",
+      "current_reference_path": "docs/REQQUALITY_IMPLEMENTATION_PLAN.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-07",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/PRODUCT_BACKLOG.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_AMENDMENT.md",
+      "current_reference_path": "docs/srs/IMPLEMENTATION_AMENDMENT.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-08",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/SYSTEM_SCOPE_AND_VISION.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_AMENDMENT.md",
+      "current_reference_path": "docs/srs/IMPLEMENTATION_AMENDMENT.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-09",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/USE_CASE_SPECIFICATIONS.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_AMENDMENT.md",
+      "current_reference_path": "docs/srs/IMPLEMENTATION_AMENDMENT.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    },
+    {
+      "id": "archive-link-10",
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/USER_STORIES_DETAILED.md",
+      "line": 3,
+      "original_target": "IMPLEMENTATION_AMENDMENT.md",
+      "current_reference_path": "docs/srs/IMPLEMENTATION_AMENDMENT.md",
+      "reason": "Preserved original relative link in a byte-exact workspace archive."
+    }
+  ],
+  "historical_environment_links": [
+    {
+      "path": "docs/archive/sprint2-pre-review-20261010/srs/SYSTEM_SCOPE_AND_VISION.md",
+      "line": 66,
+      "original_target": "file:///d:/Hoc/HK5/SE121%20-%20Đồ%20án%201/charter/De%20Cuong%20DA1%20-%20Nhom05.docx",
+      "current_reference_path": "charter/De Cuong DA1 - Nhom05.docx",
+      "reason": "Original machine-specific reference preserved as historical bytes."
+    }
+  ]
+}
