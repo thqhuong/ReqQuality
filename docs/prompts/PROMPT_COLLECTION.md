@@ -1,5 +1,7 @@
 # BỘ SƯU TẬP PROMPT ENGINEERING (PROMPT COLLECTION FOR REQQUALITY)
 
+> **Bổ sung 11/10/2026:** [Nhật ký prompt công bố lịch sử](2026-10-11-publication.md) ghi kế hoạch commit/push, bảo toàn nguồn và giới hạn xác minh của đợt này.
+
 > **Bổ sung 22/09/2026:** [Nhật ký prompt triển khai cải tổ](2026-09-22-implementation.md) ghi yêu cầu người dùng, phân chia, output và giới hạn kiểm chứng. Các prompt nghiên cứu trước đây được giữ nguyên để truy vết.
 
 > **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM
