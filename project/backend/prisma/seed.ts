@@ -1,319 +1,519 @@
-// Seed script for ReqQuality Database
-// Populates realistic demonstration data for SE121 Capstone Project 1
-
-import { PrismaClient, ProjectRole, RequirementType, RequirementPriority, RequirementStatus, TestPriority, TestCaseStatus, ExecutionStatus, DefectSeverity, DefectPriority, DefectStatus, LinkType, LinkStatus } from '@prisma/client';
-import * as bcrypt from 'bcrypt';
+import "dotenv/config";
+import {
+  PrismaClient,
+  Prisma,
+  ProjectRole,
+  RequirementType,
+  ExecutionStatus,
+  DefectStatus,
+  DefectSeverity,
+} from "@prisma/client";
+import * as bcrypt from "bcrypt";
 
 const prisma = new PrismaClient();
-
+const DEMO_MARKER = "[ReqQuality demo v1]";
 async function main() {
-  console.log('Seeding ReqQuality database with Group 05 sample data...');
-
-  // 1. Clean existing records (in reverse dependency order)
-  await prisma.traceabilityLink.deleteMany();
-  await prisma.defect.deleteMany();
-  await prisma.testExecution.deleteMany();
-  await prisma.testCase.deleteMany();
-  await prisma.testPlan.deleteMany();
-  await prisma.requirementVersion.deleteMany();
-  await prisma.requirement.deleteMany();
-  await prisma.projectMember.deleteMany();
-  await prisma.project.deleteMany();
-  await prisma.user.deleteMany();
-
-  // 2. Create Users
-  const passwordHash = await bcrypt.hash('Uit@2026!Secure', 10);
-
-  const huong = await prisma.user.create({
-    data: {
-      email: '24520644@gm.uit.edu.vn',
-      fullName: 'Trần Hữu Quốc Hướng',
-      passwordHash,
-      isActive: true,
+  const passwordHash = await bcrypt.hash(
+    process.env.DEMO_PASSWORD || "ReqQuality123!",
+    12,
+  );
+  const accounts = [
+    {
+      email: "pm@reqquality.local",
+      fullName: "Quốc Hướng · Project Manager",
+      role: ProjectRole.PROJECT_MANAGER,
     },
-  });
-
-  const huy = await prisma.user.create({
-    data: {
-      email: '24520680@gm.uit.edu.vn',
-      fullName: 'Nguyễn Lê Đức Huy',
-      passwordHash,
-      isActive: true,
+    {
+      email: "dev@reqquality.local",
+      fullName: "Developer Demo",
+      role: ProjectRole.DEVELOPER,
     },
-  });
-
-  const devDemo = await prisma.user.create({
-    data: {
-      email: 'dev.sample@uit.edu.vn',
-      fullName: 'Nguyễn Văn Phát Triển',
-      passwordHash,
-      isActive: true,
+    {
+      email: "tester@reqquality.local",
+      fullName: "Đức Huy · Tester",
+      role: ProjectRole.TESTER,
     },
-  });
-
-  console.log('Created Users:', { huong: huong.fullName, huy: huy.fullName, devDemo: devDemo.fullName });
-
-  // 3. Create Project
-  const project = await prisma.project.create({
-    data: {
-      key: 'ECOMM',
-      name: 'Hệ Thống Bán Hàng Trực Tuyến E-Commerce',
-      description: 'Dự án mẫu thực tế phục vụ kiểm thử và truy vết yêu cầu phần mềm trong Đồ án 1.',
-      ownerId: huong.id,
-      startDate: new Date('2026-09-07'),
-      targetDate: new Date('2026-12-26'),
+  ];
+  await prisma.$transaction(
+    async (tx) => {
+      const users = [];
+      for (const account of accounts)
+        users.push(
+          await tx.user.upsert({
+            where: { email: account.email },
+            update: {},
+            create: {
+              email: account.email,
+              fullName: account.fullName,
+              passwordHash,
+            },
+          }),
+        );
+      const [pm, dev, tester] = users;
+      const existing = await tx.project.findUnique({ where: { key: "ECOMM" } });
+      if (existing) {
+        if (!existing.description?.startsWith(DEMO_MARKER))
+          throw new Error(
+            "Project key ECOMM is already used by non-demo data; seed has not modified that project.",
+          );
+        console.log("ECOMM sample already exists; existing data preserved.");
+      } else {
+        const project = await tx.project.create({
+          data: {
+            key: "ECOMM",
+            name: "Commerce · Quản lý bán hàng",
+            description:
+              DEMO_MARKER + " Dự án mẫu kiểm thử yêu cầu, phiên bản và lỗi.",
+            ownerId: pm.id,
+            startDate: new Date("2026-09-07"),
+            targetDate: new Date("2026-12-26"),
+            members: {
+              create: users.map((u, i) => ({
+                userId: u.id,
+                role: accounts[i].role,
+              })),
+            },
+          },
+        });
+        const definitions = [
+          [
+            "Đăng nhập và bảo vệ phiên người dùng",
+            "Cho phép đăng nhập bằng email/mật khẩu hợp lệ, từ chối mật khẩu sai và bảo vệ màn hình riêng tư.",
+            RequirementType.FUNCTIONAL,
+          ],
+          [
+            "Giỏ hàng kiểm tra tồn kho",
+            "Chỉ cho phép thêm số lượng sản phẩm dương và không vượt số lượng tồn kho.",
+            RequirementType.FUNCTIONAL,
+          ],
+          [
+            "Áp dụng mã giảm giá",
+            "Người mua áp dụng voucher hợp lệ, xem số tiền giảm và thông báo khi voucher hết hạn.",
+            RequirementType.USER_STORY,
+          ],
+          [
+            "Thanh toán và tổng tiền",
+            "Tính tổng đơn hàng chính xác bao gồm phí giao hàng và giảm giá.",
+            RequirementType.FUNCTIONAL,
+          ],
+          [
+            "Danh mục sản phẩm phản hồi ổn định",
+            "Danh mục trả về trong 500ms với bộ dữ liệu demo 100 sản phẩm; hiển thị trạng thái lỗi mạng rõ ràng.",
+            RequirementType.NON_FUNCTIONAL,
+          ],
+          [
+            "Theo dõi đơn hàng",
+            "Người mua theo dõi lịch sử và trạng thái đơn hàng của mình.",
+            RequirementType.USER_STORY,
+          ],
+        ] as const;
+        const reqs = [];
+        const versions = [];
+        for (let i = 0; i < definitions.length; i++) {
+          const [title, description, type] = definitions[i];
+          const req = await tx.requirement.create({
+            data: {
+              projectId: project.id,
+              reqCode: "ECOMM-REQ-" + String(i + 1).padStart(3, "0"),
+              title,
+              description,
+              type,
+              priority: i < 2 ? "HIGH" : "MEDIUM",
+              acceptanceCriteria:
+                "Kết quả đúng với mô tả và có thông báo lỗi cụ thể cho đầu vào không hợp lệ.",
+              storyPoints: i < 2 ? 5 : 3,
+              createdById: pm.id,
+              assignedToId: dev.id,
+              status: i === 5 ? "DRAFT" : "APPROVED",
+            },
+          });
+          const version = await tx.requirementVersion.create({
+            data: {
+              requirementId: req.id,
+              sequence: 1,
+              versionNumber: "v1",
+              title,
+              description,
+              type,
+              priority: req.priority,
+              acceptanceCriteria: req.acceptanceCriteria,
+              storyPoints: req.storyPoints,
+              modifiedById: pm.id,
+              changeReason: "Initial case study baseline",
+              reviewStatus: i === 5 ? "DRAFT" : "APPROVED",
+              approvedById: i === 5 ? undefined : pm.id,
+              approvedAt:
+                i === 5 ? undefined : new Date("2026-09-21T01:00:00Z"),
+            },
+          });
+          reqs.push(
+            await tx.requirement.update({
+              where: { id: req.id },
+              data: {
+                currentVersionId: version.id,
+                approvedVersionId: i === 5 ? undefined : version.id,
+              },
+            }),
+          );
+          versions.push(version);
+        }
+        const plan = await tx.testPlan.create({
+          data: {
+            projectId: project.id,
+            planCode: "ECOMM-TP-001",
+            title: "Kiểm thử chức năng mua hàng Sprint 2",
+            description: "Từ đăng nhập đến kiểm tra đơn hàng.",
+            objectives: "Kiểm tra luồng lõi và các trường hợp biên.",
+            scope: "Đăng nhập, giỏ hàng, voucher, thanh toán, danh mục.",
+            entryCriteria:
+              "Baseline yêu cầu đã duyệt; dữ liệu tồn kho và voucher sẵn sàng.",
+            exitCriteria:
+              "Đã thực thi toàn bộ test; không còn lỗi Blocker/Critical mở.",
+            environment: "Local demo",
+            leadTesterId: tester.id,
+          },
+        });
+        const caseDefinitions = [
+          ["Đăng nhập bằng thông tin hợp lệ", [0], "PASSED"],
+          ["Từ chối mật khẩu sai", [0], "PASSED"],
+          ["Chặn số lượng vượt tồn kho", [1], "FAILED"],
+          ["Chặn số lượng bằng không", [1], "FAILED"],
+          ["Voucher hợp lệ giảm đúng số tiền", [2], "PASSED"],
+          ["Voucher hết hạn bị từ chối", [2], "BLOCKED"],
+          ["Tổng tiền bao gồm phí giao hàng", [3], "PASSED"],
+          ["Không thu tiền hai lần khi gửi lặp", [3], "SKIPPED"],
+          ["Danh mục phản hồi trong thời gian cho phép", [4], "PASSED"],
+          ["Hiển thị thông báo khi lỗi mạng", [4], "FAILED"],
+          ["Giỏ hàng được giữ sau khi đăng nhập", [0, 1], "PASSED"],
+          ["Danh mục rỗng có hướng dẫn rõ ràng", [4], "PASSED"],
+        ] as const;
+        const cases = [];
+        const executions = [];
+        for (let i = 0; i < caseDefinitions.length; i++) {
+          const [title, requirements, status] = caseDefinitions[i];
+          const steps = [
+            {
+              action: "Chuẩn bị tài khoản và dữ liệu của kịch bản.",
+              expectedResult: "Dữ liệu tồn tại và môi trường sẵn sàng.",
+            },
+            {
+              action: title,
+              expectedResult:
+                "Kết quả tuân theo tiêu chí yêu cầu được liên kết.",
+            },
+          ];
+          const tc = await tx.testCase.create({
+            data: {
+              projectId: project.id,
+              testCode: "ECOMM-TC-" + String(i + 1).padStart(3, "0"),
+              title,
+              preconditions:
+                "Dự án demo đang hoạt động; sử dụng tài khoản thử nghiệm.",
+              testSteps: steps,
+              expectedResult:
+                "Ứng dụng phản hồi đúng theo tiêu chí chấp nhận, không phát sinh lỗi ngoài dự kiến.",
+              testData: "Tài khoản demo; sản phẩm A tồn kho 5; voucher DEMO10.",
+              priority: i < 4 ? "HIGH" : "MEDIUM",
+              authorId: tester.id,
+              planMemberships: { create: { testPlanId: plan.id } },
+              requirementLinks: {
+                create: requirements.map((ri) => ({
+                  projectId: project.id,
+                  requirementId: reqs[ri].id,
+                  reviewedVersionId: versions[ri].id,
+                  reviewedById: tester.id,
+                })),
+              },
+            },
+          });
+          const execution = await tx.testExecution.create({
+            data: {
+              projectId: project.id,
+              testCaseId: tc.id,
+              testPlanId: plan.id,
+              testCaseRevision: 1,
+              testCaseSnapshot: {
+                id: tc.id,
+                testCode: tc.testCode,
+                title: tc.title,
+                revision: 1,
+                preconditions: tc.preconditions,
+                testSteps: steps,
+                testData: tc.testData,
+                expectedResult: tc.expectedResult,
+              },
+              executedById: tester.id,
+              status: status as ExecutionStatus,
+              actualResult:
+                status === "PASSED"
+                  ? "Kết quả quan sát đúng mong đợi."
+                  : status === "FAILED"
+                    ? "Kết quả khác mong đợi; cần ghi nhận và xử lý lỗi."
+                    : status === "BLOCKED"
+                      ? "Dữ liệu dịch vụ voucher chưa sẵn sàng."
+                      : "Chưa kiểm thử gửi lặp trên môi trường demo.",
+              environment: "Local",
+              buildVersion: "demo-1",
+              executedAt: new Date(
+                "2026-09-21T02:" + String(i).padStart(2, "0") + ":00Z",
+              ),
+              requirementVersions: {
+                create: requirements.map((ri) => ({
+                  requirementVersionId: versions[ri].id,
+                })),
+              },
+            },
+          });
+          cases.push(tc);
+          executions.push(execution);
+        }
+        const bugDefs = [
+          {
+            title: "Giỏ hàng chấp nhận số lượng vượt tồn kho",
+            caseIndex: 2,
+            status: "ASSIGNED" as DefectStatus,
+            severity: "CRITICAL" as DefectSeverity,
+          },
+          {
+            title: "Không giải thích rõ voucher hết hạn",
+            caseIndex: 4,
+            status: "NEW" as DefectStatus,
+            severity: "MINOR" as DefectSeverity,
+            manual: true,
+          },
+          {
+            title: "Giỏ hàng chấp nhận số lượng bằng không",
+            caseIndex: 3,
+            status: "RESOLVED" as DefectStatus,
+            severity: "MAJOR" as DefectSeverity,
+          },
+          {
+            title: "Thông báo lỗi mạng không có nút thử lại",
+            caseIndex: 9,
+            status: "CLOSED" as DefectStatus,
+            severity: "MINOR" as DefectSeverity,
+          },
+        ];
+        for (let i = 0; i < bugDefs.length; i++) {
+          const d = bugDefs[i];
+          const tc = cases[d.caseIndex];
+          const versionIds = caseDefinitions[d.caseIndex][1].map(
+            (ri) => versions[ri].id,
+          );
+          const defect = await tx.defect.create({
+            data: {
+              projectId: project.id,
+              defectCode: "ECOMM-BUG-" + String(i + 1).padStart(3, "0"),
+              source: d.manual ? "MANUAL" : "EXECUTION",
+              testExecutionId: d.manual
+                ? undefined
+                : executions[d.caseIndex].id,
+              title: d.title,
+              description:
+                "Lỗi được ghi nhận trong case study thương mại điện tử. Xem các bước tái hiện để xác minh.",
+              stepsToReproduce:
+                "1. Chuẩn bị dữ liệu mẫu. 2. " +
+                tc.title +
+                ". 3. Quan sát kết quả không đúng tiêu chí.",
+              severity: d.severity,
+              priority: i === 0 ? "HIGH" : "MEDIUM",
+              status: d.status,
+              reporterId: tester.id,
+              assigneeId: d.status === "NEW" ? undefined : dev.id,
+              createdAt: new Date("2026-09-21T03:00:00Z"),
+              resolutionNotes: ["RESOLVED", "CLOSED"].includes(d.status)
+                ? "Đã bổ sung validation và thông báo hướng dẫn."
+                : undefined,
+              resolvedAt: ["RESOLVED", "CLOSED"].includes(d.status)
+                ? new Date("2026-09-21T05:00:00Z")
+                : undefined,
+              closedAt:
+                d.status === "CLOSED"
+                  ? new Date("2026-09-21T06:00:00Z")
+                  : undefined,
+              verificationTestCaseId: ["RESOLVED", "CLOSED"].includes(d.status)
+                ? tc.id
+                : undefined,
+              verificationTestCaseRevision: ["RESOLVED", "CLOSED"].includes(
+                d.status,
+              )
+                ? 1
+                : undefined,
+              verificationVersionIds: ["RESOLVED", "CLOSED"].includes(d.status)
+                ? versionIds
+                : [],
+              verificationNote: ["RESOLVED", "CLOSED"].includes(d.status)
+                ? "Ca kiểm thử tái hiện đúng điều kiện lỗi."
+                : undefined,
+              requirementVersions: {
+                create: versionIds.map((requirementVersionId) => ({
+                  requirementVersionId,
+                })),
+              },
+              history: {
+                create: {
+                  toStatus: "NEW",
+                  actorId: tester.id,
+                  note: "Initial report",
+                  createdAt: new Date("2026-09-21T03:00:00Z"),
+                },
+              },
+            },
+          });
+          if (d.status !== "NEW")
+            await tx.defectStatusHistory.create({
+              data: {
+                defectId: defect.id,
+                fromStatus: "NEW",
+                toStatus: "ASSIGNED",
+                actorId: pm.id,
+                note: "Assigned for investigation",
+                createdAt: new Date("2026-09-21T03:30:00Z"),
+              },
+            });
+          if (["RESOLVED", "CLOSED"].includes(d.status)) {
+            await tx.defectStatusHistory.createMany({
+              data: [
+                {
+                  defectId: defect.id,
+                  fromStatus: "ASSIGNED",
+                  toStatus: "IN_PROGRESS",
+                  actorId: dev.id,
+                  createdAt: new Date("2026-09-21T04:00:00Z"),
+                },
+                {
+                  defectId: defect.id,
+                  fromStatus: "IN_PROGRESS",
+                  toStatus: "RESOLVED",
+                  actorId: dev.id,
+                  note: "Fix ready for verification",
+                  createdAt: new Date("2026-09-21T05:00:00Z"),
+                },
+              ],
+            });
+          }
+          if (d.status === "CLOSED") {
+            const pass = await tx.testExecution.create({
+              data: {
+                projectId: project.id,
+                testCaseId: tc.id,
+                testCaseRevision: 1,
+                testCaseSnapshot: executions[d.caseIndex]
+                  .testCaseSnapshot as Prisma.InputJsonValue,
+                executedById: tester.id,
+                status: "PASSED",
+                actualResult:
+                  "Nút thử lại xuất hiện và tải lại danh mục thành công.",
+                executedAt: new Date("2026-09-21T06:00:00Z"),
+                requirementVersions: {
+                  create: versionIds.map((requirementVersionId) => ({
+                    requirementVersionId,
+                  })),
+                },
+              },
+            });
+            await tx.defectStatusHistory.create({
+              data: {
+                defectId: defect.id,
+                fromStatus: "RESOLVED",
+                toStatus: "CLOSED",
+                actorId: tester.id,
+                testExecutionId: pass.id,
+                note: "Retest passed",
+                createdAt: new Date("2026-09-21T06:00:00Z"),
+              },
+            });
+          }
+        }
+        const original = versions[0];
+        const v2 = await tx.requirementVersion.create({
+          data: {
+            requirementId: reqs[0].id,
+            sequence: 2,
+            versionNumber: "v2",
+            title: original.title,
+            description:
+              original.description +
+              " Phiên đăng nhập hết hạn sau 30 phút không hoạt động.",
+            type: original.type,
+            priority: original.priority,
+            acceptanceCriteria: original.acceptanceCriteria,
+            modifiedById: pm.id,
+            reviewStatus: "APPROVED",
+            approvedById: pm.id,
+            approvedAt: new Date("2026-09-21T07:00:00Z"),
+            changeReason:
+              "Bổ sung thời gian hết hạn phiên để cần rà soát kiểm thử.",
+          },
+        });
+        await tx.requirement.update({
+          where: { id: reqs[0].id },
+          data: {
+            currentVersionId: v2.id,
+            approvedVersionId: v2.id,
+            currentVersion: "v2",
+            description: v2.description,
+            revision: 2,
+          },
+        });
+        await tx.requirementTestCase.updateMany({
+          where: { requirementId: reqs[0].id },
+          data: {
+            status: "NEEDS_REVIEW",
+            reviewReason:
+              "Baseline v2 bổ sung hết hạn phiên; kết quả cũ thuộc v1.",
+          },
+        });
+        await tx.notification.create({
+          data: {
+            projectId: project.id,
+            userId: tester.id,
+            type: "BASELINE_CHANGED",
+            title: "Rà soát test cho baseline mới",
+            message:
+              "ECOMM-REQ-001 đã duyệt v2; các kết quả v1 vẫn được giữ trong lịch sử.",
+            entityType: "requirement",
+            entityId: reqs[0].id,
+          },
+        });
+        console.log(
+          "Created ECOMM: 6 requirements, 12 cases, 4 defects, immutable execution/version evidence.",
+        );
+      }
+      const privateExisting = await tx.project.findUnique({
+        where: { key: "PRIVATE" },
+      });
+      if (!privateExisting)
+        await tx.project.create({
+          data: {
+            key: "PRIVATE",
+            name: "Dự án kiểm tra phân quyền",
+            description:
+              DEMO_MARKER +
+              " Chỉ PM là thành viên. Developer và Tester bị từ chối truy cập.",
+            ownerId: pm.id,
+            members: {
+              create: { userId: pm.id, role: ProjectRole.PROJECT_MANAGER },
+            },
+          },
+        });
+      else if (!privateExisting.description?.startsWith(DEMO_MARKER))
+        throw new Error(
+          "Project key PRIVATE belongs to non-demo data; no changes were made.",
+        );
     },
-  });
-
-  // 4. Assign Project Members (RBAC)
-  await prisma.projectMember.createMany({
-    data: [
-      { projectId: project.id, userId: huong.id, role: ProjectRole.PROJECT_MANAGER },
-      { projectId: project.id, userId: huy.id, role: ProjectRole.TESTER },
-      { projectId: project.id, userId: devDemo.id, role: ProjectRole.DEVELOPER },
-    ],
-  });
-
-  console.log('Created Project & Members for:', project.key);
-
-  // 5. Create Requirements
-  const req1 = await prisma.requirement.create({
-    data: {
-      reqCode: 'ECOMM-REQ-001',
-      projectId: project.id,
-      title: 'Xác thực người dùng bằng JWT Token',
-      description: 'Hệ thống cho phép người dùng đăng nhập bằng email/mật khẩu, cấp JWT token bảo mật và quản lý phiên làm việc.',
-      type: RequirementType.FUNCTIONAL,
-      priority: RequirementPriority.HIGH,
-      status: RequirementStatus.APPROVED,
-      currentVersion: 'v1.1',
-      storyPoints: 5,
-      createdById: huong.id,
-      assignedToId: devDemo.id,
+    {
+      timeout: 30000,
+      isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
     },
-  });
-
-  // Version snapshot for REQ-001 (v1.0)
-  await prisma.requirementVersion.create({
-    data: {
-      requirementId: req1.id,
-      versionNumber: 'v1.0',
-      title: 'Đăng nhập cơ bản bằng session',
-      description: 'Đăng nhập bằng email và mật khẩu lưu trong session cookie.',
-      type: RequirementType.FUNCTIONAL,
-      priority: RequirementPriority.HIGH,
-      changeReason: 'Chuyển sang cơ chế Stateless JWT theo tiêu chuẩn bảo mật ISO 25010.',
-      modifiedById: huong.id,
-    },
-  });
-
-  const req2 = await prisma.requirement.create({
-    data: {
-      reqCode: 'ECOMM-REQ-002',
-      projectId: project.id,
-      title: 'Thêm sản phẩm vào giỏ hàng và kiểm tra tồn kho',
-      description: 'Người dùng có thể chọn số lượng và thêm mặt hàng vào giỏ. Hệ thống phải kiểm tra số lượng tồn kho theo thời gian thực.',
-      type: RequirementType.FUNCTIONAL,
-      priority: RequirementPriority.HIGH,
-      status: RequirementStatus.IN_DEVELOPMENT,
-      currentVersion: 'v1.0',
-      storyPoints: 8,
-      createdById: huong.id,
-      assignedToId: devDemo.id,
-    },
-  });
-
-  const req3 = await prisma.requirement.create({
-    data: {
-      reqCode: 'ECOMM-REQ-003',
-      projectId: project.id,
-      title: 'Áp dụng mã khuyến mãi giảm giá đơn hàng',
-      description: 'Cho phép áp dụng voucher giảm giá phần trăm hoặc tiền mặt, kiểm tra điều kiện giá trị đơn hàng tối thiểu.',
-      type: RequirementType.FUNCTIONAL,
-      priority: RequirementPriority.MEDIUM,
-      status: RequirementStatus.UNDER_REVIEW,
-      currentVersion: 'v1.0',
-      storyPoints: 5,
-      createdById: huong.id,
-    },
-  });
-
-  const req4 = await prisma.requirement.create({
-    data: {
-      reqCode: 'ECOMM-REQ-004',
-      projectId: project.id,
-      title: 'Thời gian đáp ứng của API truy vấn sản phẩm dưới 200ms',
-      description: 'Thời gian phản hồi trung bình của API GET /api/v1/products phải nhỏ hơn hoặc bằng 200ms với 50 người dùng đồng thời.',
-      type: RequirementType.NON_FUNCTIONAL,
-      priority: RequirementPriority.HIGH,
-      status: RequirementStatus.APPROVED,
-      currentVersion: 'v1.0',
-      storyPoints: 3,
-      createdById: huong.id,
-    },
-  });
-
-  console.log('Created Requirements: REQ-001, REQ-002, REQ-003 (Orphan), REQ-004');
-
-  // 6. Create Test Plan
-  const testPlan = await prisma.testPlan.create({
-    data: {
-      planCode: 'ECOMM-TP-01',
-      projectId: project.id,
-      title: 'Kế Hoạch Kiểm Thử Tính Năng Cốt Lõi Sprint 2',
-      description: 'Kiểm thử chức năng xác thực JWT, giỏ hàng tồn kho và hiệu năng API.',
-      leadTesterId: huy.id,
-      startDate: new Date('2026-09-21'),
-      endDate: new Date('2026-10-04'),
-    },
-  });
-
-  // 7. Create Test Cases
-  const tc1 = await prisma.testCase.create({
-    data: {
-      testCode: 'ECOMM-TC-001',
-      projectId: project.id,
-      testPlanId: testPlan.id,
-      title: 'Kiểm tra đăng nhập thành công với thông tin hợp lệ',
-      preconditions: 'Tài khoản 24520644@gm.uit.edu.vn đã tồn tại trong CSDL.',
-      testSteps: [
-        { step: 1, action: 'Gửi POST request đến /api/v1/auth/login với email và mật khẩu đúng' },
-        { step: 2, action: 'Kiểm tra mã trạng thái HTTP trả về' },
-        { step: 3, action: 'Giải mã JWT payload và kiểm tra trường role' },
-      ],
-      expectedResult: 'HTTP 200 OK, trả về token hợp lệ chứa thông tin email và role PROJECT_MANAGER.',
-      priority: TestPriority.HIGH,
-      authorId: huy.id,
-    },
-  });
-
-  const tc2 = await prisma.testCase.create({
-    data: {
-      testCode: 'ECOMM-TC-002',
-      projectId: project.id,
-      testPlanId: testPlan.id,
-      title: 'Kiểm tra thêm sản phẩm vượt quá số lượng tồn kho',
-      preconditions: 'Sản phẩm SP-100 có số lượng tồn kho là 5 cái.',
-      testSteps: [
-        { step: 1, action: 'Đăng nhập vào hệ thống và chọn sản phẩm SP-100' },
-        { step: 2, action: 'Nhập số lượng mua là 10 cái (vượt quá 5)' },
-        { step: 3, action: 'Nhấn nút "Thêm vào giỏ hàng"' },
-      ],
-      expectedResult: 'Hệ thống báo lỗi: "Số lượng yêu cầu vượt quá tồn kho hiện có (tối đa 5)".',
-      priority: TestPriority.HIGH,
-      authorId: huy.id,
-    },
-  });
-
-  const tc3 = await prisma.testCase.create({
-    data: {
-      testCode: 'ECOMM-TC-003',
-      projectId: project.id,
-      testPlanId: testPlan.id,
-      title: 'Kiểm tra tải phản hồi của API danh mục sản phẩm',
-      preconditions: 'Database có ít nhất 100 sản phẩm mẫu.',
-      testSteps: [
-        { step: 1, action: 'Bắn 50 requests đồng thời trong 1 giây đến /api/v1/products' },
-        { step: 2, action: 'Đo thời gian phản hồi trung bình (latency)' },
-      ],
-      expectedResult: '95% requests có độ trễ dưới 200ms, không có lỗi 5xx.',
-      priority: TestPriority.MEDIUM,
-      authorId: huy.id,
-    },
-  });
-
-  console.log('Created Test Cases: TC-001, TC-002, TC-003');
-
-  // 8. Test Executions
-  const exec1 = await prisma.testExecution.create({
-    data: {
-      testCaseId: tc1.id,
-      executedById: huy.id,
-      status: ExecutionStatus.PASSED,
-      actualResult: 'Hệ thống cấp token hợp lệ, giải mã thấy role đúng.',
-      durationMs: 45,
-    },
-  });
-
-  const exec2 = await prisma.testExecution.create({
-    data: {
-      testCaseId: tc2.id,
-      executedById: huy.id,
-      status: ExecutionStatus.FAILED,
-      actualResult: 'Hệ thống vẫn cho phép thêm 10 sản phẩm vào giỏ và không hiển thị cảnh báo chặn.',
-      durationMs: 120,
-    },
-  });
-
-  const exec3 = await prisma.testExecution.create({
-    data: {
-      testCaseId: tc3.id,
-      executedById: huy.id,
-      status: ExecutionStatus.PASSED,
-      actualResult: 'Thời gian đáp ứng trung bình đạt 112ms, kiểm thử đạt chuẩn ISO 25010.',
-      durationMs: 112,
-    },
-  });
-
-  console.log('Created Test Executions: TC-001 (PASS), TC-002 (FAIL), TC-003 (PASS)');
-
-  // 9. Defect triggered from FAILED Test Execution (TC-002)
-  const defect = await prisma.defect.create({
-    data: {
-      defectCode: 'ECOMM-BUG-001',
-      projectId: project.id,
-      testExecutionId: exec2.id,
-      title: 'Không kiểm tra số lượng tồn kho khi thêm vào giỏ hàng',
-      description: 'Lập trình viên thiếu điều kiện kiểm tra tồn kho tại controller giỏ hàng, dẫn đến việc người dùng có thể mua số lượng âm hoặc vượt quá tồn kho.',
-      stepsToReproduce: '1. Chọn sản phẩm có tồn kho 5.\n2. Nhập số lượng 10.\n3. Nhấn Thêm giỏ hàng.\n4. Giỏ hàng ghi nhận 10 cái.',
-      severity: DefectSeverity.CRITICAL,
-      priority: DefectPriority.HIGH,
-      status: DefectStatus.ASSIGNED,
-      reporterId: huy.id,
-      assigneeId: devDemo.id,
-    },
-  });
-
-  console.log('Created Defect BUG-001 linked to TC-002');
-
-  // 10. Traceability Links (The Core Highlight of Capstone 1)
-  await prisma.traceabilityLink.createMany({
-    data: [
-      {
-        projectId: project.id,
-        requirementId: req1.id,
-        testCaseId: tc1.id,
-        linkType: LinkType.COVERS,
-        status: LinkStatus.VALID,
-      },
-      {
-        projectId: project.id,
-        requirementId: req2.id,
-        testCaseId: tc2.id,
-        defectId: defect.id, // Full chain: Req -> TC -> Defect!
-        linkType: LinkType.DEFECT_OF,
-        status: LinkStatus.VALID,
-      },
-      {
-        projectId: project.id,
-        requirementId: req4.id,
-        testCaseId: tc3.id,
-        linkType: LinkType.COVERS,
-        status: LinkStatus.VALID,
-      },
-    ],
-  });
-
-  console.log('Established Bi-directional Traceability Links (Req <-> TC <-> Bug)');
-  console.log('Notice: REQ-003 has 0 test cases (Orphan Requirement detected!)');
-  console.log('Seed completed successfully!');
+  );
+  console.log(
+    "Safe seed complete. Re-running preserves all existing records and passwords.",
+  );
 }
-
 main()
-  .catch((e) => {
-    console.error(e);
-    process.exit(1);
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
   })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  .finally(() => prisma.$disconnect());
