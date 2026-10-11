@@ -1,0 +1,168 @@
+{
+  "description": "Các bản nháp, script báo cáo và chuẩn cũ trước công bố Git.",
+  "source_workspace": "D:\\Hoc\\HK5\\SE121 - Đồ án 1",
+  "source_backup": "backup-20261011-143025",
+  "source_collected_at": "2026-10-11T14:30:28.238909+07:00",
+  "prepared_at": "2026-10-11T14:34:24.123492+07:00",
+  "timezone": "Asia/Saigon",
+  "git_head_at_collection": "b565704e1b7f8d197a0a7375224866b7614daa11",
+  "git_snapshot_claim": false,
+  "preservation": "Copied from the verified workspace backup, not reconstructed from Git history.",
+  "files": [
+    {
+      "source_path": "reports/Nhom05_20260920.md",
+      "path": "reports/archive/pre-publication-20261011/Nhom05_20260920.md",
+      "sha256": "2580d5708a50c78e0416a2e31dbce729adee0d4253d20a27e00f791b20448a09",
+      "size_bytes": 18536,
+      "source_kind": "tracked",
+      "byte_preservation": "exact",
+      "status": "Bản nháp lịch sử; không phải bản đã nộp và không làm bằng chứng tiến độ hiện hành."
+    },
+    {
+      "source_path": "reports/Nhom05_20260920.pdf",
+      "path": "reports/archive/pre-publication-20261011/Nhom05_20260920.pdf",
+      "sha256": "4e5048468e7815d936ede7d2ecdb168908916a62835e6000e094d337802cc6a3",
+      "size_bytes": 1117114,
+      "source_kind": "tracked",
+      "byte_preservation": "exact",
+      "status": "Bản nháp lịch sử; không phải bản đã nộp và không làm bằng chứng tiến độ hiện hành."
+    },
+    {
+      "source_path": "reports/Nhom05_20260920.docx",
+      "path": "reports/archive/pre-publication-20261011/Nhom05_20260920.docx",
+      "sha256": "171126c52d07401ea5b6fe744eceff803f70a1814269976bb10d2cebc53ffdb0",
+      "size_bytes": 36831,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Bản nháp lịch sử; không phải bản đã nộp và không làm bằng chứng tiến độ hiện hành."
+    },
+    {
+      "source_path": "reports/Nhom05_20260927.md",
+      "path": "reports/archive/pre-publication-20261011/Nhom05_20260927.md",
+      "sha256": "479076df2c40af4e5ba807d2de881f4fb24ec902870386c21e57767f39ed53d3",
+      "size_bytes": 2721,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Bản nháp lịch sử; không phải bản đã nộp và không làm bằng chứng tiến độ hiện hành."
+    },
+    {
+      "source_path": "reports/Nhom05_20260927.docx",
+      "path": "reports/archive/pre-publication-20261011/Nhom05_20260927.docx",
+      "sha256": "1b6eb547d504ce713398192e11dd7b60a8ee8f4010d6180d07ffb441e36bab65",
+      "size_bytes": 38021,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Bản nháp lịch sử; không phải bản đã nộp và không làm bằng chứng tiến độ hiện hành."
+    },
+    {
+      "source_path": "reports/Nhom05_20260927_natural.docx",
+      "path": "reports/archive/pre-publication-20261011/Nhom05_20260927_natural.docx",
+      "sha256": "ed4879a70fa895672bdf48f95dea93adba827a259caca5c34ff400bddc518476",
+      "size_bytes": 38250,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Bản nháp lịch sử; không phải bản đã nộp và không làm bằng chứng tiến độ hiện hành."
+    },
+    {
+      "source_path": "reports/Nhom05_20260927_updated.docx",
+      "path": "reports/archive/pre-publication-20261011/Nhom05_20260927_updated.docx",
+      "sha256": "4ffe1716e5e44a0a550b0fb010d8cf8d9d358c9badc19ed828a11a3b899badc7",
+      "size_bytes": 38142,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Bản nháp lịch sử; không phải bản đã nộp và không làm bằng chứng tiến độ hiện hành."
+    },
+    {
+      "source_path": "reports/build_sprint1_report.py",
+      "path": "reports/archive/pre-publication-20261011/build_sprint1_report.py",
+      "sha256": "b20267a2033f16aeb96a575f83a3f9d0bfd21ea4d9d68b4a0be05d81f635109e",
+      "size_bytes": 36293,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Script lịch sử; không dùng trực tiếp để tạo báo cáo hiện hành."
+    },
+    {
+      "source_path": "reports/build_sprint2_docx.py",
+      "path": "reports/archive/pre-publication-20261011/build_sprint2_docx.py",
+      "sha256": "30e35ca8a700c1f90ded215994af6cde7bc5c816e8580a978556fc3e9d50b896",
+      "size_bytes": 6032,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Script lịch sử; không dùng trực tiếp để tạo báo cáo hiện hành."
+    },
+    {
+      "source_path": "reports/update_sprint1_docx.py",
+      "path": "reports/archive/pre-publication-20261011/update_sprint1_docx.py",
+      "sha256": "7a42d9d97965e56c66c927540b76da50c944d9dc04b2d5e325bb8ccaab942546",
+      "size_bytes": 3557,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Script lịch sử; không dùng trực tiếp để tạo báo cáo hiện hành."
+    },
+    {
+      "source_path": "reports/export_report_pdf.py",
+      "path": "reports/archive/pre-publication-20261011/export_report_pdf.py",
+      "sha256": "176289896f9e08557f6b2f474aefa21f70bd263eab222317f48aa7a283fafc71",
+      "size_bytes": 3180,
+      "source_kind": "tracked",
+      "byte_preservation": "exact",
+      "status": "Script lịch sử; không dùng trực tiếp để tạo báo cáo hiện hành."
+    },
+    {
+      "source_path": "reports/REPORT_FORMAT_STANDARD.md",
+      "path": "reports/archive/pre-publication-20261011/REPORT_FORMAT_STANDARD.md",
+      "sha256": "41d23b60cf370ed31a5e77e7c34a6a30970d935d5f856cb0a2970fa958913f51",
+      "size_bytes": 2002,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Chuẩn cũ; được thay bằng chuẩn đối chiếu DOCX đã nộp, giữ nguyên để truy vết."
+    }
+  ],
+  "submitted_originals": [
+    {
+      "source_path": "reports/submitted (important)/my_version_27-9.docx",
+      "path": "reports/submitted (important)/my_version_27-9.docx",
+      "sha256": "004d8428523e695d750b8c9becb94f5f23e3033dc6a08367a6b48c91ccffe470",
+      "size_bytes": 16438,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Bản đã nộp; người dùng xác nhận ngày 10/10/2026; giữ nguyên byte."
+    },
+    {
+      "source_path": "reports/submitted (important)/my_version_27-9.pdf",
+      "path": "reports/submitted (important)/my_version_27-9.pdf",
+      "sha256": "474ee0ee22a95e1df76b03987e78a282d0cda3f5eeaa83767311c00d03a52a98",
+      "size_bytes": 105401,
+      "source_kind": "untracked",
+      "byte_preservation": "exact",
+      "status": "Bản đã nộp; người dùng xác nhận ngày 10/10/2026; giữ nguyên byte."
+    }
+  ],
+  "omitted_identical_root_duplicates": [
+    {
+      "path": "reports/my_version_27-9.docx",
+      "kept_path": "reports/submitted (important)/my_version_27-9.docx",
+      "sha256": "004d8428523e695d750b8c9becb94f5f23e3033dc6a08367a6b48c91ccffe470",
+      "reason": "Byte-identical root duplicate of the preserved submitted original."
+    },
+    {
+      "path": "reports/my_version_27-9.pdf",
+      "kept_path": "reports/submitted (important)/my_version_27-9.pdf",
+      "sha256": "474ee0ee22a95e1df76b03987e78a282d0cda3f5eeaa83767311c00d03a52a98",
+      "reason": "Byte-identical root duplicate of the preserved submitted original."
+    }
+  ],
+  "deleted_report_history": [
+    {
+      "path": "reports/Nhom05_20261004.md",
+      "git_revision": "b565704e1b7f8d197a0a7375224866b7614daa11",
+      "status": "Đã xóa trong workspace nguồn; báo cáo 04/10 lỗi thời theo lịch hiệu chỉnh; tra lịch sử Git, không dựng lại hoặc ghi lùi ngày."
+    },
+    {
+      "path": "reports/Nhom05_20261004.pdf",
+      "git_revision": "b565704e1b7f8d197a0a7375224866b7614daa11",
+      "status": "Đã xóa trong workspace nguồn; báo cáo 04/10 lỗi thời theo lịch hiệu chỉnh; tra lịch sử Git, không dựng lại hoặc ghi lùi ngày."
+    }
+  ],
+  "current_report_20261011": "Untouched; this preparation does not edit or copy the October 11 generated report artifacts."
+}
