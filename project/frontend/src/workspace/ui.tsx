@@ -13,11 +13,68 @@ import {
   Check,
   Inbox,
   LoaderCircle,
+  Moon,
   Search,
+  Sun,
   X,
 } from "lucide-react";
 import { label } from "../lib/domain";
 import { Page } from "../lib/api";
+
+export function ThemeToggle({ className = "" }: { className?: string }) {
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    if (typeof window === "undefined") return "light";
+    try {
+      const saved = typeof localStorage !== "undefined" ? localStorage.getItem("reqquality.theme") : null;
+      if (saved === "dark" || saved === "light") return saved;
+      if (typeof window.matchMedia === "function") {
+        return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+    } catch {
+      // safe fallback
+    }
+    return "light";
+  });
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      root.setAttribute("data-theme", "light");
+    }
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("reqquality.theme", theme);
+      }
+    } catch {
+      // safe fallback
+    }
+  }, [theme]);
+
+  const toggle = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  return (
+    <button
+      type="button"
+      className={`theme-toggle ${className}`}
+      onClick={toggle}
+      aria-label={theme === "dark" ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}
+      title={theme === "dark" ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Tối"}
+    >
+      {theme === "dark" ? (
+        <Sun size={17} className="theme-icon sun" />
+      ) : (
+        <Moon size={17} className="theme-icon moon" />
+      )}
+    </button>
+  );
+}
 
 export function Button({
   children,

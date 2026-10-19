@@ -24,6 +24,7 @@ import {
   PageHead,
   Panel,
   SearchBox,
+  ThemeToggle,
   enumOptions,
 } from "./ui";
 
@@ -66,6 +67,9 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         </span>
       </aside>
       <main className="auth-form">
+        <div className="auth-header-actions">
+          <ThemeToggle />
+        </div>
         <div>
           <span className="auth-icon">
             <ShieldCheck size={26} />
@@ -181,6 +185,7 @@ export function ProjectsPage() {
           ReqQuality
         </Link>
         <div className="actions">
+          <ThemeToggle />
           <span className="muted">{user?.fullName}</span>
           <Button onClick={logout}>Đăng xuất</Button>
         </div>

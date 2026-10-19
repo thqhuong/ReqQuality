@@ -38,7 +38,7 @@ import { api, items } from "./lib/api";
 import { fetchAllPages } from "./lib/hooks";
 import { AuthProvider, ProjectContext, useAuth } from "./lib/session";
 import { Project, label } from "./lib/domain";
-import { Button, ErrorBox, Loading } from "./workspace/ui";
+import { Button, ErrorBox, Loading, ThemeToggle } from "./workspace/ui";
 import {
   AuthPage,
   ProjectsPage,
@@ -237,6 +237,7 @@ function ProjectShell() {
               <span className="topbar-name">{project.name}</span>
             </div>
             <div className="actions">
+              <ThemeToggle />
               <span className="role-indicator">
                 <ShieldCheck size={14} />
                 {label(project.role)}
