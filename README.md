@@ -1,12 +1,19 @@
 # ReqQuality — Quản lý yêu cầu và chất lượng dự án phần mềm
 
+[![CI](https://github.com/thqhuong/ReqQuality/actions/workflows/ci.yml/badge.svg)](https://github.com/thqhuong/ReqQuality/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/Node.js-22.x-green.svg)](https://nodejs.org/)
+[![NestJS](https://img.shields.io/badge/NestJS-11.x-ea2849.svg)](https://nestjs.com/)
+[![React](https://img.shields.io/badge/React-19.x-61dafb.svg)](https://react.dev/)
+[![Prisma](https://img.shields.io/badge/Prisma-6.x-2D3748.svg)](https://www.prisma.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 **SE121 · Đồ án 1 · Đề tài 119 · Nhóm 05 · UIT–VNUHCM**
 
 GVHD: ThS. Võ Tuấn Kiệt · Thời gian chính thức: **07/09–26/12/2026**.
 
 > **Timeline hiệu chỉnh 27/09/2026:** Báo cáo ngày 27/09 là báo cáo lần 1 của Sprint 1 (14/09-27/09), chỉ phản ánh giai đoạn tìm hiểu. Sprint 2 bắt đầu 28/09. Sprint 8 diễn ra 21/12-26/12 để nghiệm thu và dự phòng.
 
-> **Trạng thái báo cáo khi chuẩn bị xuất bản 11/10/2026:** Lần 1 đã nộp theo xác nhận của người dùng ngày 10/10; [bản submitted](reports/submitted%20%28important%29/my_version_27-9.pdf) là nguồn nội dung đã báo cáo. [Báo cáo lần 2](reports/Nhom05_20261011.pdf) là dự thảo chờ Quốc Hướng và Đức Huy đọc lại, chưa xác nhận nộp. Đây là chỉ mục hiện hành, không phải snapshot của một ngày phát triển trong tháng 9.
+> **Trạng thái hiện hành ngày 14/10/2026:** Lần 1 đã nộp theo xác nhận ngày 10/10; [bản submitted](reports/submitted%20%28important%29/my_version_27-9.pdf) là nguồn đã báo cáo. Người dùng xác nhận ngày 14/10 đã nộp [báo cáo lần 2 ngày 11/10](reports/Nhom05_20261011.pdf) đúng bộ bản đang lưu; giữ nguyên MD/DOCX/PDF. Ngày xác nhận không phải ngày thực nộp và việc đã nộp không xác nhận nghiệm thu kỹ thuật. Xem [trạng thái và lịch báo cáo](reports/README.md).
 
 ReqQuality tập trung yêu cầu, baseline, ca kiểm thử, lượt thực thi và lỗi của nhóm phát triển phần mềm. Khi baseline thay đổi, các liên kết cần rà soát được hiển thị riêng với kết quả kiểm thử lịch sử. Dữ liệu được lưu qua REST API và PostgreSQL.
 
@@ -21,7 +28,7 @@ Hai thành viên review chéo. Phạm vi/lịch chính thức ở [Noi Dung.md](
 
 Theo quy định làm việc chính thức từ GVHD ThS. Võ Tuấn Kiệt:
 
-- **Tần suất & Thời hạn**: Cứ mỗi **hai tuần**, vào **cuối ngày Chủ nhật**, nhóm nộp báo cáo tiến độ cho thầy theo mẫu đính kèm.
+- **Tần suất & Thời hạn**: Cứ mỗi **hai tuần**, vào **cuối ngày Chủ nhật**, nhóm nộp báo cáo tiến độ cho thầy theo mẫu đính kèm. Hạn cuối riêng **26/12/2026 (Thứ Bảy)** đã được người dùng xác nhận ngày 14/10; báo cáo kế tiếp theo lịch là **25/10/2026**.
 - **Nội dung báo cáo**: Tổng kết ngắn gọn những gì đã làm trong 2 tuần qua và dự định làm trong 2 tuần kế tiếp. Nếu có khó khăn/vướng mắc gì thì cũng báo cáo luôn.
 - **Định dạng & Đặt tên file**: Chuyển file báo cáo thành định dạng **PDF**, đặt tên theo format `Nhom<Số Nhóm>_<Ngày Báo Cáo>.pdf` (với nhóm là `Nhom05_YYYYMMDD.pdf`, ví dụ: `Nhom05_20260913.pdf`).
 - **Thư mục upload báo cáo**: Upload vào [Google Drive SE121 - Báo cáo Tiến độ](https://drive.google.com/drive/folders/1bczCzY-9eyE_PovDRjLZi7I5uljXtgx4?usp=sharing) (sử dụng tài khoản email sinh viên của trường `@uit.edu.vn`).
@@ -131,6 +138,8 @@ npm run test:cov -- --runInBand
 ```
 
 Kiểm thử tích hợp backend cần `TEST_DATABASE_URL` trỏ database riêng có tên kết thúc `_test`; xem lệnh migration/chạy trong [biên bản nghiệm thu](docs/sqa/IMPLEMENTATION_ACCEPTANCE.md). Nếu thiếu biến, các suite tích hợp bị skip; kết quả skip không đạt gate xuất bản. Kiểm tra đích database trước migration và không trỏ test vào database phát triển/demo. Gate coverage khi xuất bản là **≥70% lines, branches, statements và functions** theo cấu hình Jest; phải đối chiếu báo cáo thực tế.
+
+[Biên bản công bố Git ngày 11/10/2026](docs/publication/VERIFICATION.md) ghi lần kiểm chứng mới trên clone sạch: 100 backend tests, 103 frontend tests và 2 kịch bản Chromium; Docker runtime NOT RUN, chưa có UAT hoặc nghiệm thu cloud. Các số liệu ngày 24/09 dưới đây giữ nguyên tư cách lịch sử.
 
 **Đã kiểm chứng ngày 24/09/2026:**
 
