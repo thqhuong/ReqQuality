@@ -3,7 +3,7 @@
 > **Tài liệu ngữ cảnh và chỉ dẫn dành cho AI Agents (Context & Agent Instructions)**
 > *Được cập nhật tự động để bất kỳ AI Agent nào khi làm việc trong thư mục này đều nắm bắt chính xác tiến độ, vai trò và yêu cầu kỹ thuật của Đồ án 1.*
 
-> **Bản hiện hành rà soát ngày 11/10/2026:** Phạm vi Đồ án 1 theo `Noi Dung.md`; hình thức báo cáo theo bản thực tế đã nộp trong `reports/submitted (important)`. Báo cáo lần 2 ngày 11/10 vẫn là dự thảo, chờ hai thành viên đọc lại và chưa xác nhận nộp.
+> **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ `reports/Nhom05_20261011.*` đang lưu; giữ nguyên các bản này. Ngày 14/10 là ngày xác nhận, không phải ngày thực nộp và không xác nhận nghiệm thu kỹ thuật. Phạm vi theo [Noi Dung.md](./Noi%20Dung.md); hình thức theo DOCX submitted lần 1; trạng thái và lịch nộp theo [reports/README.md](./reports/README.md).
 
 ---
 
@@ -48,7 +48,7 @@ Các mốc dưới đây ghi lịch sử chuẩn bị và thiết lập ngữ c�
 
 > **Chuẩn báo cáo hiện hành:** Người dùng xác nhận bản thực tế đã nộp lần 1 ngày 10/10. Dùng [DOCX nguồn đã nộp](./reports/submitted%20%28important%29/my_version_27-9.docx) để kế thừa hình thức; chỉ thay nội dung cho từng kỳ. Xem [chuẩn định dạng](./reports/REPORT_FORMAT_STANDARD.md) và [trạng thái báo cáo](./reports/README.md). Các bản `Nhom05_20260927` cũ nằm trong `reports/archive/pre-publication-20261011/` và không thay bản đã nộp.
 
-> **Trạng thái hiện hành:** Sprint 1 diễn ra từ **14/09 - 27/09/2026** và tập trung vào tìm hiểu đề tài. Khoảng 07/09 - 13/09 được xem là giai đoạn chuẩn bị, hoàn thiện và xin duyệt đề cương.
+> **Mốc lịch:** Sprint 1 diễn ra từ **14/09 - 27/09/2026** và tập trung vào tìm hiểu đề tài. Khoảng 07/09 - 13/09 được xem là giai đoạn chuẩn bị, hoàn thiện và xin duyệt đề cương. Ngày 14/10 đang thuộc lịch Sprint 3 (**12/10 - 25/10**); báo cáo kế tiếp ngày **25/10**. Vị trí trong lịch không tự xác nhận công việc đã hoàn thành.
 
 | Sprint | Thời gian | Trần Hữu Quốc Hướng | Nguyễn Lê Đức Huy |
 | :---: | :---: | :--- | :--- |
@@ -70,7 +70,7 @@ Các mốc dưới đây ghi lịch sử chuẩn bị và thiết lập ngữ c�
 
 Theo thông báo và quy định làm việc chính thức từ **ThS. Võ Tuấn Kiệt**:
 
-- **Tần suất & Thời hạn**: Cứ mỗi **hai tuần**, vào **cuối ngày Chủ nhật**, các nhóm gửi báo cáo cho thầy theo mẫu đính kèm.
+- **Tần suất & Thời hạn**: Cứ mỗi **hai tuần**, vào **cuối ngày Chủ nhật**, các nhóm gửi báo cáo cho thầy theo mẫu đính kèm. Riêng hạn cuối **26/12/2026 (Thứ Bảy)** đã được người dùng xác nhận ngày 14/10; giữ mốc này cho Sprint 8.
 - **Nội dung báo cáo** (ngắn gọn, súc tích theo mẫu [`reports/MAU_BAO_CAO_TIEN_DO.md`](./reports/MAU_BAO_CAO_TIEN_DO.md) và hướng dẫn tại [`reports/README.md`](./reports/README.md)):
   1. *Những gì đã làm trong 2 tuần qua*: Tổng kết ngắn gọn tiến độ, tài liệu, tính năng, kiến trúc đã hoàn thành.
   2. *Dự định làm trong 2 tuần kế tiếp*: Các mục tiêu cụ thể sẽ triển khai.
@@ -83,7 +83,7 @@ Theo thông báo và quy định làm việc chính thức từ **ThS. Võ Tuấ
   - Link nộp bài: [Google Drive SE121 - Thư mục Báo cáo Tiến độ](https://drive.google.com/drive/folders/1bczCzY-9eyE_PovDRjLZi7I5uljXtgx4?usp=sharing)
   - *(Bắt buộc đăng nhập bằng tài khoản email sinh viên trường `@uit.edu.vn`)*.
 
-> **Trạng thái theo ghi nhận hiện hành:** Đề cương đã được GVHD duyệt theo hồ sơ nội bộ. Báo cáo lần 1 đã nộp theo xác nhận của người dùng ngày 10/10; báo cáo lần 2 vẫn là dự thảo. Không tự ghi một lần nộp hoặc một lần nghiệm thu mới khi chưa có xác nhận.
+> **Trạng thái theo ghi nhận hiện hành:** Đề cương đã được GVHD duyệt theo hồ sơ nội bộ. Báo cáo lần 1 đã nộp theo xác nhận ngày 10/10; báo cáo lần 2 đã nộp đúng bản đang lưu theo xác nhận ngày 14/10. Trạng thái nộp không thay thế xác nhận review của hai thành viên hoặc nghiệm thu của GVHD.
 
 ---
 

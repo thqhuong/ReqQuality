@@ -1,5 +1,7 @@
 # Quy tắc xuất bản lịch sử ReqQuality
 
+> **Tài liệu của đợt công bố 11/10/2026:** Giữ trạng thái và chỉ dẫn tại thời điểm đó. Người dùng xác nhận ngày 14/10 đã nộp đúng bản báo cáo 11/10 đang lưu; trạng thái hiện hành ở [hướng dẫn báo cáo](../../reports/README.md). Xác nhận mới không thay đổi nội dung lịch sử bên dưới.
+
 Nhóm 05 — SE121. Quốc Hướng điều phối lịch sử/frontend/tài liệu/PR; Đức Huy rà backend/migration/kiểm thử; hai thành viên review chéo. Đây là phân công của kế hoạch, không xác nhận thành viên đã review.
 
 - Giữ nguyên hai commit ngày 15/09/2026; commit mới dùng ngày và danh tính Git thực tế.

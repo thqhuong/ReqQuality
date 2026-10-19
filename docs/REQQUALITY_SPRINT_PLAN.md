@@ -1,8 +1,8 @@
 # ReqQuality — Kế hoạch thực hiện theo sprint
 
-> **Chỉ mục hiện hành rà soát ngày 11/10/2026:** Giữ các ghi nhận có ngày bên dưới; chuẩn hình thức báo cáo là [DOCX submitted lần 1](../reports/submitted%20%28important%29/my_version_27-9.docx) theo [chuẩn định dạng hiện hành](../reports/REPORT_FORMAT_STANDARD.md). Báo cáo lần 2 vẫn là dự thảo, chưa xác nhận nộp.
+> **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ bản đang lưu; giữ nguyên ba file báo cáo. Ngày xác nhận không phải ngày thực nộp và không xác nhận hai thành viên đã review hoặc nghiệm thu. Đang thuộc lịch Sprint 3, báo cáo kế tiếp **25/10**; hạn cuối riêng **26/12 (Thứ Bảy)** đã được xác nhận. Chuẩn hình thức là [DOCX submitted lần 1](../reports/submitted%20%28important%29/my_version_27-9.docx); trạng thái và lịch ở [hướng dẫn báo cáo](../reports/README.md).
 
-> **Cập nhật 10/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 1; bản thực tế nằm tại `reports/submitted (important)/my_version_27-9.pdf`. Theo yêu cầu mới, AI đã hoàn thiện bản phân tích Sprint 2 và chuẩn bị báo cáo `Nhom05_20261011` (MD/DOCX/PDF). Các đầu ra chờ Quốc Hướng và Đức Huy đọc lại, chưa được ghi là đã nghiệm thu hoặc đã nộp lần 2. Checklist và danh mục tài liệu ở [Chuẩn bị báo cáo lần 2](../reports/PLAN_BAO_CAO_TIEN_DO_LAN_2.md).
+> **Ghi nhận lịch sử ngày 10/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 1; bản thực tế nằm tại `reports/submitted (important)/my_version_27-9.pdf`. Theo yêu cầu mới, AI đã hoàn thiện bản phân tích Sprint 2 và chuẩn bị báo cáo `Nhom05_20261011` (MD/DOCX/PDF). Các đầu ra chờ Quốc Hướng và Đức Huy đọc lại, chưa được ghi là đã nghiệm thu hoặc đã nộp lần 2. Checklist và danh mục tài liệu ở [Chuẩn bị báo cáo lần 2](../reports/PLAN_BAO_CAO_TIEN_DO_LAN_2.md).
 
 > **Cập nhật ngày 27/09/2026:** Báo cáo `Nhom05_20260927` là báo cáo tiến độ lần thứ nhất, tương ứng Sprint 1. Trong Sprint 1 nhóm mới tìm hiểu đề tài và kiến thức nền, chưa bắt đầu phân tích chi tiết, thiết kế hoặc lập trình. Sprint 2 bắt đầu ngày 28/09/2026.
 
@@ -75,8 +75,8 @@ Chi tiết của các sprint sau là kế hoạch và có thể điều chỉnh 
 ## 5. Việc cần làm tiếp theo
 
 1. Quốc Hướng đọc lại User Story/Use Case/domain; Đức Huy đọc ERD/quy trình/truy vết; ghi các quyết định và nội dung cần điều chỉnh.
-2. Đối chiếu báo cáo `reports/Nhom05_20261011.docx` và PDF với đầu ra phân tích thực tế, xác nhận cách diễn đạt kết quả/khó khăn trước khi nộp cuối ngày 11/10.
-3. Dùng hình thức bản thực tế đã nộp trong `reports/submitted (important)/my_version_27-9.docx` cho báo cáo lần 2; không lấy nội dung các bản nháp cũ làm bằng chứng.
+2. Giữ nguyên bộ báo cáo 11/10 đã nộp theo xác nhận ngày 14/10. Nếu review phân tích phát sinh điều chỉnh, ghi quyết định mới riêng; không sửa lại bản đã nộp.
+3. Chuẩn bị báo cáo kế tiếp **25/10** theo hình thức DOCX submitted lần 1; chỉ ghi kết quả thực tế có minh chứng, kế hoạch và khó khăn của kỳ **12/10–25/10**.
 4. Sprint 3 (12/10–25/10): Quốc Hướng thiết kế frontend project/member/backlog và UI PM; Đức Huy thiết kế backend/database, JWT/RBAC và API project/member; cả hai review hợp đồng tích hợp và các điểm nghiệp vụ còn mở.
 
 Tài liệu này là kế hoạch nội bộ. Không tự suy diễn tài liệu nháp hoặc skeleton mã nguồn là tiến độ chính thức; không tự nộp báo cáo, push hoặc deploy khi chưa có yêu cầu.

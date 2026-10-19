@@ -1,10 +1,12 @@
 # Chuẩn bị báo cáo tiến độ lần 2 của Nhóm 05
 
-> **Rà soát chỉ mục khi chuẩn bị xuất bản ngày 11/10/2026:** Báo cáo lần 2 vẫn là dự thảo chờ hai thành viên đọc lại, chưa xác nhận nộp. Hình thức theo [chuẩn hiện hành từ submitted](./REPORT_FORMAT_STANDARD.md); các ghi nhận kiểm tra có ngày bên dưới được giữ làm lịch sử, không phải kết quả kiểm thử phần mềm mới.
+> **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo 11/10 đúng bộ bản đang lưu; giữ nguyên `Nhom05_20261011.md/.docx/.pdf`. Ngày 14/10 là ngày xác nhận, không phải ngày thực nộp. Việc đã nộp không tự xác nhận checklist review hoặc nghiệm thu. Xem [trạng thái báo cáo](./README.md).
+
+> **Ghi nhận lịch sử khi chuẩn bị xuất bản ngày 11/10/2026:** Báo cáo lần 2 vẫn là dự thảo chờ hai thành viên đọc lại, chưa xác nhận nộp. Hình thức theo [chuẩn hiện hành từ submitted](./REPORT_FORMAT_STANDARD.md); các ghi nhận kiểm tra có ngày bên dưới được giữ làm lịch sử, không phải kết quả kiểm thử phần mềm mới.
 
 > Cập nhật ngày 10/10/2026, múi giờ Asia/Saigon. Kỳ báo cáo: **28/09–11/10/2026**, Sprint 2. Hạn nộp theo lịch đang lưu: **cuối ngày Chủ nhật 11/10/2026**. File nộp: **Nhom05_20261011.pdf**.
 
-Mục tiêu đợt này là chuyển phần tìm hiểu ở báo cáo trước thành bộ phân tích yêu cầu, mô hình dữ liệu và truy vết đủ rõ để bắt đầu Sprint 3. Bộ bản phân tích và báo cáo đã được AI chuẩn bị theo yêu cầu của nhóm; cần hai thành viên đọc lại trước khi dùng báo cáo để nộp.
+Mục tiêu lúc chuẩn bị đợt này là chuyển phần tìm hiểu ở báo cáo trước thành bộ phân tích yêu cầu, mô hình dữ liệu và truy vết đủ rõ để bắt đầu Sprint 3. Bộ bản phân tích và báo cáo đã được AI chuẩn bị theo yêu cầu của nhóm. Nội dung kế hoạch và checklist dưới đây giữ bối cảnh ngày 10–11/10; xác nhận nộp mới được ghi riêng ở đầu tài liệu.
 
 ## 1. Mốc đối chiếu với bản đã nộp
 

@@ -1,6 +1,8 @@
 # API ReqQuality — hợp đồng triển khai
 
-Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:projectId`, cần JWT. Ngày giờ ISO 8601; enum UPPER_SNAKE_CASE. Danh sách nhận `page=1&pageSize=25&search=` và trả `{items,total,page,pageSize}`; pageSize tối đa 100. Lỗi dùng HTTP 400/401/403/404/409, `message`. POST tạo không yêu cầu nhập mã; server sinh mã theo project. Gửi `expectedRevision` trên mọi lệnh sửa hiện vật để tránh ghi đè.
+> **Đối chiếu mô tả ngày 14/10/2026:** Quy tắc và giới hạn bên dưới dựa trên controller/service hiện có; lần đồng bộ này không chạy API hoặc thay mã. Phân tích nghiệp vụ và điểm chờ nhóm xác nhận ở [User Story v2](../srs/USER_STORIES_DETAILED.md).
+
+Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:projectId`, cần JWT. Ngày giờ ISO 8601; enum UPPER_SNAKE_CASE. Danh sách nhận `page=1&pageSize=25&search=` và trả `{items,total,page,pageSize}`; pageSize tối đa 100. Lỗi dùng HTTP 400/401/403/404/409, `message`. POST tạo không yêu cầu nhập mã; server sinh mã theo project. Gửi `expectedRevision` tại các endpoint có khai báo trường này để tránh ghi đè; không suy rằng mọi mutation đều có cùng kiểm tra revision.
 
 ## Requirements
 
@@ -25,7 +27,9 @@ Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:pro
 - Trả `{id,defectCode,source,testExecutionId,title,description,stepsToReproduce,severity,priority,status,revision,reporter,assignee,requirementVersions:[{requirementVersion}],testExecution,history,verificationTestCaseId,verificationTestCaseRevision,verificationVersionIds,verificationNote,...}`.
 - `POST /defects/:id/assign`: `{assigneeId,expectedRevision}` (PM); `/start`: `{expectedRevision}` (Developer được gán); `/resolve`: `{resolutionNotes,expectedRevision}` (Developer được gán); `/reject`: `{reason,expectedRevision}` (PM).
 - `POST /defects/:id/verification`: `{testCaseId,note,expectedRevision}` (Tester). Chọn READY case phủ tất cả requirements nguồn bằng link đã review baseline hiện hành; pin case revision + baseline IDs. Không đổi origin.
-- `POST /defects/:id/retest`: `{expectedRevision,status:PASSED|FAILED|BLOCKED|SKIPPED,actualResult,executionNotes?,environment?,buildVersion?}` (Tester, defect RESOLVED/RETEST). Server tạo execution mới theo verification target sau lần RESOLVED gần nhất và ghi history trong transaction; không nhận executionId có sẵn. PASSED→CLOSED, FAILED→REOPENED, BLOCKED/SKIPPED→RETEST. Target stale trả 409 yêu cầu xác nhận lại.
+- `POST /defects/:id/retest`: `{expectedRevision,status:PASSED|FAILED|BLOCKED|SKIPPED,actualResult,executionNotes?,environment?,buildVersion?}` (Tester, defect RESOLVED/RETEST). Server kiểm tra revision/tập baseline của verification target, tạo execution mới và ghi history trong transaction; không nhận executionId có sẵn. PASSED→CLOSED, FAILED→REOPENED, BLOCKED/SKIPPED→RETEST. Target stale trả 409 yêu cầu xác nhận lại.
+
+**Giới hạn triển khai:** quy tắc mục tiêu yêu cầu chọn/xác nhận target sau lần RESOLVED gần nhất. [DefectsService](../../project/backend/src/modules/defects/defects.service.ts) chưa kiểm tra thứ tự thời gian chọn target so với resolve; target chọn trước vẫn có thể được dùng khi revision và tập baseline khớp. Điểm này cần nhóm chốt/kiểm thử riêng, chưa ghi là đã cưỡng chế.
 
 ## Traceability, metrics, notifications, export
 
@@ -36,4 +40,4 @@ Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:pro
 
 ## Quyền
 
-PM: requirements, approve, phân công/reject defect. Developer: đọc, tạo/sửa requirement có working head DRAFT, submit, start/resolve defect được gán; PM tạo draft mới khi head đã duyệt. Tester: test plans/cases/links/review, executions, tạo defect, verification/retest. Mọi write bị chặn trên project ARCHIVED. Snapshot/version/execution và nguồn defect không có API sửa/xóa.
+PM: requirements, approve, phân công/reject defect. Developer: đọc, tạo/sửa requirement có working head DRAFT, submit, start/resolve defect được gán; PM tạo draft mới khi head đã duyệt. Tester: test plans/cases/links/review, executions, tạo defect, verification/retest. Ghi requirement, plan/case/link/execution/defect và membership bị chặn trên project ARCHIVED. Hai ngoại lệ hiện có là [PM cập nhật metadata/status project](../../project/backend/src/modules/projects/projects.service.ts) để có thể mở lại và [thành viên đánh dấu thông báo của mình đã đọc](../../project/backend/src/modules/notifications/notifications.module.ts); chính sách cần nhóm xác nhận. Snapshot/version/execution và nguồn defect không có API sửa/xóa.

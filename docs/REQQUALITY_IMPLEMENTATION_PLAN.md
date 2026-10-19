@@ -1,6 +1,6 @@
 # ReqQuality — Kế hoạch cải tổ và sổ theo dõi triển khai
 
-> **Chỉ mục hiện hành rà soát khi chuẩn bị xuất bản ngày 11/10/2026:** Tài liệu tổng hợp các quyết định và bằng chứng có ngày dưới đây, không phải bản chụp nguyên trạng ngày 22/09. Báo cáo lần 2 còn là dự thảo; checklist kỹ thuật không tự xác nhận việc nhóm/GVHD nghiệm thu hoặc nộp báo cáo.
+> **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ bản đang lưu; giữ nguyên ba file báo cáo. Ngày xác nhận không phải ngày thực nộp. Trạng thái nộp và hạn cuối riêng 26/12 ở [hướng dẫn báo cáo](../reports/README.md); checklist kỹ thuật không tự xác nhận nhóm/GVHD đã nghiệm thu. Tài liệu tổng hợp các quyết định và bằng chứng có ngày, không phải bản chụp nguyên trạng ngày 22/09.
 
 > Mã: `DOC-IMPL-20260922` · Cập nhật lịch: 27/09/2026 · Nhóm 05, SE121.
 > Chủ trì: Trần Hữu Quốc Hướng; phối hợp: Nguyễn Lê Đức Huy.
@@ -65,6 +65,8 @@ Chuyển ReqQuality từ prototype dùng React state thành ứng dụng lưu d�
 10. Chỉ số xử lý chính xác test nhiều liên kết, chưa chạy, BLOCKED/SKIPPED, lỗi mở lại và mẫu số 0.
 
 ## 5. Nguồn hiện hành và lịch sử
+
+[Biên bản công bố ngày 11/10/2026](publication/VERIFICATION.md) ghi lần kiểm chứng mới trên clone sạch: build FE/BE, 100 backend tests, 103 frontend tests, hai kịch bản Chromium, migration/seed và integrity; Docker runtime NOT RUN. Đây là kiểm chứng kỹ thuật do AI chạy, tách với review/UAT học phần. Các số liệu 24/09 dưới đây giữ nguyên.
 
 **Mức kiểm chứng 24/09:** hoàn tất triển khai và nghiệm thu kỹ thuật local theo checklist trên; build FE/BE, 203 kiểm thử và 2 kịch bản trình duyệt thành công. Docker mới xác nhận cú pháp cấu hình; chưa build/run container hoặc deploy cloud. UAT của nhóm/GVHD và checklist môi trường public vẫn thực hiện riêng theo kế hoạch học phần.
 

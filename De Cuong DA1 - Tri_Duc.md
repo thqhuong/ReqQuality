@@ -1,3 +1,5 @@
+> **Tài liệu tham khảo của nhóm khác — phân loại ngày 14/10/2026:** Đề cương web cắt ghép video AI của Bùi Lê Nhật Tri và Trần Hữu Đức năm 2025; giữ nội dung nguồn để tham khảo cách trình bày. Phạm vi, nhân sự và lịch của Nhóm 05 lấy từ [Noi Dung.md](./Noi%20Dung.md) và [đề cương chính thức](./charter/De%20Cuong%20DA1%20-%20Nhom05.docx).
+
 ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH **CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM TRƢỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN Độc Lập - Tự Do - Hạnh Phúc** 
 
 # **ĐỀ CƢƠNG CHI TIẾT** 

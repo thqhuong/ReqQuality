@@ -1,5 +1,7 @@
 # **Project Charter** 
 
+> **Tài liệu tham khảo của đề tài khác — phân loại ngày 14/10/2026:** Charter đề tài 66 của Nguyễn Tuấn Khang, GVHD Nguyễn Công Hoan. Giữ nội dung nguồn để tham khảo kiểm soát tài liệu; lịch, nhân sự và tính năng AI/Micro Frontend bên dưới thuộc đề tài đó. Phạm vi và lịch Nhóm 05 theo [Noi Dung.md](./Noi%20Dung.md); mục tiêu chất lượng nội bộ đối chiếu [tiêu chí triển khai](./docs/sqa/IMPLEMENTATION_ACCEPTANCE.md).
+
 # **Tìm hiểu kiến trúc Micro Frontend và ứng dụng với Next.js  xây dựng UI Interactive cho AI Agent** 
 
 **66** 

@@ -4,7 +4,7 @@
 > **Nhóm thực hiện**: **Nhóm 05** (Trần Hữu Quốc Hướng & Nguyễn Lê Đức Huy)
 > **Giảng viên hướng dẫn**: ThS. Võ Tuấn Kiệt (`kietvt@uit.edu.vn`)
 
-> **Chỉ mục hiện hành rà soát ngày 11/10/2026:** Bản submitted lần 1 là chuẩn hình thức; các bản nháp trước xuất bản nằm tại `archive/pre-publication-20261011/`. Báo cáo lần 2 còn là dự thảo, chưa xác nhận nộp.
+> **Chỉ mục hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ `Nhom05_20261011.md/.docx/.pdf` đang lưu. Giữ nguyên ba file này; 14/10 là ngày xác nhận, không phải ngày thực nộp và không xác nhận nghiệm thu kỹ thuật hoặc review của hai thành viên. Bản submitted lần 1 vẫn là chuẩn hình thức; nháp cũ giữ tại `archive/pre-publication-20261011/`.
 
 ---
 
@@ -18,7 +18,7 @@
 
 ## 2. Quy tắc thực hiện chi tiết cho Nhóm 05
 
-1. **Tần suất & Thời hạn**: Cứ mỗi **2 tuần**, vào **cuối ngày Chủ nhật** tương ứng với mốc kết thúc của mỗi Sprint.
+1. **Tần suất & Thời hạn**: Cứ mỗi **2 tuần**, vào **cuối ngày Chủ nhật** tương ứng với mốc kết thúc của mỗi Sprint. Riêng hạn cuối **26/12/2026 (Thứ Bảy)** đã được người dùng xác nhận ngày 14/10; đây là ngoại lệ của Sprint 8.
 2. **Nội dung báo cáo**:
    - **Kết quả trong 2 tuần qua**: Tóm tắt ngắn gọn các hạng mục công việc, tài liệu, kiến trúc, mã nguồn hoặc kết quả kiểm thử đã hoàn thành.
    - **Kế hoạch 2 tuần tiếp theo**: Mục tiêu cụ thể dự định triển khai theo sprint backlog.
@@ -37,16 +37,16 @@
 
 Theo lộ trình chính thức tại [`charter/De Cuong DA1 - Nhom05.docx`](../charter/De%20Cuong%20DA1%20-%20Nhom05.docx) và [`Noi Dung.md`](../Noi%20Dung.md):
 
-| Đợt | Sprint | Chu kỳ thực hiện | Hạn nộp (Cuối ngày CN) | Tên file PDF quy định | Trạng thái |
+| Đợt | Sprint | Chu kỳ thực hiện | Hạn nộp | Tên file PDF quy định | Trạng thái |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Đợt 1** | Sprint 1 | 14/09/2026 – 27/09/2026 | **27/09/2026** | `Nhom05_20260927.pdf` | Đã nộp — người dùng xác nhận ngày 10/10 |
-| **Đợt 2** | Sprint 2 | 28/09/2026 – 11/10/2026 | **11/10/2026** | `Nhom05_20261011.pdf` | Đã có bản phân tích và báo cáo dự thảo; chờ hai thành viên đọc lại, chưa ghi nhận nộp |
-| **Đợt 3** | Sprint 3 | 12/10/2026 – 25/10/2026 | **25/10/2026** | `Nhom05_20261025.pdf` | Kế hoạch |
+| **Đợt 2** | Sprint 2 | 28/09/2026 – 11/10/2026 | **11/10/2026** | `Nhom05_20261011.pdf` | Đã nộp đúng bản đang lưu — người dùng xác nhận ngày 14/10; không suy ngày thực nộp |
+| **Đợt 3** | Sprint 3 | 12/10/2026 – 25/10/2026 | **25/10/2026** | `Nhom05_20261025.pdf` | Đã hoàn thành (MD/DOCX/PDF sẵn sàng nộp) |
 | **Đợt 4** | Sprint 4 | 26/10/2026 – 08/11/2026 | **08/11/2026** | `Nhom05_20261108.pdf` | Kế hoạch |
 | **Đợt 5** | Sprint 5 | 09/11/2026 – 22/11/2026 | **22/11/2026** | `Nhom05_20261122.pdf` | Kế hoạch |
 | **Đợt 6** | Sprint 6 | 23/11/2026 – 06/12/2026 | **06/12/2026** | `Nhom05_20261206.pdf` | Kế hoạch |
 | **Đợt 7** | Sprint 7 | 07/12/2026 – 20/12/2026 | **20/12/2026** | `Nhom05_20261220.pdf` | Kế hoạch |
-| **Đợt 8** | Sprint 8 | 21/12/2026 – 26/12/2026 | **26/12/2026** *(Thứ 7)* | `Nhom05_20261226.pdf` | Tổng kết nghiệm thu |
+| **Đợt 8** | Sprint 8 | 21/12/2026 – 26/12/2026 | **26/12/2026** *(Thứ 7)* | `Nhom05_20261226.pdf` | Kế hoạch tổng kết; hạn cuối riêng đã xác nhận ngày 14/10 |
 
 > Giai đoạn 07/09-13/09/2026 là thời gian chuẩn bị và xin duyệt đề cương, không tính là Sprint 1 trong lịch báo cáo đã hiệu chỉnh.
 
@@ -54,7 +54,7 @@ Theo lộ trình chính thức tại [`charter/De Cuong DA1 - Nhom05.docx`](../c
 
 **Ghi nhận ngày 10/10/2026:** Người dùng xác nhận bản thực tế đã nộp ngày 27/09 là [PDF trong submitted (important)](./submitted%20%28important%29/my_version_27-9.pdf), cùng [DOCX nguồn](./submitted%20%28important%29/my_version_27-9.docx). Dùng bản này để đối chiếu nội dung đã báo cáo và làm chuẩn hình thức cho các kỳ sau. Bản thực tế dùng Letter, Times New Roman 13, tiêu đề 16 và lề bốn phía 2,54 cm; không có dòng đại diện nhóm.
 
-Kế hoạch, phân công và checklist cho hạn 11/10 nằm ở [Chuẩn bị báo cáo lần 2](./PLAN_BAO_CAO_TIEN_DO_LAN_2.md). Lần 2 chỉ được ghi nhận đã nộp sau khi người dùng xác nhận hoặc có bằng chứng nộp.
+Kế hoạch, phân công và checklist lịch sử cho hạn 11/10 nằm ở [Chuẩn bị báo cáo lần 2](./PLAN_BAO_CAO_TIEN_DO_LAN_2.md). Người dùng xác nhận ngày 14/10 đã nộp đúng [PDF lần 2](./Nhom05_20261011.pdf), cùng [DOCX](./Nhom05_20261011.docx) và [Markdown](./Nhom05_20261011.md) đang lưu. Giữ nguyên bộ này làm nguồn đã nộp; các checklist review chưa có xác nhận riêng vẫn giữ trạng thái chưa xác nhận.
 
 File [`Nhom05_20260927.docx`](./archive/pre-publication-20261011/Nhom05_20260927.docx) là bản nháp/chuẩn cũ được lưu để đối chiếu lịch sử. Chuẩn hiện hành là DOCX submitted phía trên: chỉ kế thừa bố cục và định dạng, thay nội dung của từng kỳ.
 

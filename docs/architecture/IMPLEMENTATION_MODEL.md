@@ -107,4 +107,4 @@ Prefix REST `/api/v1`; API trả ID thực, mã chỉ là nhãn hiển thị. C�
 
 Frontend dùng router theo project/tài nguyên, API client có `VITE_API_BASE_URL` và TanStack Query. Query key chứa project ID để tránh dữ liệu project trước xuất hiện trong project sau. Khi mutation thành công, vô hiệu hóa các truy vấn danh sách/chi tiết/truy vết/dashboard liên quan. Dashboard dùng số liệu backend cùng nguồn với export.
 
-Các tài liệu `DOMAIN_MODEL.md`, `DATABASE_ERD.md`, `TRACEABILITY_MATRIX_AND_TEST_FLOW.md` trước ngày này giữ vai trò lịch sử thiết kế; khi có khác biệt, đối chiếu schema, hợp đồng API và tài liệu hiện hành này.
+Các bản v1 của Domain/ERD/traceability được giữ trong [archive trước rà soát](../archive/sprint2-pre-review-20261010/). Bản v2 ngày 10/10 hiện nằm tại [DOMAIN_MODEL.md](DOMAIN_MODEL.md), [DATABASE_ERD.md](DATABASE_ERD.md) và [TRACEABILITY_MATRIX_AND_TEST_FLOW.md](TRACEABILITY_MATRIX_AND_TEST_FLOW.md), tách mô hình mong đợi với giới hạn triển khai. Khi có khác biệt, đối chiếu source/schema/migration và các giới hạn trong [hợp đồng API](IMPLEMENTED_API.md); việc có tài liệu không thay thế review hoặc nghiệm thu.

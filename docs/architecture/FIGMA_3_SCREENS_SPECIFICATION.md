@@ -1,10 +1,13 @@
 # ĐẶC TẢ HOÀN THIỆN 3 MÀN HÌNH FIGMA & HỆ THỐNG THIẾT KẾ (DESIGN SYSTEM)
+
+> **Đặc tả thiết kế lịch sử — phân loại ngày 14/10/2026:** Giữ frame, tokens, ví dụ và checklist của bản thiết kế ban đầu để tham khảo. Dấu `[x]` phía dưới không xác nhận Figma online đã được sửa hoặc hai thành viên đã nghiệm thu. Các đề xuất approve từ DRAFT, major/minor, sửa nháp không tạo version và luồng đổi tiến độ đã khác hợp đồng hiện có; dùng [User Story v2](../srs/USER_STORIES_DETAILED.md), [API](IMPLEMENTED_API.md) và [mô hình hiện hành](IMPLEMENTATION_MODEL.md). UI triển khai được thiết kế trực tiếp trong React theo [kế hoạch cải tổ](../REQQUALITY_IMPLEMENTATION_PLAN.md); đợt đồng bộ này không mở lại Figma.
+
 ## DỰ ÁN REQQUALITY — SE121 (NHÓM 05)
 
 > **Môn học**: Đồ án 1 (SE121) — STT Đề tài: 119
 > **Người thực hiện**: **Trần Hữu Quốc Hướng** (MSSV: `24520644` - Trưởng nhóm)
 > **Người nghiệm thu**: **Nguyễn Lê Đức Huy** (MSSV: `24520680` - Đồng phát triển)
-> **Sprint phụ trách**: Sprint 2 (28/09/2026 - 11/10/2026) · Trạng thái báo cáo: bản chuẩn bị, chưa nghiệm thu
+> **Tư cách**: Bản đặc tả thiết kế chuẩn bị trong Sprint 2 (28/09/2026 - 11/10/2026). Báo cáo ngày 11/10 đã nộp theo xác nhận ngày 14/10; riêng tài liệu này và Figma chưa có xác nhận nghiệm thu.
 > **Tài liệu tham chiếu Figma**: [Untitled — ReqQuality Draft](https://www.figma.com/design/4JT0ugQTzr8pIGg304ik0a/Untitled?node-id=0-1)
 > **Các frame chính**: `5:9` (Danh sách yêu cầu), `5:262` (Panel chi tiết yêu cầu), `5:450` (Ma trận truy vết).
 

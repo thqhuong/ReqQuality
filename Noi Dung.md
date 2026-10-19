@@ -12,6 +12,7 @@
 - **Nhóm:** Nhóm 05 - Trần Hữu Quốc Hướng (24520644) và Nguyễn Lê Đức Huy (24520680).
 - **GVHD:** ThS. Võ Tuấn Kiệt.
 - **Thời gian thực hiện:** 07/09/2026 đến 26/12/2026.
+- **Hạn cuối riêng:** 26/12/2026 (Thứ Bảy), được người dùng xác nhận ngày 14/10; giữ ngoại lệ này trong lịch báo cáo định kỳ Chủ nhật.
 - **Trọng tâm Đồ án 1:** thiết kế domain model và truy vết `Requirement → Test Case → Bug` cho nhóm phát triển phần mềm quy mô nhỏ.
 
 ### Vấn đề, mục tiêu và phạm vi
@@ -78,6 +79,10 @@ PostgreSQL (Supabase)
 ### Hướng phát triển Đồ án 2
 
 Mở rộng thành nền tảng DevQualityOps: GitHub/GitLab, commit/pull request/release traceability, CI/CD, coverage, static analysis, Quality Gate, test automation, audit log, observability và kiến trúc microservices. Chuỗi truy vết dự kiến: `Requirement → Commit → Test → Bug`.
+
+## Nội dung đề tài gốc để đối chiếu
+
+Phần bên dưới giữ nội dung Đồ án 1 và hướng mở rộng Đồ án 2 của nguồn gốc. Khi lập kế hoạch hiện hành, dùng phần tóm tắt phía trên; chức năng Đồ án 2 chưa thuộc phạm vi sản phẩm Đồ án 1.
 
 **Tên:** Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm.
 

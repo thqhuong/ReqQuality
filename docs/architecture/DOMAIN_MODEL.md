@@ -189,6 +189,8 @@ Sơ đồ biểu diễn các số lượng tối thiểu do nghiệp vụ tạo 
 
 Tất cả ID tham chiếu phải thuộc cùng project; current/approved/reviewed version phải thuộc đúng requirement. Các khóa ngoại đơn lẻ không tự bảo đảm những điều này. Các lệnh sửa requirement/test plan/test case/defect có `expectedRevision` để chặn ghi đè thay đổi đồng thời (HTTP 409); lệnh execution còn so sánh tập version mở form với tập hiện hành. Nghiệp vụ lưu trữ dùng DEPRECATED/ARCHIVED, không thêm `isDeleted` hoặc `BROKEN` chưa có trong schema. Gỡ link chỉ bỏ liên kết hiện tại, không sửa snapshot lịch sử.
 
+**Đối chiếu bổ sung ngày 14/10:** [Migration integrity 002](../../project/backend/prisma/migrations/202609220002_integrity/migration.sql) đã có FK ghép bảo vệ project cho coverage/execution/nguồn defect và ownership của head/baseline/reviewed version, cùng CHECK nguồn defect. Phạm vi cụ thể ở [ERD, mục ràng buộc SQL](DATABASE_ERD.md#ràng-buộc-sql-bổ-sung-ngoài-quan-hệ-prisma); các tham chiếu còn lại vẫn cần kiểm tra ở dịch vụ.
+
 ## 5. Trạng thái và quyền
 
 | Enum | Giá trị trong schema |

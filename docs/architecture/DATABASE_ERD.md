@@ -4,9 +4,11 @@
 > Sprint 2: **28/09–11/10/2026**. Đức Huy chủ trì ERD; Quốc Hướng (Trưởng nhóm) đối chiếu domain/yêu cầu và review chéo.
 > **Bản phân tích đã được AI rà soát, chờ hai thành viên xác nhận**. Phạm vi kiểm chứng là đọc schema/dịch vụ; chưa xác nhận migration đã được áp dụng hay dữ liệu runtime.
 
+> **Bổ sung đối chiếu ngày 14/10/2026:** Mục ràng buộc SQL dưới đây bổ sung phần ngoài schema Prisma đã có trong migration 002. Lần đồng bộ này chỉ đọc source; bằng chứng chạy migration trên DB riêng ngày 11/10 nằm ở [biên bản công bố](../publication/VERIFICATION.md). Giữ ghi nhận rà soát tĩnh ngày 10/10 riêng với bằng chứng runtime có ngày.
+
 ## 1. Nguồn và quy ước
 
-Nguồn cấu trúc là [schema.prisma](../../project/backend/prisma/schema.prisma); quy tắc nghiệp vụ đối chiếu [IMPLEMENTATION_MODEL.md](IMPLEMENTATION_MODEL.md), [IMPLEMENTED_API.md](IMPLEMENTED_API.md), [DOMAIN_MODEL.md](DOMAIN_MODEL.md) và [phụ lục SRS](../srs/IMPLEMENTATION_AMENDMENT.md). Bản v1 được lưu ở [kho trước rà soát](../archive/sprint2-pre-review-20261010/architecture/DATABASE_ERD.md). Đây là mô hình dữ liệu logic cho PostgreSQL/Prisma, không phải DDL đã nghiệm thu.
+Nguồn cấu trúc là [schema.prisma](../../project/backend/prisma/schema.prisma) cùng [migration integrity 002](../../project/backend/prisma/migrations/202609220002_integrity/migration.sql); quy tắc nghiệp vụ đối chiếu [IMPLEMENTATION_MODEL.md](IMPLEMENTATION_MODEL.md), [IMPLEMENTED_API.md](IMPLEMENTED_API.md), [DOMAIN_MODEL.md](DOMAIN_MODEL.md) và [phụ lục SRS](../srs/IMPLEMENTATION_AMENDMENT.md). Bản v1 được lưu ở [kho trước rà soát](../archive/sprint2-pre-review-20261010/architecture/DATABASE_ERD.md). Sơ đồ dùng các quan hệ Prisma; phần SQL bổ sung được ghi riêng, không tự xác nhận trạng thái migration của mọi môi trường.
 
 - Tên thực thể/thuộc tính trong sơ đồ và bảng dùng đúng tên Prisma. Bảng vật lý dùng `@@map`; cột đổi tên dùng `@map` trong schema, thường theo snake_case (ví dụ currentVersionId → current_version_id).
 - `?` chỉ giá trị nullable; PK là khóa chính, FK là quan hệ khóa ngoại khai báo trong Prisma, UK là ràng buộc duy nhất. Mọi FK đều tham chiếu `id` của thực thể đích.
@@ -210,18 +212,32 @@ Tên thuộc tính liệt kê dưới đây bao phủ toàn bộ trường scala
 | DefectStatusHistory | index `(defectId,createdAt)` |
 | Notification | index `(projectId,userId,readAt)` |
 
-UK có cả id và project/requirement giúp định danh ghép nhưng không tự tạo FK ghép. Các quan hệ hiện tại vẫn khai báo fields một ID; không được suy diễn rằng CSDL đã chặn mọi tham chiếu chéo project.
+UK có cả id và project/requirement giúp định danh ghép nhưng không tự tạo FK ghép trong schema Prisma. Các relation Prisma vẫn khai báo fields một ID; CSDL sau áp dụng migration 002 có thêm các FK ghép và CHECK dưới đây. Không suy rằng chúng bao phủ mọi tham chiếu liên project hoặc trường JSON.
+
+### Ràng buộc SQL bổ sung ngoài quan hệ Prisma
+
+[Migration 002](../../project/backend/prisma/migrations/202609220002_integrity/migration.sql) đã khai báo 12 constraints: bốn UNIQUE ghép, bảy FK ghép và một CHECK.
+
+| Nhóm | Ràng buộc đã khai báo |
+| --- | --- |
+| Định danh ghép | Requirement/TestCase/TestExecution theo `(id, projectId)`; RequirementVersion theo `(id, requirementId)` |
+| Coverage | RequirementTestCase phải cùng project với Requirement và TestCase; reviewedVersion phải thuộc Requirement gốc |
+| Execution/nguồn lỗi | TestExecution phải cùng project với TestCase; Defect có execution nguồn phải cùng project với execution |
+| Head/baseline | currentVersionId và approvedVersionId phải thuộc Requirement sở hữu |
+| Nguồn defect | `defect_origin_consistent`: MANUAL không có testExecutionId; EXECUTION bắt buộc có testExecutionId |
+
+CHECK trên không tự chứng minh execution có kết quả FAILED; service kiểm tra kết quả nguồn. reviewedById và JSON verificationVersionIds vẫn không có FK tương ứng. Các ràng buộc về plan/case, tập phiên bản nguồn và verification target còn cần kiểm tra ở dịch vụ. [Quy tắc migration](../../project/backend/prisma/migrations/README.md) yêu cầu giữ các FK/CHECK bổ sung khi sinh migration mới; biên bản 11/10 ghi đủ 12 constraints trên DB kiểm thử riêng, không xác nhận DB khác đã được migrate.
 
 ## 4. Cardinality và ràng buộc dịch vụ
 
-| Quan hệ/quy tắc | CSDL khai báo | Kiểm tra nghiệp vụ hiện tại |
+| Quan hệ/quy tắc | Schema Prisma khai báo | Kiểm tra nghiệp vụ hiện tại |
 | --- | --- | --- |
 | User–Project qua ProjectMember | N–N; mỗi membership có đúng một user/project; cặp duy nhất | Khi tạo project có membership PM cho owner; kiểm tra membership từng request. |
 | Requirement–RequirementVersion | 1–N; head/baseline mỗi requirement là 0..1 | Tạo v1 cùng requirement; mọi lần sửa thêm snapshot; head và baseline phải thuộc requirement gốc. Một requirement đã tạo hợp lệ có ≥1 snapshot. |
 | Requirement–TestCase | N–N qua RequirementTestCase, cặp duy nhất | Requirement phải có baseline; test/requirement cùng project và chưa DEPRECATED. reviewedVersionId phải là baseline của requirement đó. |
 | TestPlan–TestCase | N–N qua TestPlanCase | IDs cùng project, chưa lưu trữ khi thêm; nếu execution có plan thì test phải thuộc plan chưa ARCHIVED đó. |
 | TestExecution–RequirementVersion | N–N qua ExecutionRequirementVersion | Execution mới lưu ≥1 version từ toàn bộ link hoạt động đã review; snapshot, revision và tập version không sửa về sau. |
-| TestExecution–Defect | Một execution có 0..N defect; mỗi defect có 0..1 execution nguồn | EXECUTION bắt buộc nguồn FAILED; MANUAL bắt buộc không có nguồn execution. Enum source và FK nullable chưa tự diễn đạt điều kiện này trong CSDL. |
+| TestExecution–Defect | Một execution có 0..N defect; mỗi defect có 0..1 execution nguồn | EXECUTION bắt buộc nguồn FAILED ở service; CHECK SQL 002 bảo đảm EXECUTION có execution ID và MANUAL không có ID đó, FK ghép bảo vệ project của execution nguồn. |
 | Defect–RequirementVersion | N–N qua DefectRequirementVersion | EXECUTION sao tập version của nguồn; MANUAL chọn ≥1 approved baseline hiện hành. Tập này giữ nguyên sau khi requirement đổi. |
 | Defect–TestCase xác minh | Mỗi defect có 0..1 target test; mỗi test có thể xác minh nhiều defect | Pin revision và version IDs trong Defect. Target READY phủ đủ requirement nguồn, có link hợp lệ theo baseline hiện hành; retest kiểm tra cấu hình còn khớp. JSON version IDs không có FK. |
 | Defect–History–Execution | Defect 1–N history; mỗi history có 0..1 execution | Lần tạo có history NEW; mọi chuyển trạng thái lưu actor/note. Retest tạo execution mới và ghi lịch sử trong transaction, không thay testExecutionId nguồn trên Defect. |
@@ -250,4 +266,4 @@ Chỉ số/ma trận là dữ liệu suy ra từ truy vấn, không có bảng T
 
 Đã đối chiếu tĩnh 15 model, tên bảng, scalar, các khóa ghép và quan hệ nullable với schema ngày 10/10/2026; xem xét RequirementsService, TestsService, execution.util, DefectsService và traceability.logic để giải thích các ràng buộc vượt FK. Không chạy migration hoặc test runtime trong lần rà soát tài liệu này.
 
-Quốc Hướng và Đức Huy cần xác nhận: bổ sung FK cho reviewedById/các JSON target có cần thiết ở thiết kế chi tiết; có bổ sung ràng buộc cùng requirement/project ở migration hay tiếp tục kiểm tra trong transaction. Chênh lệch retest chọn target trước lần RESOLVED gần nhất được nêu ở [domain](DOMAIN_MODEL.md#7-điểm-cần-hai-thành-viên-xác-nhận), cần chốt quy tắc và xác minh ở Sprint 3/5; ERD không giả định đã có verificationSelectedAt hoặc constraint chưa tồn tại.
+Quốc Hướng và Đức Huy cần xác nhận: bổ sung FK cho reviewedById/các JSON target có cần thiết ở thiết kế chi tiết; các tham chiếu còn ngoài phạm vi FK ghép SQL 002 sẽ được kiểm soát ở CSDL hay tiếp tục trong transaction. Các constraint về project/ownership đã liệt kê ở mục 3 không còn là đề xuất chưa tồn tại. Chênh lệch retest chọn target trước lần RESOLVED gần nhất được nêu ở [domain](DOMAIN_MODEL.md#7-điểm-cần-hai-thành-viên-xác-nhận), cần chốt quy tắc và xác minh ở Sprint 3/5; ERD không giả định đã có verificationSelectedAt.

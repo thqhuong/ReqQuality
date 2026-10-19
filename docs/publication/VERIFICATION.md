@@ -1,5 +1,7 @@
 # Biên bản xác minh đợt công bố Git
 
+> **Bằng chứng kỹ thuật của đợt 11/10/2026:** Giữ nguyên ngày, số liệu và giới hạn kiểm chứng bên dưới. Người dùng xác nhận ngày 14/10 đã nộp đúng bản báo cáo 11/10 đang lưu; xem [trạng thái báo cáo hiện hành](../../reports/README.md). Xác nhận nộp không bổ sung UAT hoặc nghiệm thu kỹ thuật.
+
 Thời điểm tổng hợp: 2026-10-11T14:49:41.938309+07:00 (Asia/Saigon). Quốc Hướng điều phối; Đức Huy được phân công rà backend/migration/kiểm thử. Kiểm tra dưới đây do AI chạy trên máy local; không tự xác nhận hai thành viên/GVHD đã review hoặc nghiệm thu.
 
 ## Cây đã kiểm tra
@@ -39,4 +41,4 @@ Các lệnh build, `test:cov`, Prisma và Playwright dùng cấu hình hiện c�
 
 Raw logs/coverage/snapshots chỉ lưu local ngoài repo; biên bản máy đọc ở [VERIFICATION.json](./VERIFICATION.json). Quét secret theo các mẫu token/private key phổ biến không phải chứng nhận không còn mọi dạng secret. Các cảnh báo dependency dev từ npm ci được lưu local; 4 cảnh báo production backend cần rà soát trong đợt nâng dependency riêng, không thay lockfile trong lần công bố lịch sử này.
 
-Giữ nguyên các số liệu kiểm tra ngày 22–24/09 trong tài liệu nguồn. Mười link tương đối lịch sử trong archive phân tích là ngoại lệ liệt kê trong manifest; README archive ánh xạ tới nguồn hiện hành. Không có UAT, Docker runtime, nghiệm thu cloud hoặc xác nhận nộp báo cáo lần 2 trong đợt này. Báo cáo 11/10 vẫn là dự thảo cần hai thành viên đọc lại.
+Giữ nguyên các số liệu kiểm tra ngày 22–24/09 trong tài liệu nguồn. Mười link tương đối lịch sử trong archive phân tích là ngoại lệ liệt kê trong manifest; README archive ánh xạ tới nguồn hiện hành. Trong đợt kiểm chứng ngày 11/10 chưa có UAT, Docker runtime, nghiệm thu cloud hoặc xác nhận nộp báo cáo lần 2; báo cáo khi đó vẫn được ghi là dự thảo chờ hai thành viên đọc lại. Trạng thái nộp được xác nhận sau đó ngày 14/10 ở [hướng dẫn báo cáo](../../reports/README.md).

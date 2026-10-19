@@ -1,5 +1,7 @@
 # Kế hoạch commit và push ReqQuality đã thực hiện
 
+> **Kế hoạch của đợt công bố 11/10/2026:** Các trạng thái bên dưới giữ bối cảnh của đợt đó. Trạng thái báo cáo hiện hành, gồm xác nhận ngày 14/10 đã nộp đúng bản 11/10 đang lưu, ở [hướng dẫn báo cáo](../../reports/README.md).
+
 Kế hoạch được người dùng chấp thuận ngày 11/10/2026. Mục tiêu là công bố các thay đổi đã có theo thứ tự kỹ thuật và nguồn tài liệu; không dựng lịch sử từng ngày, không backdate hoặc suy kết quả kỹ thuật thành tiến độ học phần.
 
 ## Chuỗi commit

@@ -3,6 +3,8 @@
 > Mã: `DOC-SQA-20260922` · Cập nhật: 24/09/2026 · Chủ trì SQA: Đức Huy; nghiệm thu chéo: Quốc Hướng.
 > Tài liệu phân biệt mục tiêu kiểm thử với kết quả đã chạy; không phải biên bản GVHD phê duyệt.
 
+> **Chỉ mục bằng chứng cập nhật 14/10/2026:** [Biên bản công bố Git ngày 11/10](../publication/VERIFICATION.md) ghi lần kiểm chứng mới trên clone sạch, gồm đủ 100 backend tests, 103 frontend tests, hai kịch bản Chromium, migration/seed và integrity; Docker runtime NOT RUN. Biên bản này giữ nguyên số liệu 22–24/09, tách với UAT/nghiệm thu học phần. Trạng thái nộp báo cáo ở [reports/README.md](../../reports/README.md).
+
 ## 1. Tiêu chí nghiệp vụ và chỉ số
 
 | Chỉ số | Công thức/đơn vị |

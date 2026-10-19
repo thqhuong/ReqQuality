@@ -1,5 +1,7 @@
 # ĐÁNH GIÁ HỌC THUẬT & CHỈ DẪN CẢI TỔ DỰ ÁN REQQUALITY (SE121)
 
+> **Tài liệu lịch sử — rà soát phân loại ngày 14/10/2026:** Đây là nhận xét AI về prototype trước đợt cải tổ 22/09. Các mô tả backend rỗng, dữ liệu mock, chưa có test và chỉ dẫn báo cáo Sprint 1 bên dưới giữ bối cảnh cũ. Khi tiếp tục, dùng [kế hoạch triển khai](docs/REQQUALITY_IMPLEMENTATION_PLAN.md), [mô hình hiện hành](docs/architecture/IMPLEMENTATION_MODEL.md) và [bằng chứng công bố 11/10](docs/publication/VERIFICATION.md). Sprint 1 chỉ ghi hoạt động tìm hiểu theo [kế hoạch sprint](docs/REQQUALITY_SPRINT_PLAN.md); trạng thái báo cáo ở [reports/README.md](reports/README.md).
+
 > **Môn học**: Đồ án 1 (Mã môn: **SE121**) - Khoa Kỹ thuật Phần mềm, Trường ĐH Công nghệ Thông tin (UIT - VNUHCM)
 > **Đề tài 119**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm
 > **Nhóm thực hiện**: **Nhóm 05** (Trần Hữu Quốc Hướng - 24520644, Nguyễn Lê Đức Huy - 24520680)

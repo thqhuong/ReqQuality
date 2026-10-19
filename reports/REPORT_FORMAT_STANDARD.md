@@ -1,6 +1,6 @@
 # Chuẩn định dạng báo cáo tiến độ Nhóm 05
 
-> **Chuẩn hiện hành rà soát ngày 11/10/2026:** Dùng bản thực tế đã nộp lần 1, được người dùng xác nhận ngày 10/10. Báo cáo ngày 11/10 vẫn là dự thảo, chưa xác nhận nộp.
+> **Chuẩn hiện hành ngày 14/10/2026:** Dùng bản thực tế đã nộp lần 1, được người dùng xác nhận ngày 10/10. Người dùng xác nhận ngày 14/10 đã nộp báo cáo ngày 11/10 đúng bộ bản đang lưu; giữ nguyên ba file `Nhom05_20261011.*`. Ngày xác nhận không phải ngày thực nộp. Trạng thái và lịch ở [README.md](./README.md).
 
 ## File tham chiếu
 
