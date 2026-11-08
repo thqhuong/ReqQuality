@@ -5,7 +5,7 @@ import {
   useState,
   ReactNode,
 } from "react";
-import { api, hasToken, setToken } from "./api";
+import { api, getSessionVersion, hasToken, setToken } from "./api";
 import { Person, Project } from "./domain";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -22,23 +22,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     setToken(null);
     setUser(null);
+    setLoading(false);
     client.clear();
   };
   useEffect(() => {
+    let active = true;
+    const restoreSession = getSessionVersion();
+    const isCurrent = () => active && restoreSession === getSessionVersion();
     if (hasToken())
       api<Person>("/auth/me")
-        .then(setUser)
+        .then((person) => { if (isCurrent()) setUser(person); })
         .catch(() => {
+          if (!isCurrent()) return;
           setToken(null);
           setUser(null);
+          setLoading(false);
         })
-        .finally(() => setLoading(false));
+        .finally(() => { if (isCurrent()) setLoading(false); });
     const expire = () => {
       setUser(null);
+      setLoading(false);
       client.clear();
     };
     window.addEventListener("session-expired", expire);
-    return () => window.removeEventListener("session-expired", expire);
+    return () => {
+      active = false;
+      window.removeEventListener("session-expired", expire);
+    };
   }, [client]);
   return (
     <Auth.Provider
@@ -50,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           client.clear();
           setToken(token);
           setUser(person);
+          setLoading(false);
         },
       }}
     >
