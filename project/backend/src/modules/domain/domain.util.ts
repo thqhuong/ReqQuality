@@ -101,7 +101,7 @@ export async function notify(
 export async function validateAssignee(
   tx: Db,
   projectId: string,
-  userId?: string,
+  userId?: string | null,
 ) {
   if (!userId) return;
   const member = await tx.projectMember.findUnique({

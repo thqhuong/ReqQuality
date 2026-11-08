@@ -18,7 +18,7 @@ import {
   ArrayMinSize,
   ArrayMaxSize,
 } from "class-validator";
-import { PartialType } from "@nestjs/swagger";
+import { OmitType, PartialType } from "@nestjs/swagger";
 import {
   RequirementType,
   RequirementPriority,
@@ -92,9 +92,13 @@ export class CreateRequirementDto {
   @IsUUID()
   assignedToId?: string;
 }
-export class UpdateRequirementDto extends PartialType(CreateRequirementDto, {
-  skipNullProperties: false,
-}) {
+export class UpdateRequirementDto extends PartialType(
+  OmitType(CreateRequirementDto, ["assignedToId"] as const),
+  { skipNullProperties: false },
+) {
+  @ValidateIf((_object, value) => value !== undefined && value !== null)
+  @IsUUID()
+  assignedToId?: string | null;
   @IsInt() @Min(1) expectedRevision: number;
   @IsString() @Matches(/\S/) @MaxLength(2000) changeReason: string;
 }
