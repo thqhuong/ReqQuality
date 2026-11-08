@@ -189,5 +189,16 @@
   "review": {
     "kind": "independent AI static review",
     "finding": "No concrete new blocking defect found; runtime gaps checked by parent."
+  },
+  "github_ci": {
+    "url": "https://github.com/thqhuong/ReqQuality/actions/runs/42460892319",
+    "revision": "146656fa0dc5bd4142bbc043e927baff24434497",
+    "conclusion": "success",
+    "frontend_passed": 140,
+    "backend_passed": 78,
+    "backend_skipped": 31,
+    "integration_suites_skipped": 3,
+    "coverage_measured": false,
+    "interpretation": "Existing CI gap #16 remains; full DB evidence is the separate local run."
   }
 }

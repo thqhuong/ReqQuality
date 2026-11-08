@@ -35,6 +35,8 @@ Môi trường: Windows, Node 22.17.0, PostgreSQL 15 local loopback port 55438, 
 
 Logs, coverage, ảnh 1440/1024/390 và kết quả kiểm định báo cáo tại [evidence 08/11](../sqa/evidence/20261108/). Lần chạy red ban đầu còn có lỗi lệnh/encoding ở harness; lượt UI red chọn riêng và lượt final xanh là bằng chứng dùng cho kết luận. Nguồn tiếng Việt đã được phục hồi và kiểm tra; không dùng lỗi harness như bug sản phẩm.
 
+**CI sau khi mở PR #19:** [Run 42460892319](https://github.com/thqhuong/ReqQuality/actions/runs/42460892319) trên `146656fa0dc5bd4142bbc043e927baff24434497` có hai job xanh: frontend 140/140, backend 78 pass và **31 skipped** (ba suite integration). Build hai phía đạt, workflow chưa đo coverage. Đây là bằng chứng mới xác nhận khoảng trống #16 vẫn tồn tại; 109/109 backend không skip ở bảng trên là lượt PostgreSQL local riêng. [Log CI](../sqa/evidence/20261108/github-ci.txt). [PR bàn giao](https://github.com/thqhuong/ReqQuality/pull/19) giữ draft chờ review, không tự merge hoặc đóng issue còn AC chưa đạt.
+
 ## Đối soát tồn đọng và hồ sơ
 
 - #2 ghi “báo cáo 11/10 đang dự thảo” đã cũ so với xác nhận ngày 14/10. Đối soát trạng thái nộp, giữ các điều kiện review chưa có bằng chứng; không tự đóng toàn bộ hoặc soạn lại bản đã nộp.
