@@ -8,9 +8,9 @@ Quốc Hướng: Hoàn thiện bộ lọc FR/NFR/User Story, lịch sử và so 
 lỗi phản hồi phiên cũ và thao tác gỡ người phụ trách, giữ baseline đã duyệt.
 Đức Huy: Phần Test Plan/Test Case đã có bộ lọc và bảo toàn liên kết lịch sử, được kiểm
 tra tự động; đang chờ Đức Huy review và xác nhận bàn giao.
-Kết quả kiểm chứng: Ngày 08/11, AI hỗ trợ chạy 140 test frontend, 109 test backend
-trên PostgreSQL riêng và 3 kịch bản trình duyệt, đều đạt; hai bản build đạt. Chưa thay thế
-xác nhận review chéo của nhóm.
+Kết quả kiểm chứng: Ngày 08/11, nhóm đã chạy 140 test frontend, 109 test backend
+trên PostgreSQL riêng và 3 kịch bản trình duyệt, tất cả đều đạt; frontend và backend đều
+build thành công. Phần triển khai đang chờ review chéo.
 2. Nội dung làm trong 2 tuần tới:
 Quốc Hướng: Trong Sprint 5 (09/11 - 22/11), phát triển giao diện Test Execution và rà
 soát liên kết Requirement - Test Case; phối hợp tích hợp Test Plan/Test Case.

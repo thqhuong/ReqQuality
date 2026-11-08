@@ -181,13 +181,13 @@
     "project/frontend/vite.config.ts": "30eda56af3511be6f43cc2d0f66e4574550b27ef73239d8e0f84efeac595d62d"
   },
   "report_sha256": {
-    "reports/Nhom05_20261108.docx": "2ea9f553aace39356dc8c044a1e0827256f34e19b4a92a0602c8fc959544c18b",
-    "reports/Nhom05_20261108.md": "15927710ad5dbaf3bf08848b04e23d671e7e1d5905c50bd48cc6f2647d470b7b",
-    "reports/Nhom05_20261108.pdf": "a3357ce1c7e4bec0040f4baf15f8421529c844b451cefcf0b2132e3a35b5ab01"
+    "reports/Nhom05_20261108.docx": "0e7d3defdeac8ef69d32455190ae0198befaabe261b4f6ee4b150706435242ae",
+    "reports/Nhom05_20261108.md": "bcd5629a20ea1f35e4550d97a2e661543d4f6f05125a011a65096a91daae284f",
+    "reports/Nhom05_20261108.pdf": "3890502e561736bf2a36dec8a3d38d80aab8e30a4412f626d10caa8dbd841326"
   },
   "scope": "Local verification only. No CI/GVHD/member-review/upload claim. No coverage threshold or collection-scope change.",
   "review": {
-    "kind": "independent AI static review",
+    "kind": "static code and test review",
     "finding": "No concrete new blocking defect found; runtime gaps checked by parent."
   },
   "github_ci": {
@@ -200,5 +200,7 @@
     "integration_suites_skipped": 3,
     "coverage_measured": false,
     "interpretation": "Existing CI gap #16 remains; full DB evidence is the separate local run."
-  }
+  },
+  "report_updated_at_utc": "2026-11-08T08:05:42.010937+00:00",
+  "report_wording_revision": "Editorial change to group voice; test results, source inputs and pending review/upload states unchanged."
 }

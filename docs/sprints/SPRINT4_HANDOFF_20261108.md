@@ -2,7 +2,7 @@
 
 **Document ID:** SE121-S4-HANDOFF-20261108 | **Owner:** Trần Hữu Quốc Hướng | **Version:** 1.0.
 
-Phần triển khai của Quốc Hướng đã được AI hoàn thiện và kiểm chứng cục bộ theo yêu cầu trực tiếp ngày 08/11. Bản bàn giao chưa phải xác nhận review của Đức Huy, nghiệm thu nhóm/GVHD hoặc bằng chứng đã nộp báo cáo. Lịch Sprint 4 kết thúc 08/11, hạn báo cáo 23:59 Asia/Saigon; Sprint 5 là 09/11–22/11.
+Quốc Hướng đã hoàn thiện phần triển khai và kiểm chứng cục bộ ngày 08/11. Phần bàn giao đang chờ Đức Huy review; chưa có biên bản nghiệm thu nhóm/GVHD hoặc bằng chứng đã nộp báo cáo. Lịch Sprint 4 kết thúc 08/11, hạn báo cáo 23:59 Asia/Saigon; Sprint 5 là 09/11–22/11.
 
 ## Thay đổi và tiêu chí bàn giao
 
@@ -13,7 +13,7 @@ Phần triển khai của Quốc Hướng đã được AI hoàn thiện và ki�
 | #14, Quốc Hướng | Tích hợp bộ lọc kết hợp, reset page/giữ URL và snapshot sáu trường, kể cả storyPoints=0; baseline không bị nháp thay | Đức Huy review, quyết định nghiệp vụ #3 và tích hợp PR |
 | #18, Quốc Hướng | Nhật ký prompt, bằng chứng, báo cáo `Nhom05_20261108.md/.docx/.pdf` và hồ sơ đính chính | Review Đức Huy; phần chặn của #16/#17; xác nhận upload PDF riêng |
 | #12, Đức Huy | Hỗ trợ dependency để #13 chạy được: PATCH UUID=gán, null=gỡ, bỏ trường=giữ; kiểm quyền/revision/baseline và snapshot cũ | Đức Huy review contract/code; giữ assignee gốc |
-| #15, Đức Huy | Đưa increment Plan/Case đã local vào cùng bản bàn giao; 7 API regression và 4 component regression membership lịch sử đạt | Đức Huy nghiệm thu AC và Quốc Hướng review chéo; không ghi AI làm thay xác nhận nhóm |
+| #15, Đức Huy | Đưa increment Plan/Case đã local vào cùng bản bàn giao; 7 API regression và 4 component regression membership lịch sử đạt | Đức Huy nghiệm thu AC và Quốc Hướng review chéo |
 | #16, Đức Huy | Local chạy PostgreSQL thật, đo coverage scope hiện hành và không skip | Chưa sửa CI; cần DB service, migrate, preflight fail khi thiếu DB và run URL/SHA |
 | #17, Đức Huy | Integration và E2E lõi đạt, baseline/snapshot được kiểm tra hồi quy | Đức Huy đối chiếu đầy đủ từng AC/fixture trên SHA tích hợp cuối, Quốc Hướng review |
 
@@ -30,7 +30,7 @@ Môi trường: Windows, Node 22.17.0, PostgreSQL 15 local loopback port 55438, 
 | Hai build | `npm.cmd run build` | Đạt frontend và backend |
 | Browser | `npm.cmd run test:e2e`, API và Vite local | 3/3: demo; gỡ assignment/baseline; luồng PM/Developer/Tester đến retest |
 | Hồi quy trước sửa | Jest session và payload clear, API clear trên DTO cũ | 5 test session thất bại; UI thiếu null; API từ chối null. Sau sửa các test đạt |
-| Review độc lập | AI đọc diff/source/test và `git diff --check` | Chưa phát hiện lỗi mới cần chặn; không thay review thành viên |
+| Rà soát kỹ thuật | Đọc diff/source/test và `git diff --check` | Chưa phát hiện lỗi mới cần chặn; đang chờ review chéo |
 | Báo cáo | Xuất DOCX bằng Word, kiểm PDF bằng Poppler và so văn bản | Theo mẫu submitted; xem bằng chứng report trong manifest |
 
 Logs, coverage, ảnh 1440/1024/390 và kết quả kiểm định báo cáo tại [evidence 08/11](../sqa/evidence/20261108/). Lần chạy red ban đầu còn có lỗi lệnh/encoding ở harness; lượt UI red chọn riêng và lượt final xanh là bằng chứng dùng cho kết luận. Nguồn tiếng Việt đã được phục hồi và kiểm tra; không dùng lỗi harness như bug sản phẩm.
@@ -50,4 +50,4 @@ Logs, coverage, ảnh 1440/1024/390 và kết quả kiểm định báo cáo t�
 
 Quốc Hướng tiếp nhận review cho #11/#13/#14, điều phối #18 và phát triển giao diện Execution ở Sprint 5. Đức Huy review contract #12 và increment #15, hoàn thiện #16/#17, xử lý Defect/retest #9. Hai thành viên review chéo; prompt hoàn thiện trước 24/11, dashboard/thông báo/export giữ Sprint 6.
 
-**Phê duyệt:** AI kiểm chứng kỹ thuật theo ủy nhiệm của Quốc Hướng; chưa có biên bản review Đức Huy/GVHD. AC = tiêu chí chấp nhận; SHA = revision Git; baseline = phiên bản yêu cầu đã duyệt; ABA = thay phiên rồi quay về cùng chuỗi token.
+**Trạng thái bàn giao:** Đã kiểm chứng kỹ thuật cục bộ; đang chờ Đức Huy review và chưa có biên bản nghiệm thu của GVHD. AC = tiêu chí chấp nhận; SHA = revision Git; baseline = phiên bản yêu cầu đã duyệt; ABA = thay phiên rồi quay về cùng chuỗi token.

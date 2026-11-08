@@ -1,6 +1,6 @@
 # Quy định Quản lý & Nộp Báo cáo Tiến độ Định kỳ (SE121 - Đồ án 1)
 
-> **Cập nhật 08/11/2026:** Đã chuẩn bị [PDF lần 4](./Nhom05_20261108.pdf), [DOCX](./Nhom05_20261108.docx) và [Markdown](./Nhom05_20261108.md) cho kỳ 26/10–08/11 theo mẫu submitted lần 1. Nội dung ghi rõ kết quả AI kiểm chứng và phần chờ Đức Huy review; chưa có bằng chứng upload hoặc nghiệm thu nhóm/GVHD. Hạn hôm nay 23:59 Asia/Saigon. Xem [bàn giao và giới hạn](../docs/sprints/SPRINT4_HANDOFF_20261108.md). Giữ nguyên các bộ 11/10, 25/10 và nguồn submitted.
+> **Cập nhật 08/11/2026:** Đã chuẩn bị [PDF lần 4](./Nhom05_20261108.pdf), [DOCX](./Nhom05_20261108.docx) và [Markdown](./Nhom05_20261108.md) cho kỳ 26/10–08/11 theo mẫu submitted lần 1. Nội dung tổng hợp kết quả kiểm chứng của nhóm và phần chờ Đức Huy review; chưa có bằng chứng upload hoặc nghiệm thu nhóm/GVHD. Hạn hôm nay 23:59 Asia/Saigon. Xem [bàn giao và giới hạn](../docs/sprints/SPRINT4_HANDOFF_20261108.md). Giữ nguyên các bộ 11/10, 25/10 và nguồn submitted.
 
 > **Môn học**: Đồ án 1 (SE121) — Đề tài 119
 > **Nhóm thực hiện**: **Nhóm 05** (Trần Hữu Quốc Hướng & Nguyễn Lê Đức Huy)

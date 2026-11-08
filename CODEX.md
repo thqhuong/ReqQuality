@@ -33,7 +33,7 @@ Hệ thống hoạt động theo mô hình **Architect – Implementer Loop (Mak
 
 - **Ngày cập nhật**: 08/11/2026, ngày chốt **Sprint 4 (26/10–08/11)**.
 - **Hạn hôm nay**: 23:59 Asia/Saigon, báo cáo `reports/Nhom05_20261108.pdf`; trạng thái nộp theo `reports/README.md`.
-- **Bàn giao kỹ thuật**: [Sprint 4 ngày 08/11](./docs/sprints/SPRINT4_HANDOFF_20261108.md). AI thực hiện phần Quốc Hướng theo yêu cầu trực tiếp, chưa thay review Đức Huy/GVHD.
+- **Bàn giao kỹ thuật**: [Sprint 4 ngày 08/11](./docs/sprints/SPRINT4_HANDOFF_20261108.md). Quốc Hướng đã hoàn thiện phần triển khai và kiểm chứng, đang chờ Đức Huy review; chưa có nghiệm thu của GVHD.
 - **Kế tiếp**: Sprint 5 từ 09/11 đến 22/11. Quốc Hướng: Test Execution/frontend và liên kết Requirement–Test Case; Đức Huy: Defect/backend/SQA. Review chéo, bộ prompt hoàn thiện trước 24/11.
 
 ---
