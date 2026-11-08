@@ -1,0 +1,193 @@
+{
+  "verified_at_utc": "2026-11-08T07:56:52.125686+00:00",
+  "base": "63bdcb6123cffa66419607de133e8ee6575c1641",
+  "branch": "feat/se121-sprint4-requirements-testing",
+  "source_revision": "2e414ba4eafaec8f85a81569eb638225408a3ac7",
+  "fingerprint_format": "SHA-256; input text and report Markdown normalized to LF; binary reports/protected originals use raw bytes.",
+  "environment": {
+    "node": "22.17.0",
+    "postgresql": "15",
+    "database": "reqquality_sprint4_20261108_test",
+    "host": "127.0.0.1",
+    "port": 55438
+  },
+  "results": {
+    "frontend": {
+      "suites": 8,
+      "passed": 140,
+      "skipped": 0
+    },
+    "backend": {
+      "suites": 6,
+      "passed": 109,
+      "skipped": 0
+    },
+    "e2e": {
+      "passed": 3,
+      "skipped": 0
+    },
+    "frontend_build": "PASS",
+    "backend_build": "PASS"
+  },
+  "report": {
+    "pages": 1,
+    "size_pt": [
+      612,
+      792
+    ],
+    "fonts": [
+      "BCDEEE+TimesNewRomanPS-BoldMT",
+      "BCDFEE+TimesNewRomanPS-BoldMT",
+      "BCDGEE+TimesNewRomanPSMT",
+      "BCDHEE+TimesNewRomanPSMT"
+    ],
+    "font_sizes": [
+      13.0,
+      16.0
+    ],
+    "text_matches_docx": true,
+    "section_properties_match_template": true,
+    "margins_inches": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "protected_reports": {
+    "reports/submitted (important)/my_version_27-9.docx": {
+      "sha256": "004d8428523e695d750b8c9becb94f5f23e3033dc6a08367a6b48c91ccffe470",
+      "matches_base": true
+    },
+    "reports/submitted (important)/my_version_27-9.pdf": {
+      "sha256": "474ee0ee22a95e1df76b03987e78a282d0cda3f5eeaa83767311c00d03a52a98",
+      "matches_base": true
+    },
+    "reports/Nhom05_20261011.docx": {
+      "sha256": "c613e98903858a26cca84ebeca071fcb7b2f891280077b0188b8bf5b50ed1f85",
+      "matches_base": true
+    },
+    "reports/Nhom05_20261011.md": {
+      "sha256": "f1d59317fbb48c5e4fc211250fc4fee1ec89c2b814fd5e484844235610505f96",
+      "matches_base": true
+    },
+    "reports/Nhom05_20261011.pdf": {
+      "sha256": "423cdb2ea00f6dad0b942cc2f5b18f208edeeedd29a0a4c8f22e1cbaae80fb28",
+      "matches_base": true
+    },
+    "reports/Nhom05_20261025.docx": {
+      "sha256": "00151a20be74bb3cd31d8cf88704eaca75e86312e2badb6e2b564dd628ca4625",
+      "matches_base": true
+    },
+    "reports/Nhom05_20261025.md": {
+      "sha256": "76df6947c0385b6ff86e2364ca014bc0f2ed0aaf04dd68e4ee277a3692923341",
+      "matches_base": true
+    },
+    "reports/Nhom05_20261025.pdf": {
+      "sha256": "c21ad1308c7548a6a468c4c6be534e9178dbafeaeb46fe91a9bcf2545c4bdb72",
+      "matches_base": true
+    }
+  },
+  "input_sha256": {
+    "project/backend/jest.config.cjs": "e7dc2e39b61fccfcc2a89f4eedab9f1db8af1ff9b333a8948022bc7bdb073b30",
+    "project/backend/package-lock.json": "b4a065b5cfd3c9646b52e0c628890bffb2640502ea2817ed282adaf9cb46d811",
+    "project/backend/package.json": "f1148725dca5fbacef42b9d3086abe49bc66e4f884d421b91ff8feb9ea03a64c",
+    "project/backend/prisma/migrations/202609220001_core/migration.sql": "e84a3b2edf31afe4e8cb1ec4ad650ecaed9b625fb294f2372144cc7cb7c8f06e",
+    "project/backend/prisma/migrations/202609220002_integrity/migration.sql": "705f96ef9917977ec4146810474507264095c94625b8b83fde2b801954a8b643",
+    "project/backend/prisma/migrations/migration_lock.toml": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210",
+    "project/backend/prisma/migrations/README.md": "16394400f5fd7571a033c4cda2267e5acb508d79dbad0004245f9e3896776bbb",
+    "project/backend/prisma/schema.prisma": "021afc86ffd5906a8ccee3f0dc6a6ebef0cedb168240a7445a669b0d2d6b34f9",
+    "project/backend/prisma/seed.ts": "4f7353219f674cf9f3f28feb664ab14bd59c33ce1a4bca99b2e5de132951f36c",
+    "project/backend/src/app.module.ts": "a8a4a928b518084cbfc9051d0a2e147229f81b7a4b0f396013d065aeea6d9e8b",
+    "project/backend/src/common/access.module.ts": "15145d9a84bf560415d7cd5aadf30c21d37d797fba81de63258f6ca4226e79b6",
+    "project/backend/src/common/access.service.ts": "d8ab4c6217c78be04d2fa5689b2aff2de2d0c06ea2054d7010d7d92bb323cdf4",
+    "project/backend/src/common/api-exception.filter.ts": "c0a164035dca5942ac9062a07f67b23bbd4fa9f79278049b0dfaa1c56db3c8e2",
+    "project/backend/src/common/auth.types.ts": "8a8b460dc544dd50197997329b090c2c0062b47dd1644339be1a458325f10788",
+    "project/backend/src/common/decorators/roles.decorator.ts": "f4400b66f2e4a3251460340d2c769205f1c8b03ae45e500511f4ea24ae003321",
+    "project/backend/src/common/guards/roles.guard.ts": "7dfc850700ddf5b089d2b36723839ba1d5fa09ca7ff7324e78696573bfe529c5",
+    "project/backend/src/health.controller.ts": "d212dd2406fa6a315081413eb2977de05aef5a29b584c92f5d308d6c21f79afe",
+    "project/backend/src/main.ts": "26dd7f8c2f1ccf5e4363bac76ebd6faac67b872e818fe555e1a06c04523ad980",
+    "project/backend/src/modules/auth/auth.controller.ts": "c38edc3441b9a225e8d5937897814fa3f299a72177b94572f668d4bfb6ef8825",
+    "project/backend/src/modules/auth/auth.dto.ts": "7eabc52e1c8b30809288509fd735cb4b4c24e9830fef9fcc5b1f4451b721c0ff",
+    "project/backend/src/modules/auth/auth.module.ts": "23e24a64564e31477d2a49b48222bc284d163412c5f7be82403f007b84a91cce",
+    "project/backend/src/modules/auth/auth.service.ts": "6dd95dce6ec264dc4c1bed0d22902a1a2fa91f9957b110b933c863a7f8139d85",
+    "project/backend/src/modules/auth/jwt-auth.guard.ts": "6cdd6cfcfb2793c7bf22ed5e3c2b0888c9e98936d8f78d4c788fef6afc30ec5e",
+    "project/backend/src/modules/auth/login-throttle.guard.ts": "45764f2dabdd7f900019b6a13b055fc3afc96729957300ef64739e75510499b6",
+    "project/backend/src/modules/auth/public.decorator.ts": "d86f96ad99eb4021f21960d0e7bb6c237f71d25a434548d33910464671017986",
+    "project/backend/src/modules/defects/defects.controller.ts": "1231c4caa58732bc2bf3738d8448fe01b7e7455829d8c90c97f561226e860225",
+    "project/backend/src/modules/defects/defects.module.ts": "1988b5b6895c34483d7db95b608020d85bfe52d6e1d991a9878adf794c434c10",
+    "project/backend/src/modules/defects/defects.service.ts": "2399329adb608fe69cee7eaffad07b61f9a9478baa445a298eff610c5e1b63a2",
+    "project/backend/src/modules/domain/domain.dto.ts": "8df49d8eed7c9d12ec7e3731f13894561c1b0c02b0858a9f5c953c5b585bedd1",
+    "project/backend/src/modules/domain/domain.spec.ts": "3f4822ec3acaae63037861df69db62eeab4760248a5e9e2f7ff91a5838736993",
+    "project/backend/src/modules/domain/domain.util.ts": "b2adbcda00b3883a7fc6255f812e3d53d570629c92da6f020d3cc32d204aecd1",
+    "project/backend/src/modules/exports/exports.module.ts": "1e54d4e5ae6be36c73305db1f5209892f35fe72e13df66ca060f618d2433bd6c",
+    "project/backend/src/modules/metrics/metrics.module.ts": "c4439fa5a82bf8a12dd67268bee6dcd70c7c0c91e776bd4224d8a370823ed127",
+    "project/backend/src/modules/notifications/notifications.module.ts": "db0b715a76e4479bd019372e141ebaebe847baa0b39084a0fa904248d83dda25",
+    "project/backend/src/modules/projects/projects.controller.ts": "3cb208f92cc6744ff8e0b214d224361199c29908d88ccc945d42121fb6c47599",
+    "project/backend/src/modules/projects/projects.dto.ts": "728f9a96a884a7156c4028b7edd88b0712311b84ee2237c63996f29b7264ce4e",
+    "project/backend/src/modules/projects/projects.module.ts": "d6f781827c12276d5fd3a0d461a11f2194f05467e4fb17cf707dbc31d4abaa2c",
+    "project/backend/src/modules/projects/projects.service.ts": "344cfb3a4bced5619284ad06ce2d98452a8f23713e99a8aba909438b4ea3b04e",
+    "project/backend/src/modules/requirements/requirements.controller.ts": "c05b34d32085f3b73985461fb2ad675575b414a94fbdc7f668ec991f0cb3b57b",
+    "project/backend/src/modules/requirements/requirements.module.ts": "0a607e6d5231d4ce2606268f70aadc8b877e2ad4d0068293422ad61b58d50681",
+    "project/backend/src/modules/requirements/requirements.service.ts": "e313f3c2521b2eff950775c82c0ea30ec6159fa528214f4d49612b82bdd00421",
+    "project/backend/src/modules/tests/execution.util.ts": "17a2b2a5e6cbf10af194290e29b9f9eed5a231e54fae56256ec80fda5625aa1c",
+    "project/backend/src/modules/tests/tests.controller.ts": "3c524df1d74fe1c3a88888e17c1f733ae6a79fcc479a5346d75b788155008b71",
+    "project/backend/src/modules/tests/tests.module.ts": "d3ef0fb1495b9014aee5e7947838a11e55eb27c776e0396eaf9c25187201f9a2",
+    "project/backend/src/modules/tests/tests.service.ts": "aea60400694ac15f1240bfe33cddf8292c6d52e285736982392eee99cb68cb8e",
+    "project/backend/src/modules/traceability/traceability.controller.ts": "e84c19f44e6238ae4e4c73631f7cb3052ddfafa3bc302302cd97016c0de71136",
+    "project/backend/src/modules/traceability/traceability.logic.ts": "42516d7a4a8d5f45f25fc48c08c6835e03d507b7e4de33f05cec9dee8d09196e",
+    "project/backend/src/modules/traceability/traceability.module.ts": "863d464e0460c5ed484dbca9c79cfdd7a92a086ccdbc8c805cac243e5d94ef4f",
+    "project/backend/src/modules/traceability/traceability.service.ts": "efa42db1ff2bff298521ad506acea625a341b57c7b4e13c098ba515ee35e8a70",
+    "project/backend/src/prisma/prisma.module.ts": "9223a0889abb0669020e94a9b8c1e68274cdc05533c1f79d84fe516450e94ebd",
+    "project/backend/src/prisma/prisma.service.ts": "092fb7b72bf76e2bd33dbe21228a3613df5c21383dfe961629672135c86c9508",
+    "project/backend/test/app.integration.spec.ts": "3a7d8962a3355691149af070c73e06a907809c8560a7bda48d146cadf6fa3de7",
+    "project/backend/test/domain-edge.integration.spec.ts": "4b0a90da9540ef24b12c05aa538e60bd9384c49f37179f72002a2b16d5f83e7a",
+    "project/backend/test/export-filter.spec.ts": "b15d26d8352496c17f606ad4898ef7cc59b438e5f26945853d131939b64b6453",
+    "project/backend/test/project-access.spec.ts": "3b9c95a4c30b224d26c1b323a029bd17ba0b78ba8aa694ced53484020715d342",
+    "project/backend/test/sprint4.integration.spec.ts": "1e200a887587aff45283944a8a3922c5a7ab3be154b9230c5ff8f623698e7fd6",
+    "project/backend/tsconfig.json": "0fd360def9226104787fbf41c69e966ccedf9abe04b462e786c660cc503835fb",
+    "project/frontend/e2e/demo.spec.ts": "65b299b778031a5881e7d2c06d4d7522441cc15aeb4f312cc37a6813416bc231",
+    "project/frontend/e2e/sprint4.spec.ts": "edfef8ac38dc6774aee6480ac99d707b345d3c9a13c6bba791bc6c7ced5c70a9",
+    "project/frontend/e2e/workflow.spec.ts": "33e33c96bd23577b34e4e8f0841643e6e18d0d0c188f0d53bcf61ffb251290b3",
+    "project/frontend/jest.config.cjs": "d86c5aed2047c19b697ebbf85db7a8e222d57e67b33ca016b80660fc461010a7",
+    "project/frontend/package-lock.json": "04a1ad442c1ee30e7ceb47f01219aa7a829f2d4be643fc31546c57db79a62d47",
+    "project/frontend/package.json": "31f0bd4a8038f632be418cead0427235334590b9812e26d74f5210eefc6953bc",
+    "project/frontend/playwright.config.ts": "e2f66d975a5c2602b853dc2d771a786a8e446106a4c0071f6a48516186069634",
+    "project/frontend/src/App.tsx": "7c1173c7aea21cc62935d9c62da1b252712397f89d4e3bf2bef1c9b813761900",
+    "project/frontend/src/index.css": "8e124e868f75e4f71bcf4a0099bb28160060dd2262adfbca22b6ebd6078f85a6",
+    "project/frontend/src/lib/api.ts": "10283a54379d138130c1bb4b9950f26f918d436f0ad8a5ed4c653e2d96049fe1",
+    "project/frontend/src/lib/domain.ts": "d93360af45a6e4615e79d29652250b49d187b8ed3794dd21b5be7173954da5f8",
+    "project/frontend/src/lib/hooks.ts": "8c88c613be14b395bb5e676ce1235dbef8976864f59849461498ac72fcb91792",
+    "project/frontend/src/lib/session.tsx": "ce1e7d433188e24d2ad0880d10880c5ace5685bb2dda7fbb997c86acc966b552",
+    "project/frontend/src/main.tsx": "14a10dee4aaa2130d9f57c136db7f16f95f524d60d77146b17776e91c2ab626c",
+    "project/frontend/src/test/api.test.ts": "98a642c024c39146a6fbca28a56814db03f56940f2f0547d560c56dde591856e",
+    "project/frontend/src/test/projects.test.tsx": "6ef3f407d18ec5572af4410251962e9793d5cae3760794fd9f372879b2f97d0f",
+    "project/frontend/src/test/session.test.tsx": "687df056689c2b4eb711cfcdc978151a7651636af571a0efeca93336ac709b51",
+    "project/frontend/src/test/setup.ts": "558f4f18b685d4247d0d02265cfe2db2556f9fcb22a0e764ca31f90f79b73eb8",
+    "project/frontend/src/test/sprint4-membership.test.tsx": "69d99d6691119dac0375a39c883328e4a4ec4bee592cc45acd254f44f4f94e38",
+    "project/frontend/src/test/sprint4.test.tsx": "6ae06a60201e41aadf7a81abe62237f8b74df9766b15ea008d447e2267e3e344",
+    "project/frontend/src/test/testing-workspace.test.tsx": "0527e8f3e202e295ac44f306dac21489d6a08d0eb351880bd9cd81519b8c7e88",
+    "project/frontend/src/test/ui.test.tsx": "a7760f45e9fad8646036408d5da98b29f3b476012f70d6324e69021b01bd60ab",
+    "project/frontend/src/test/workspace.test.tsx": "03769213fcd48ff909dcfd2d2b88fa98952ecd0439b920b1283b54f215b352c3",
+    "project/frontend/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "project/frontend/src/workspace/defects.tsx": "5473213142e43e5105a4f608dee92db807da973f81a7c9cc2107089c6c7969fb",
+    "project/frontend/src/workspace/export.tsx": "3b8965bed2bfdf007ec9f637306bff4adf0d3f85076f81734ec27e08f6e972b2",
+    "project/frontend/src/workspace/insights.tsx": "6c415ce3b36deb23e70b2bded9ecda6008c3cde8f3758864091798bfd4eefbf4",
+    "project/frontend/src/workspace/projects.tsx": "bb9d39550cd0f89f8cc28e80f3260b926a179f7a6b4508d5969b1344098731b6",
+    "project/frontend/src/workspace/requirements.tsx": "1c376455440fcc9ae10e54549dd745c8f6d8c798d46d9efab99ab38126b0d47c",
+    "project/frontend/src/workspace/testing.tsx": "1ad3edfab0f8cce3274ef47209651ce459c6a65b4257ba6f428e5f2fca3d861f",
+    "project/frontend/src/workspace/ui.tsx": "cfaa311485204fe4d1d40e9a003bd0c52f964f04aaacf321f1bcf3a59507b7cb",
+    "project/frontend/tsconfig.json": "3dbbde6e820d93d3bc05d0c54de9aba50d39b9e7fb6b736713a60a2edf5a17af",
+    "project/frontend/vite.config.ts": "30eda56af3511be6f43cc2d0f66e4574550b27ef73239d8e0f84efeac595d62d"
+  },
+  "report_sha256": {
+    "reports/Nhom05_20261108.docx": "2ea9f553aace39356dc8c044a1e0827256f34e19b4a92a0602c8fc959544c18b",
+    "reports/Nhom05_20261108.md": "15927710ad5dbaf3bf08848b04e23d671e7e1d5905c50bd48cc6f2647d470b7b",
+    "reports/Nhom05_20261108.pdf": "a3357ce1c7e4bec0040f4baf15f8421529c844b451cefcf0b2132e3a35b5ab01"
+  },
+  "scope": "Local verification only. No CI/GVHD/member-review/upload claim. No coverage threshold or collection-scope change.",
+  "review": {
+    "kind": "independent AI static review",
+    "finding": "No concrete new blocking defect found; runtime gaps checked by parent."
+  }
+}

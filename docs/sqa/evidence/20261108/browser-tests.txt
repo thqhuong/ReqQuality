@@ -1,0 +1,20 @@
+
+> reqquality-frontend@1.0.0 test:e2e
+> playwright test
+
+
+Running 3 tests using 1 worker
+
+npm.cmd : (node:13664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:2 char:93
++ ... .0.1:5173'; npm.cmd run test:e2e > ../../tmp/sprint4-20261108/browser ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:13664) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e\demo.spec.ts:3:1 › demo navigation, keyboard dialogs and filtered CSV use persisted records (10.4s)
+  ✓  2 e2e\sprint4.spec.ts:4:1 › PM clears an assignment durably without replacing the approved baseline (2.8s)
+  ✓  3 e2e\workflow.spec.ts:16:1 › three project roles complete a persisted requirement, failure, fix and fresh retest (14.4s)
+
+  3 passed (29.0s)

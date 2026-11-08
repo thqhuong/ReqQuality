@@ -1,5 +1,7 @@
 # Quy định Quản lý & Nộp Báo cáo Tiến độ Định kỳ (SE121 - Đồ án 1)
 
+> **Cập nhật 08/11/2026:** Đã chuẩn bị [PDF lần 4](./Nhom05_20261108.pdf), [DOCX](./Nhom05_20261108.docx) và [Markdown](./Nhom05_20261108.md) cho kỳ 26/10–08/11 theo mẫu submitted lần 1. Nội dung ghi rõ kết quả AI kiểm chứng và phần chờ Đức Huy review; chưa có bằng chứng upload hoặc nghiệm thu nhóm/GVHD. Hạn hôm nay 23:59 Asia/Saigon. Xem [bàn giao và giới hạn](../docs/sprints/SPRINT4_HANDOFF_20261108.md). Giữ nguyên các bộ 11/10, 25/10 và nguồn submitted.
+
 > **Môn học**: Đồ án 1 (SE121) — Đề tài 119
 > **Nhóm thực hiện**: **Nhóm 05** (Trần Hữu Quốc Hướng & Nguyễn Lê Đức Huy)
 > **Giảng viên hướng dẫn**: ThS. Võ Tuấn Kiệt (`kietvt@uit.edu.vn`)
@@ -42,7 +44,7 @@ Theo lộ trình chính thức tại [`charter/De Cuong DA1 - Nhom05.docx`](../c
 | **Đợt 1** | Sprint 1 | 14/09/2026 – 27/09/2026 | **27/09/2026** | `Nhom05_20260927.pdf` | Đã nộp — người dùng xác nhận ngày 10/10 |
 | **Đợt 2** | Sprint 2 | 28/09/2026 – 11/10/2026 | **11/10/2026** | `Nhom05_20261011.pdf` | Đã nộp đúng bản đang lưu — người dùng xác nhận ngày 14/10; không suy ngày thực nộp |
 | **Đợt 3** | Sprint 3 | 12/10/2026 – 25/10/2026 | **25/10/2026** | `Nhom05_20261025.pdf` | Đã hoàn thành (MD/DOCX/PDF sẵn sàng nộp) |
-| **Đợt 4** | Sprint 4 | 26/10/2026 – 08/11/2026 | **08/11/2026** | `Nhom05_20261108.pdf` | Kế hoạch |
+| **Đợt 4** | Sprint 4 | 26/10/2026 – 08/11/2026 | **08/11/2026** | `Nhom05_20261108.pdf` | Đã chuẩn bị MD/DOCX/PDF; chờ review Đức Huy, chưa xác nhận nộp |
 | **Đợt 5** | Sprint 5 | 09/11/2026 – 22/11/2026 | **22/11/2026** | `Nhom05_20261122.pdf` | Kế hoạch |
 | **Đợt 6** | Sprint 6 | 23/11/2026 – 06/12/2026 | **06/12/2026** | `Nhom05_20261206.pdf` | Kế hoạch |
 | **Đợt 7** | Sprint 7 | 07/12/2026 – 20/12/2026 | **20/12/2026** | `Nhom05_20261220.pdf` | Kế hoạch |
