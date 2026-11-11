@@ -1,6 +1,6 @@
 # Hợp đồng API nền tảng — Issue #5
 
-**Document ID:** SE121-API-FOUNDATION-05 · **Version:** 1.0 · **Ngày:** 12/11/2026.  
+**Document ID:** SE121-API-FOUNDATION-05 · **Version:** 1.0 · **Ngày:** 12/11/2026.
 **Phụ trách theo kế hoạch:** Đức Huy; **review chéo:** Quốc Hướng. Tài liệu mô tả implementation được kiểm chứng, không tự xác nhận hai thành viên đã nghiệm thu. Bằng chứng và mapping AC tại [biên bản issue #5](../sqa/ISSUE_5_FOUNDATION_ACCEPTANCE.md).
 
 Base URL `/api/v1`. Request/response dùng JSON. Endpoint bảo vệ yêu cầu `Authorization: Bearer <accessToken>`. JWT nhận diện user; role được đọc từ membership trong từng project ở mỗi request. Cùng token có thể có quyền khác nhau ở hai project; đổi/gỡ membership có hiệu lực với token hiện có.

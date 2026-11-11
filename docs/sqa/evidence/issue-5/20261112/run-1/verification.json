@@ -1,0 +1,331 @@
+{
+  "startedAt": "2026-11-11T17:02:58.523Z",
+  "status": "FAIL",
+  "node": "v24.22.1",
+  "commands": [
+    {
+      "name": "01-prisma-validate",
+      "entry": "node_modules/prisma/build/index.js",
+      "args": [
+        "validate"
+      ],
+      "exitCode": 0,
+      "durationMs": 11213
+    },
+    {
+      "name": "02-migrate-deploy",
+      "entry": "node_modules/prisma/build/index.js",
+      "args": [
+        "migrate",
+        "deploy"
+      ],
+      "exitCode": 0,
+      "durationMs": 2380
+    },
+    {
+      "name": "03-migrate-status",
+      "entry": "node_modules/prisma/build/index.js",
+      "args": [
+        "migrate",
+        "status"
+      ],
+      "exitCode": 0,
+      "durationMs": 2135
+    },
+    {
+      "name": "04-seed-first",
+      "entry": "node_modules/ts-node/dist/bin.js",
+      "args": [
+        "prisma/seed.ts"
+      ],
+      "exitCode": 0,
+      "durationMs": 6113
+    },
+    {
+      "name": "05-seed-second",
+      "entry": "node_modules/ts-node/dist/bin.js",
+      "args": [
+        "prisma/seed.ts"
+      ],
+      "exitCode": 0,
+      "durationMs": 2556
+    },
+    {
+      "name": "06-prisma-generate",
+      "entry": "node_modules/prisma/build/index.js",
+      "args": [
+        "generate"
+      ],
+      "exitCode": 1,
+      "durationMs": 2384
+    }
+  ],
+  "integrity": [
+    {
+      "constraint": "current_version_owner",
+      "sqlState": "23503",
+      "rejected": true
+    },
+    {
+      "constraint": "approved_version_owner",
+      "sqlState": "23503",
+      "rejected": true
+    },
+    {
+      "constraint": "coverage_requirement_scope",
+      "sqlState": "23503",
+      "rejected": true
+    },
+    {
+      "constraint": "coverage_case_scope",
+      "sqlState": "23503",
+      "rejected": true
+    },
+    {
+      "constraint": "coverage_version_owner",
+      "sqlState": "23503",
+      "rejected": true
+    },
+    {
+      "constraint": "execution_case_scope",
+      "sqlState": "23503",
+      "rejected": true
+    },
+    {
+      "constraint": "defect_execution_scope",
+      "sqlState": "23503",
+      "rejected": true
+    },
+    {
+      "constraint": "defect_origin_consistent",
+      "sqlState": "23514",
+      "rejected": true
+    }
+  ],
+  "database": {
+    "host": "localhost",
+    "port": "5433",
+    "name": "reqquality_issue5_20261112_mwcdarvs_test"
+  },
+  "baseRevision": "63bdcb6123cffa66419607de133e8ee6575c1641",
+  "inputSha256": {
+    ".dockerignore": "04aaed4c28828676fbc3f6a5865a4328802135384901754ab593599a962c0e58",
+    ".env.example": "1d9c2ed714a06da6042606bb2fa9bb10bc89469e8c7ac32ef2a9d57df3cc775c",
+    "Dockerfile": "a0f8e40f8d2afbe02f8b48bc68c5e81ae74a36be4695685408a84b8405705eb7",
+    "jest.config.cjs": "e7dc2e39b61fccfcc2a89f4eedab9f1db8af1ff9b333a8948022bc7bdb073b30",
+    "nest-cli.json": "e58d533243bf2d6fcd8161c80530c242fe4412acfc2025d947a88e517ea97f42",
+    "package-lock.json": "b4a065b5cfd3c9646b52e0c628890bffb2640502ea2817ed282adaf9cb46d811",
+    "package.json": "f1148725dca5fbacef42b9d3086abe49bc66e4f884d421b91ff8feb9ea03a64c",
+    "prisma/migrations/202609220001_core/migration.sql": "e84a3b2edf31afe4e8cb1ec4ad650ecaed9b625fb294f2372144cc7cb7c8f06e",
+    "prisma/migrations/202609220002_integrity/migration.sql": "705f96ef9917977ec4146810474507264095c94625b8b83fde2b801954a8b643",
+    "prisma/migrations/README.md": "16394400f5fd7571a033c4cda2267e5acb508d79dbad0004245f9e3896776bbb",
+    "prisma/migrations/migration_lock.toml": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210",
+    "prisma/schema.prisma": "021afc86ffd5906a8ccee3f0dc6a6ebef0cedb168240a7445a669b0d2d6b34f9",
+    "prisma/seed.ts": "4f7353219f674cf9f3f28feb664ab14bd59c33ce1a4bca99b2e5de132951f36c",
+    "scripts/verify-foundation.cjs": "3225ce35d754260d4b479c7da1d01c9bff169f7254ed1ca6af427c13ed6bcc00",
+    "src/app.module.ts": "a8a4a928b518084cbfc9051d0a2e147229f81b7a4b0f396013d065aeea6d9e8b",
+    "src/common/access.module.ts": "15145d9a84bf560415d7cd5aadf30c21d37d797fba81de63258f6ca4226e79b6",
+    "src/common/access.service.ts": "d8ab4c6217c78be04d2fa5689b2aff2de2d0c06ea2054d7010d7d92bb323cdf4",
+    "src/common/api-exception.filter.ts": "c0a164035dca5942ac9062a07f67b23bbd4fa9f79278049b0dfaa1c56db3c8e2",
+    "src/common/auth.types.ts": "8a8b460dc544dd50197997329b090c2c0062b47dd1644339be1a458325f10788",
+    "src/common/decorators/roles.decorator.ts": "f4400b66f2e4a3251460340d2c769205f1c8b03ae45e500511f4ea24ae003321",
+    "src/common/guards/roles.guard.ts": "7dfc850700ddf5b089d2b36723839ba1d5fa09ca7ff7324e78696573bfe529c5",
+    "src/health.controller.ts": "d212dd2406fa6a315081413eb2977de05aef5a29b584c92f5d308d6c21f79afe",
+    "src/main.ts": "26dd7f8c2f1ccf5e4363bac76ebd6faac67b872e818fe555e1a06c04523ad980",
+    "src/modules/auth/auth.controller.ts": "c38edc3441b9a225e8d5937897814fa3f299a72177b94572f668d4bfb6ef8825",
+    "src/modules/auth/auth.dto.ts": "7eabc52e1c8b30809288509fd735cb4b4c24e9830fef9fcc5b1f4451b721c0ff",
+    "src/modules/auth/auth.module.ts": "23e24a64564e31477d2a49b48222bc284d163412c5f7be82403f007b84a91cce",
+    "src/modules/auth/auth.service.ts": "6dd95dce6ec264dc4c1bed0d22902a1a2fa91f9957b110b933c863a7f8139d85",
+    "src/modules/auth/jwt-auth.guard.ts": "6cdd6cfcfb2793c7bf22ed5e3c2b0888c9e98936d8f78d4c788fef6afc30ec5e",
+    "src/modules/auth/login-throttle.guard.ts": "45764f2dabdd7f900019b6a13b055fc3afc96729957300ef64739e75510499b6",
+    "src/modules/auth/public.decorator.ts": "d86f96ad99eb4021f21960d0e7bb6c237f71d25a434548d33910464671017986",
+    "src/modules/defects/defects.controller.ts": "1231c4caa58732bc2bf3738d8448fe01b7e7455829d8c90c97f561226e860225",
+    "src/modules/defects/defects.module.ts": "1988b5b6895c34483d7db95b608020d85bfe52d6e1d991a9878adf794c434c10",
+    "src/modules/defects/defects.service.ts": "2399329adb608fe69cee7eaffad07b61f9a9478baa445a298eff610c5e1b63a2",
+    "src/modules/domain/domain.dto.ts": "4b3c76c9297b2c663247188a02eda5a0f80537e747982df6d092c703a38d02eb",
+    "src/modules/domain/domain.spec.ts": "3f4822ec3acaae63037861df69db62eeab4760248a5e9e2f7ff91a5838736993",
+    "src/modules/domain/domain.util.ts": "54efdaf1a386c09d9b4c642ffb28aea5b87e734e1380597d3acf971eb182e856",
+    "src/modules/exports/exports.module.ts": "1e54d4e5ae6be36c73305db1f5209892f35fe72e13df66ca060f618d2433bd6c",
+    "src/modules/metrics/metrics.module.ts": "c4439fa5a82bf8a12dd67268bee6dcd70c7c0c91e776bd4224d8a370823ed127",
+    "src/modules/notifications/notifications.module.ts": "db0b715a76e4479bd019372e141ebaebe847baa0b39084a0fa904248d83dda25",
+    "src/modules/projects/projects.controller.ts": "3cb208f92cc6744ff8e0b214d224361199c29908d88ccc945d42121fb6c47599",
+    "src/modules/projects/projects.dto.ts": "728f9a96a884a7156c4028b7edd88b0712311b84ee2237c63996f29b7264ce4e",
+    "src/modules/projects/projects.module.ts": "d6f781827c12276d5fd3a0d461a11f2194f05467e4fb17cf707dbc31d4abaa2c",
+    "src/modules/projects/projects.service.ts": "344cfb3a4bced5619284ad06ce2d98452a8f23713e99a8aba909438b4ea3b04e",
+    "src/modules/requirements/requirements.controller.ts": "c05b34d32085f3b73985461fb2ad675575b414a94fbdc7f668ec991f0cb3b57b",
+    "src/modules/requirements/requirements.module.ts": "0a607e6d5231d4ce2606268f70aadc8b877e2ad4d0068293422ad61b58d50681",
+    "src/modules/requirements/requirements.service.ts": "e313f3c2521b2eff950775c82c0ea30ec6159fa528214f4d49612b82bdd00421",
+    "src/modules/tests/execution.util.ts": "17a2b2a5e6cbf10af194290e29b9f9eed5a231e54fae56256ec80fda5625aa1c",
+    "src/modules/tests/tests.controller.ts": "3c524df1d74fe1c3a88888e17c1f733ae6a79fcc479a5346d75b788155008b71",
+    "src/modules/tests/tests.module.ts": "d3ef0fb1495b9014aee5e7947838a11e55eb27c776e0396eaf9c25187201f9a2",
+    "src/modules/tests/tests.service.ts": "8a1ee27aa6683af2fd30b15503062ab34c7d5b49b4b6da46b834d8375e58784e",
+    "src/modules/traceability/traceability.controller.ts": "e84c19f44e6238ae4e4c73631f7cb3052ddfafa3bc302302cd97016c0de71136",
+    "src/modules/traceability/traceability.logic.ts": "42516d7a4a8d5f45f25fc48c08c6835e03d507b7e4de33f05cec9dee8d09196e",
+    "src/modules/traceability/traceability.module.ts": "863d464e0460c5ed484dbca9c79cfdd7a92a086ccdbc8c805cac243e5d94ef4f",
+    "src/modules/traceability/traceability.service.ts": "efa42db1ff2bff298521ad506acea625a341b57c7b4e13c098ba515ee35e8a70",
+    "src/prisma/prisma.module.ts": "9223a0889abb0669020e94a9b8c1e68274cdc05533c1f79d84fe516450e94ebd",
+    "src/prisma/prisma.service.ts": "092fb7b72bf76e2bd33dbe21228a3613df5c21383dfe961629672135c86c9508",
+    "test/app.integration.spec.ts": "3a7d8962a3355691149af070c73e06a907809c8560a7bda48d146cadf6fa3de7",
+    "test/domain-edge.integration.spec.ts": "905d81f9b81187144cd97549db9e6e7af116a0fd7096f6e4e426a3fd99b8c17b",
+    "test/export-filter.spec.ts": "b15d26d8352496c17f606ad4898ef7cc59b438e5f26945853d131939b64b6453",
+    "test/foundation.integration.spec.ts": "e20fa8bd536ff094799319744a0f5e83069485d0b4e15f3dddf87df48db6c6c3",
+    "test/project-access.spec.ts": "3b9c95a4c30b224d26c1b323a029bd17ba0b78ba8aa694ced53484020715d342",
+    "tsconfig.build.json": "8a72f78fb9a3e5b85de5378b47cc6697f6dc2aa4b742d4b60a6495099c09c77a",
+    "tsconfig.json": "0fd360def9226104787fbf41c69e966ccedf9abe04b462e786c660cc503835fb"
+  },
+  "postgresql": "15.19",
+  "migrations": [
+    "202609220001_core",
+    "202609220002_integrity"
+  ],
+  "seedFirst": {
+    "_prisma_migrations": {
+      "rows": 2,
+      "sha256": "6300cd3d0a81b2eb75a2506a557378c2fb44cb356a7d63e7e7bf63b94b076a05"
+    },
+    "defect_requirement_versions": {
+      "rows": 4,
+      "sha256": "41209d256d1b001be08d46f27c06a767cf8cc54b1fe81b29b750ffe25e525c52"
+    },
+    "defect_status_history": {
+      "rows": 12,
+      "sha256": "b1be59722d250b24c3cb9bc931617b9704b4f11c52d17c17ce3264481581a016"
+    },
+    "defects": {
+      "rows": 4,
+      "sha256": "9acf8b21eeec55034545f8dd40cff2c6fdb7871cf086ca16482570ba1b0db8e1"
+    },
+    "execution_requirement_versions": {
+      "rows": 14,
+      "sha256": "4fe00afa97e5c4917853d09526b7ec26fc8e257827e313831c0240311b1becd9"
+    },
+    "notifications": {
+      "rows": 1,
+      "sha256": "8a5c948094fb929c8ae50a7bf92c421363217678f0ad88b23516f290dc5aad0a"
+    },
+    "project_members": {
+      "rows": 4,
+      "sha256": "49580a8a0972d1490c87d4bdbacc0651414b441c7245eb12d2ea66cf00941ed9"
+    },
+    "projects": {
+      "rows": 2,
+      "sha256": "9499b1bb7d03e72cb6cfb0667a48f89abf8d02a3b3d988415dddbbf1c1d1b805"
+    },
+    "requirement_test_cases": {
+      "rows": 13,
+      "sha256": "5d1049aece46d88ce113d6bba044c4ba479e0c5c5c36ad1fda790e014a805666"
+    },
+    "requirement_versions": {
+      "rows": 7,
+      "sha256": "4e951331696646cf53aac55e83ed98e9c3face48c5a6eaddca55b9e628947d15"
+    },
+    "requirements": {
+      "rows": 6,
+      "sha256": "53f5e39b886c87da85de323e8cd2bea6567ceb9faaf95815f7971eeb39e216d8"
+    },
+    "test_cases": {
+      "rows": 12,
+      "sha256": "5f58267ccb930b7319cfe9f532f725661687804f02152c10e97c3d178e4e631b"
+    },
+    "test_executions": {
+      "rows": 13,
+      "sha256": "d72e89f93845e7e80d37d23f2ecceb6e89a62db23f62c6fc7f5b66f51c177254"
+    },
+    "test_plan_cases": {
+      "rows": 12,
+      "sha256": "c1cdaffa85f395808e50e472321b6f4f979e56df2a9a34f9044c91e03ebb6464"
+    },
+    "test_plans": {
+      "rows": 1,
+      "sha256": "d8360298a423f034e5b071da5e5e8c57c10c03e330f2dd4f687660056765c3c5"
+    },
+    "users": {
+      "rows": 3,
+      "sha256": "e3382ce1aa4a53bb7f5387a52779a13137335d6cc4dd11030da059f23a263a36"
+    }
+  },
+  "seedSecond": {
+    "_prisma_migrations": {
+      "rows": 2,
+      "sha256": "6300cd3d0a81b2eb75a2506a557378c2fb44cb356a7d63e7e7bf63b94b076a05"
+    },
+    "defect_requirement_versions": {
+      "rows": 4,
+      "sha256": "41209d256d1b001be08d46f27c06a767cf8cc54b1fe81b29b750ffe25e525c52"
+    },
+    "defect_status_history": {
+      "rows": 12,
+      "sha256": "b1be59722d250b24c3cb9bc931617b9704b4f11c52d17c17ce3264481581a016"
+    },
+    "defects": {
+      "rows": 4,
+      "sha256": "9acf8b21eeec55034545f8dd40cff2c6fdb7871cf086ca16482570ba1b0db8e1"
+    },
+    "execution_requirement_versions": {
+      "rows": 14,
+      "sha256": "4fe00afa97e5c4917853d09526b7ec26fc8e257827e313831c0240311b1becd9"
+    },
+    "notifications": {
+      "rows": 1,
+      "sha256": "8a5c948094fb929c8ae50a7bf92c421363217678f0ad88b23516f290dc5aad0a"
+    },
+    "project_members": {
+      "rows": 4,
+      "sha256": "49580a8a0972d1490c87d4bdbacc0651414b441c7245eb12d2ea66cf00941ed9"
+    },
+    "projects": {
+      "rows": 2,
+      "sha256": "9499b1bb7d03e72cb6cfb0667a48f89abf8d02a3b3d988415dddbbf1c1d1b805"
+    },
+    "requirement_test_cases": {
+      "rows": 13,
+      "sha256": "5d1049aece46d88ce113d6bba044c4ba479e0c5c5c36ad1fda790e014a805666"
+    },
+    "requirement_versions": {
+      "rows": 7,
+      "sha256": "4e951331696646cf53aac55e83ed98e9c3face48c5a6eaddca55b9e628947d15"
+    },
+    "requirements": {
+      "rows": 6,
+      "sha256": "53f5e39b886c87da85de323e8cd2bea6567ceb9faaf95815f7971eeb39e216d8"
+    },
+    "test_cases": {
+      "rows": 12,
+      "sha256": "5f58267ccb930b7319cfe9f532f725661687804f02152c10e97c3d178e4e631b"
+    },
+    "test_executions": {
+      "rows": 13,
+      "sha256": "d72e89f93845e7e80d37d23f2ecceb6e89a62db23f62c6fc7f5b66f51c177254"
+    },
+    "test_plan_cases": {
+      "rows": 12,
+      "sha256": "c1cdaffa85f395808e50e472321b6f4f979e56df2a9a34f9044c91e03ebb6464"
+    },
+    "test_plans": {
+      "rows": 1,
+      "sha256": "d8360298a423f034e5b071da5e5e8c57c10c03e330f2dd4f687660056765c3c5"
+    },
+    "users": {
+      "rows": 3,
+      "sha256": "e3382ce1aa4a53bb7f5387a52779a13137335d6cc4dd11030da059f23a263a36"
+    }
+  },
+  "seedIdempotence": "PASS",
+  "validatedConstraints": [
+    "defect_origin_consistent",
+    "requirement_project_identity",
+    "test_case_project_identity",
+    "execution_project_identity",
+    "version_requirement_identity",
+    "coverage_requirement_scope",
+    "coverage_case_scope",
+    "coverage_version_owner",
+    "execution_case_scope",
+    "defect_execution_scope",
+    "current_version_owner",
+    "approved_version_owner"
+  ],
+  "integrityRollback": "PASS",
+  "error": "06-prisma-generate failed; inspect 06-prisma-generate.log.",
+  "finishedAt": "2026-11-11T17:03:25.896Z"
+}

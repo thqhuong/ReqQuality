@@ -1,5 +1,7 @@
 # ReqQuality — Tiêu chí và bằng chứng nghiệm thu triển khai
 
+> **Kiểm chứng mới 12/11/2026 — issue #5:** [Biên bản nền tảng backend](ISSUE_5_FOUNDATION_ACCEPTANCE.md) ghi 116 test/6 suite, 38 API PostgreSQL thật, không skip; migrate/seed/integrity và coverage đạt trên nhánh riêng từ develop. Đây là kiểm chứng local, chờ review chéo và quyết định nhóm #3; không thay số liệu lịch sử hoặc xác nhận nghiệm thu bên dưới.
+
 > Mã: `DOC-SQA-20260922` · Cập nhật: 24/09/2026 · Chủ trì SQA: Đức Huy; nghiệm thu chéo: Quốc Hướng.
 > Tài liệu phân biệt mục tiêu kiểm thử với kết quả đã chạy; không phải biên bản GVHD phê duyệt.
 

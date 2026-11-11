@@ -1,0 +1,12 @@
+# Nhật ký hỗ trợ Issue #5 — 12/11/2026
+
+- **Document ID:** SE121-PROMPT-ISSUE05-20261112; **Version:** 1.0.
+- **Mục tiêu:** Thực hiện phần kiểm chứng nền tảng database/JWT/RBAC/project/member được giao cho Đức Huy trong issue #5, chuẩn bị kết quả cụ thể cho Quốc Hướng review.
+- **Input:** Người dùng yêu cầu “oke vậy hãy làm cho t trước issue 5 đi”; issue #5/#3 trên GitHub, source develop `63bdcb6`, SRS/API/migrations/tests và PostgreSQL local hiện có. Không đưa mật khẩu/URL chứa credentials hoặc token vào hồ sơ.
+- **Chỉ dẫn áp dụng (tóm tắt):** Giữ dữ liệu demo và thay đổi người dùng; kiểm chứng trên DB riêng `_test`; không backdate; không tự xác nhận review của hai thành viên/GVHD; không tự chốt quyết định #3; giữ scope/ngưỡng coverage; code tiếng Anh, tài liệu tiếng Việt.
+- **Prompt tác nghiệp:** Đối chiếu hợp đồng auth/project/member; thêm kiểm tra HTTP thật cho JWT hết hạn/sai, role theo membership, PM cuối, concurrent demotion, duplicate, inactive và ARCHIVED; migrate từ trống, so full-row seed lặp, kiểm CHECK/FK/rollback; build và chạy đủ backend coverage; ghi AC và nguồn bằng chứng.
+- **Output:** Nhánh/worktree riêng `codex/issue-5-foundation-acceptance` từ develop; `test/foundation.integration.spec.ts`, `scripts/verify-foundation.cjs`, `FOUNDATION_API.md`, biên bản `ISSUE_5_FOUNDATION_ACCEPTANCE.md` và evidence mới. Không thay mã nghiệp vụ/schema/migration hoặc dependency lockfile.
+- **Kết quả:** 116 test backend/6 suite, không skip; trong đó 38 API integration PostgreSQL và 78 unit/service. Coverage lines 98,22%, branches 90,59%, statements 97,56%, functions 99,12%. Hai migration, seed full-row 16 bảng lặp an toàn, 12 constraints và 8 SQL rejection/rollback đạt.
+- **Lỗi môi trường và cách sửa:** Lượt đầu generate không thay được Prisma native DLL dùng chung với demo trên Windows. Tách dependency của worktree, generate trước khi nạp native query engine, chạy lại database mới; giữ log thất bại như lỗi harness, không gán thành lỗi sản phẩm.
+- **Giới hạn:** Kết quả trên Node 24.22.1/PostgreSQL 15.19 local, không phải CI/Docker/cloud/UAT. Chưa có review trực tiếp của Đức Huy/Quốc Hướng hoặc quyết định nhóm ở #3; không đóng issue/push/merge hay sửa báo cáo đã nộp. Kết quả tự động không chứng minh thành viên đã trực tiếp thực hiện.
+- **Lưu vết:** Xem [biên bản và mapping AC](../sqa/ISSUE_5_FOUNDATION_ACCEPTANCE.md); giữ mục này trong bộ prompt trước mốc 24/11/2026.
