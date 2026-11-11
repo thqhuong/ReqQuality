@@ -1,0 +1,8 @@
+Prisma schema loaded from prisma\schema.prisma
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Error: 
+EPERM: operation not permitted, rename 'C:\Users\Admin\source\repos\ReqQuality\project\backend\node_modules\.prisma\client\query_engine-windows.dll.node.tmp32376' -> 'C:\Users\Admin\source\repos\ReqQuality\project\backend\node_modules\.prisma\client\query_engine-windows.dll.node'
+
+
