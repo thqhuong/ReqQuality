@@ -22,11 +22,11 @@ Cần Docker Engine đang chạy với Linux containers, Docker Compose v2 có `
 docker version
 docker compose version
 npm --prefix project/frontend ci
-npm --prefix project/frontend exec -- playwright install chromium
+npm --prefix project/frontend exec -- playwright install --only-shell chromium
 node project/scripts/verify-docker-runtime.mjs
 ```
 
-Trên Ubuntu, cài thư viện trình duyệt bằng `cd project/frontend && npx playwright install --with-deps chromium`. Trên GitHub, workflow chạy khi PR thay đổi mã nguồn hoặc có thể chạy thủ công sau khi workflow nằm trên nhánh mặc định.
+Trên Ubuntu, cài thư viện trình duyệt bằng `cd project/frontend && npx playwright install --with-deps --only-shell chromium`. Trên GitHub, workflow chạy khi PR thay đổi mã nguồn hoặc có thể chạy thủ công sau khi workflow nằm trên nhánh mặc định. Bộ kiểm chứng đặt `E2E_SAME_ORIGIN=true` để buộc API của trình duyệt đi qua nginx; test deep link vẫn dùng được với cấu hình API riêng khi chạy local.
 
 Script tự chọn ba cổng localhost còn trống, sinh mật khẩu/secret riêng và project name `reqquality-verify-<timestamp>-<random>`. Không đọc `.env` demo vào Compose. Trước migration, script kiểm tra database rỗng, tên database/user và volume đúng project của phiên kiểm chứng. Tài nguyên có nhãn project này phải chưa tồn tại trước khi chạy.
 

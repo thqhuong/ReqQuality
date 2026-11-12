@@ -29,9 +29,10 @@ jobs:
           cache-dependency-path: project/frontend/package-lock.json
       - name: Install browser test dependencies
         working-directory: project/frontend
+        timeout-minutes: 10
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps --only-shell chromium
       - name: Verify isolated Docker runtime
         run: node project/scripts/verify-docker-runtime.mjs
       - name: Upload runtime evidence

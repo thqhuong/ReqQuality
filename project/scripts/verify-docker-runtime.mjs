@@ -157,7 +157,21 @@ function snapshot(name) {
     result[table] = {
       count: rows.length,
       fullRowSha256: sha256(JSON.stringify(rows)),
-      idsSha256: sha256(JSON.stringify(rows.map((row) => row.id).sort())),
+      idsSha256: sha256(
+        JSON.stringify(
+          rows
+            .map(
+              (row) =>
+                row.id ??
+                Object.fromEntries(
+                  Object.entries(row).filter(([key]) => key.endsWith("_id")),
+                ),
+            )
+            .sort((left, right) =>
+              JSON.stringify(left).localeCompare(JSON.stringify(right)),
+            ),
+        ),
+      ),
     };
   }
   assert.equal(
@@ -349,6 +363,7 @@ try {
       extraEnv: {
         E2E_BASE_URL: summary.baseUrl,
         E2E_API_URL: `${summary.baseUrl}/api/v1`,
+        E2E_SAME_ORIGIN: "true",
         CI: "true",
       },
     },

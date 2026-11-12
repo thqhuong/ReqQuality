@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("direct project deep links and refresh preserve login through the web origin", async ({
+test("direct project deep links and refresh preserve login", async ({
   page,
   baseURL,
 }) => {
@@ -35,6 +35,8 @@ test("direct project deep links and refresh preserve login through the web origi
   ).toBeVisible();
   await expect(page.getByRole("alert")).toHaveCount(0);
   expect(apiResponses.length).toBeGreaterThan(0);
-  for (const url of apiResponses)
-    expect(new URL(url).origin).toBe(new URL(baseURL!).origin);
+  if (process.env.E2E_SAME_ORIGIN === "true") {
+    for (const url of apiResponses)
+      expect(new URL(url).origin).toBe(new URL(baseURL!).origin);
+  }
 });
