@@ -22,10 +22,10 @@ const env = {
   POSTGRES_PASSWORD: password,
   JWT_SECRET: jwtSecret,
   NO_COLOR: "1",
-  FORCE_COLOR: "0",
   COMPOSE_ANSI: "never",
   COMPOSE_PROGRESS: "plain",
 };
+delete env.FORCE_COLOR;
 const composeArgs = [
   "compose",
   "--project-name",
@@ -82,7 +82,7 @@ function run(
   if (result.error || result.status !== 0)
     throw new Error(
       redact(
-        `${command} ${args.slice(0, 3).join(" ")} failed (${result.status}): ${result.error?.message || result.stderr || result.stdout}`,
+        `${command} ${args.slice(0, 3).join(" ")} failed (${result.status}): ${result.error?.message || ""}\n${result.stdout || ""}\n${result.stderr || ""}`,
       ),
     );
   return result.stdout.trim();
