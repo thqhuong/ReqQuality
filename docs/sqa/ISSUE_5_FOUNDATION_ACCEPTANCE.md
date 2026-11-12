@@ -6,7 +6,7 @@
 
 ## Phạm vi, revision và môi trường
 
-- Nhánh riêng `codex/issue-5-foundation-acceptance`, tạo từ `origin/develop` tại `63bdcb6123cffa66419607de133e8ee6575c1641`, đúng luồng feature → develop của issue. Không đưa increment Sprint 4 chưa tích hợp vào kết quả Sprint 3.
+- Nhánh riêng `test/issue-5-foundation-acceptance`, tạo từ `origin/develop` tại `63bdcb6123cffa66419607de133e8ee6575c1641`, đúng luồng feature → develop của issue. Tên nhánh được cập nhật theo yêu cầu ngày 12/11; không đổi nội dung kiểm chứng. Không đưa increment Sprint 4 chưa tích hợp vào kết quả Sprint 3.
 - Mã bộ kiểm chứng/hợp đồng: `2eba4a820cca9b734591a9cdf2515f9a1880ca88`. Nội dung backend lúc chạy được ràng buộc bằng SHA-256 tại [manifest](evidence/issue-5/20261112/run-2/verification.json) và [đối chiếu revision nguồn](evidence/issue-5/20261112/run-2/source-revision.json). Commit hồ sơ sau đó không thay mã được kiểm thử.
 - Windows; Node **24.22.1**, PostgreSQL **15.19**. Dùng dependencies cài riêng bằng `npm ci` theo lockfile của nhánh; không nâng dependency/đổi scope hoặc threshold coverage. Node 24 đáp ứng engines `>=22`; không gán lượt chạy này cho Node 22 của hồ sơ cũ.
 - Database mới `reqquality_issue5_20261112_mwcdfgrc_test`, localhost:5433. Không migration/seed/reset vào DB demo, không đổi `.env`, không dừng frontend/API đang dùng. DB test và log được giữ để đối chiếu, không tự xóa dữ liệu.
@@ -69,7 +69,7 @@ Mọi người đã xác thực được tạo project mới và trở thành PM
 - **Ngoại lệ ARCHIVED:** code hiện cho PM sửa metadata/status project đã lưu trữ, kể cả đổi tên/khôi phục. F10 kiểm chứng chính xác hiện trạng này; không tự đổi chính sách hoặc ghi nhóm đã chấp thuận. Quốc Hướng và Đức Huy cần xác nhận ở #3.
 - PM tự approve requirement, vòng đời tiến độ requirement và xác nhận retest sau resolve vẫn là các quyết định/việc riêng #3/#9. Không sửa chúng trong issue #5.
 - CI thiếu PostgreSQL/coverage thuộc #16; Docker runtime thuộc #6; dependency audit thuộc #7. Lượt kiểm chứng này không đóng thay các issue đó.
-- Bàn giao này không phải xác nhận Đức Huy đã trực tiếp chạy/review hoặc nhóm/GVHD đã nghiệm thu. Không đổi assignee, không đóng issue, không push/merge PR hoặc sửa báo cáo đã nộp.
+- Bàn giao này không phải xác nhận Đức Huy đã trực tiếp chạy/review hoặc nhóm/GVHD đã nghiệm thu. Giữ assignee và trạng thái issue, không sửa báo cáo đã nộp. Ngày 12/11 người dùng yêu cầu push nhánh và tạo PR vào develop; yêu cầu này không bao gồm merge hoặc xác nhận review thay thành viên.
 
 ## Cách tái tạo
 
