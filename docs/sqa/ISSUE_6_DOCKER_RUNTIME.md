@@ -6,7 +6,7 @@
 | Document Owner | Nguyễn Lê Đức Huy |
 | Version | 1.0 — 12/11/2026 |
 | Review chéo | Trần Hữu Quốc Hướng — chờ review |
-| Trạng thái | Chuẩn bị kiểm chứng runtime; kết quả chỉ được xác nhận khi có log chạy |
+| Trạng thái | Runtime PASS trên runner Linux ngày 12/11/2026; chờ review chéo |
 
 ## Phạm vi và môi trường
 
@@ -58,11 +58,56 @@ Nếu build/start thất bại: xem log image, `compose ps` và `compose logs ba
 
 ## Kết quả thực tế
 
-Chưa có kết quả runtime cho nhánh này. Bằng chứng sẽ ghi riêng theo thời điểm chạy, không thay đổi các ghi nhận `NOT RUN` trước đây.
+**PASS** tại [workflow 43147316198](https://github.com/thqhuong/ReqQuality/actions/runs/43147316198), chạy từ **10:19:28 đến 10:22:21 ngày 12/11/2026 (Asia/Saigon)**. Đây là kết quả xử lý issue tồn từ Sprint 3 trong Sprint 5; các bằng chứng `NOT RUN` trước đây giữ nguyên.
+
+| Thông tin | Kết quả |
+| --- | --- |
+| Nhánh / head commit | `test/issue-6-docker-runtime` / `c80733b0675a09994524502c9535923e3e6b2740` |
+| Commit checkout của PR | `0d71361c126a1c018933dfd35daa32eb039fb0c0` — merge kiểm thử với `develop` |
+| Môi trường | Ubuntu 24.04 x64; Node host `22.23.4`; Docker client/server `28.0.4`; Compose `2.38.2` |
+| Dịch vụ | PostgreSQL `15.19`, nginx `1.28.3`, backend runtime user `node` |
+| Database | Rỗng trước migration; đúng volume của project kiểm chứng; hai migration hoàn tất |
+| Seed lặp | Cả 16 bảng khớp số lượng, ID/khóa ghép và hash hàng đầy đủ sau lần hai; giữ các thay đổi tài khoản/execution/version |
+| Browser E2E | **3/3 PASS**, 0 skip, 26,9 giây; toàn bộ request API đi qua nginx |
+| Restart | Cả 16 bảng khớp hoàn toàn trước/sau restart ba dịch vụ; API/nginx trở lại ready |
+| Cleanup | Đã xóa container, network và volume đúng project; kiểm tra cả container đã dừng |
+| Ràng buộc bằng chứng | Đã xác minh checksum của log và **124 hash tệp nguồn** khớp head commit |
+
+Số bản ghi không đổi giữa hai lần seed và không đổi qua restart. Luồng E2E tạo thêm dữ liệu riêng trước restart:
+
+| Bảng | Sau seed | Sau E2E và restart |
+| --- | ---: | ---: |
+| `users` | 3 | 6 |
+| `projects` | 2 | 3 |
+| `requirements` | 6 | 7 |
+| `requirement_versions` | 7 | 9 |
+| `test_cases` | 12 | 13 |
+| `test_executions` | 13 | 15 |
+| `defects` | 4 | 5 |
+| `defect_status_history` | 12 | 18 |
+
+Bằng chứng lưu trong Git:
+
+- [Tổng kết runtime PASS](evidence/issue-6/20261112/run-6/summary.json), [log Playwright](evidence/issue-6/20261112/run-6/71-node.txt), [log dịch vụ](evidence/issue-6/20261112/run-6/110-docker.txt).
+- [Manifest SHA-256](evidence/issue-6/20261112/SHA256SUMS.json) và [danh sách workflow](evidence/issue-6/20261112/workflow-runs.json).
+- [Lần 1](evidence/issue-6/20261112/run-1/summary.json) dừng ở kiểm tra số dự án: script kỳ vọng 1 trong khi seed có `ECOMM` và `PRIVATE`; đã sửa thành 2.
+- [Lần 3](evidence/issue-6/20261112/run-3/summary.json) đạt seed/proxy và 2/3 E2E, phát hiện menu mobile bị CSS ẩn ở viewport 390px. Đã bổ sung hiển thị nút menu, sidebar mở, backdrop và bố trí topbar; giữ nguyên các assertion menu/focus/keyboard của E2E demo, lần 6 đạt cả 3 bài.
+- Các phiên 2, 4, 5 bị hủy để thay bằng commit mới, không tính là PASS. Runner có timeout mirror HTTP; workflow chuyển danh sách mirror và URI trực tiếp sang Ubuntu HTTPS, giới hạn retry/timeout APT và chỉ tải Chromium headless shell.
+
+Kiểm tra bổ sung trên máy phát triển: backend/frontend build PASS; frontend **103/103** unit/component test PASS; backend **78** unit test PASS, **22** integration test không chạy trong lệnh unit vì chưa đặt `TEST_DATABASE_URL`. [CI của head commit](https://github.com/thqhuong/ReqQuality/actions/runs/43147316110) đạt cả backend và frontend.
+
+Docker Desktop/Engine trên máy Windows vẫn chưa có kết quả runtime. Review chéo của Quốc Hướng và nghiệm thu của nhóm/GVHD chưa được ghi nhận.
+
+## Lịch sử phiên bản
+
+| Phiên bản | Ngày | Nội dung | Phê duyệt |
+| --- | --- | --- | --- |
+| 1.0 | 12/11/2026 | Bổ sung bộ kiểm chứng, sửa menu mobile, runbook demo và bằng chứng runtime | Chờ review chéo |
 
 ## Thuật ngữ và tham chiếu
 
 - SPA: Single Page Application; API: Application Programming Interface; JWT: JSON Web Token.
 - [Issue #6](https://github.com/thqhuong/ReqQuality/issues/6).
 - [Docker Compose up](https://docs.docker.com/reference/cli/docker/compose/up/) và [down](https://docs.docker.com/reference/cli/docker/compose/down/).
+- [Cấu hình mirror của GitHub runner](https://github.com/actions/runner-images/blob/main/images/ubuntu/scripts/build/configure-apt-sources.sh).
 - [Hướng dẫn triển khai](../DEPLOYMENT.md).

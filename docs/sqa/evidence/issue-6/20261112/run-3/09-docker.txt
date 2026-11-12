@@ -1,0 +1,128 @@
+$ docker compose --project-name reqquality-verify-1794452919323-5d5d064f --env-file /home/runner/work/ReqQuality/ReqQuality/.local/docker-runtime/reqquality-verify-1794452919323-5d5d064f/compose.env --file /home/runner/work/ReqQuality/ReqQuality/project/docker-compose.yml up --detach --wait --wait-timeout 180 postgres
+ postgres Pulling 
+ 881fc932939e Pulling fs layer 
+ 9e10f0364807 Pulling fs layer 
+ 705b53abb1f1 Pulling fs layer 
+ 9811ab1f28ec Pulling fs layer 
+ 06df7229da11 Pulling fs layer 
+ 3e433f8cf12a Pulling fs layer 
+ a6bb307d0c9d Pulling fs layer 
+ f7cba1195a43 Pulling fs layer 
+ 5792fedd3c23 Pulling fs layer 
+ f1d41b22a7fd Pulling fs layer 
+ 0d50bc038339 Pulling fs layer 
+ 3e433f8cf12a Waiting 
+ a6bb307d0c9d Waiting 
+ f7cba1195a43 Waiting 
+ 5792fedd3c23 Waiting 
+ f1d41b22a7fd Waiting 
+ 0d50bc038339 Waiting 
+ 9811ab1f28ec Waiting 
+ 06df7229da11 Waiting 
+ 705b53abb1f1 Downloading [>                                                  ]  15.79kB/900kB
+ 9e10f0364807 Downloading [==================================================>]     970B/970B
+ 9e10f0364807 Verifying Checksum 
+ 9e10f0364807 Download complete 
+ 881fc932939e Downloading [>                                                  ]  48.55kB/3.854MB
+ 705b53abb1f1 Downloading [==================================================>]    900kB/900kB
+ 705b53abb1f1 Verifying Checksum 
+ 705b53abb1f1 Download complete 
+ 881fc932939e Verifying Checksum 
+ 881fc932939e Download complete 
+ 881fc932939e Extracting [>                                                  ]  65.54kB/3.854MB
+ 881fc932939e Extracting [=================================================> ]  3.801MB/3.854MB
+ 881fc932939e Extracting [==================================================>]  3.854MB/3.854MB
+ 881fc932939e Extracting [==================================================>]  3.854MB/3.854MB
+ 881fc932939e Pull complete 
+ 9e10f0364807 Extracting [==================================================>]     970B/970B
+ 9e10f0364807 Extracting [==================================================>]     970B/970B
+ 9e10f0364807 Pull complete 
+ 705b53abb1f1 Extracting [=>                                                 ]  32.77kB/900kB
+ 705b53abb1f1 Extracting [==================================================>]    900kB/900kB
+ 06df7229da11 Downloading [==================================================>]     116B/116B
+ 06df7229da11 Verifying Checksum 
+ 06df7229da11 Download complete 
+ 705b53abb1f1 Pull complete 
+ 9811ab1f28ec Downloading [==================================================>]     169B/169B
+ 9811ab1f28ec Verifying Checksum 
+ 9811ab1f28ec Download complete 
+ 9811ab1f28ec Extracting [==================================================>]     169B/169B
+ 9811ab1f28ec Extracting [==================================================>]     169B/169B
+ 3e433f8cf12a Downloading [>                                                  ]  534.1kB/110.5MB
+ 9811ab1f28ec Pull complete 
+ 06df7229da11 Extracting [==================================================>]     116B/116B
+ 06df7229da11 Extracting [==================================================>]     116B/116B
+ 06df7229da11 Pull complete 
+ 3e433f8cf12a Downloading [===========>                                       ]  25.63MB/110.5MB
+ f7cba1195a43 Downloading [==================================================>]     128B/128B
+ f7cba1195a43 Verifying Checksum 
+ f7cba1195a43 Download complete 
+ 3e433f8cf12a Downloading [========================>                          ]  53.38MB/110.5MB
+ a6bb307d0c9d Downloading [==================>                                ]  3.501kB/9.491kB
+ a6bb307d0c9d Downloading [==================================================>]  9.491kB/9.491kB
+ a6bb307d0c9d Verifying Checksum 
+ a6bb307d0c9d Download complete 
+ 3e433f8cf12a Downloading [=====================================>             ]  82.16MB/110.5MB
+ 3e433f8cf12a Verifying Checksum 
+ 3e433f8cf12a Download complete 
+ 3e433f8cf12a Extracting [>                                                  ]  557.1kB/110.5MB
+ 5792fedd3c23 Downloading [==================================================>]     170B/170B
+ 5792fedd3c23 Verifying Checksum 
+ 5792fedd3c23 Download complete 
+ f1d41b22a7fd Downloading [============================>                      ]  3.501kB/6.109kB
+ f1d41b22a7fd Downloading [==================================================>]  6.109kB/6.109kB
+ f1d41b22a7fd Verifying Checksum 
+ f1d41b22a7fd Download complete 
+ 3e433f8cf12a Extracting [=>                                                 ]  3.899MB/110.5MB
+ 3e433f8cf12a Extracting [=====>                                             ]  11.14MB/110.5MB
+ 0d50bc038339 Downloading [==================================================>]     185B/185B
+ 0d50bc038339 Verifying Checksum 
+ 0d50bc038339 Download complete 
+ 3e433f8cf12a Extracting [========>                                          ]   19.5MB/110.5MB
+ 3e433f8cf12a Extracting [============>                                      ]   27.3MB/110.5MB
+ 3e433f8cf12a Extracting [===============>                                   ]  34.54MB/110.5MB
+ 3e433f8cf12a Extracting [==================>                                ]  41.78MB/110.5MB
+ 3e433f8cf12a Extracting [======================>                            ]  49.02MB/110.5MB
+ 3e433f8cf12a Extracting [========================>                          ]  55.15MB/110.5MB
+ 3e433f8cf12a Extracting [==========================>                        ]  57.93MB/110.5MB
+ 3e433f8cf12a Extracting [============================>                      ]  62.39MB/110.5MB
+ 3e433f8cf12a Extracting [===============================>                   ]  69.63MB/110.5MB
+ 3e433f8cf12a Extracting [==================================>                ]  76.32MB/110.5MB
+ 3e433f8cf12a Extracting [====================================>              ]  80.77MB/110.5MB
+ 3e433f8cf12a Extracting [=====================================>             ]  81.89MB/110.5MB
+ 3e433f8cf12a Extracting [======================================>            ]  84.67MB/110.5MB
+ 3e433f8cf12a Extracting [=======================================>           ]  88.01MB/110.5MB
+ 3e433f8cf12a Extracting [=========================================>         ]  91.91MB/110.5MB
+ 3e433f8cf12a Extracting [===========================================>       ]  96.37MB/110.5MB
+ 3e433f8cf12a Extracting [============================================>      ]  99.16MB/110.5MB
+ 3e433f8cf12a Extracting [================================================>  ]    107MB/110.5MB
+ 3e433f8cf12a Extracting [==================================================>]  110.5MB/110.5MB
+ 3e433f8cf12a Pull complete 
+ a6bb307d0c9d Extracting [==================================================>]  9.491kB/9.491kB
+ a6bb307d0c9d Extracting [==================================================>]  9.491kB/9.491kB
+ a6bb307d0c9d Pull complete 
+ f7cba1195a43 Extracting [==================================================>]     128B/128B
+ f7cba1195a43 Extracting [==================================================>]     128B/128B
+ f7cba1195a43 Pull complete 
+ 5792fedd3c23 Extracting [==================================================>]     170B/170B
+ 5792fedd3c23 Extracting [==================================================>]     170B/170B
+ 5792fedd3c23 Pull complete 
+ f1d41b22a7fd Extracting [==================================================>]  6.109kB/6.109kB
+ f1d41b22a7fd Extracting [==================================================>]  6.109kB/6.109kB
+ f1d41b22a7fd Pull complete 
+ 0d50bc038339 Extracting [==================================================>]     185B/185B
+ 0d50bc038339 Extracting [==================================================>]     185B/185B
+ 0d50bc038339 Pull complete 
+ postgres Pulled 
+ Network reqquality-verify-1794452919323-5d5d064f_default  Creating
+ Network reqquality-verify-1794452919323-5d5d064f_default  Created
+ Volume "reqquality-verify-1794452919323-5d5d064f_postgres_data"  Creating
+ Volume "reqquality-verify-1794452919323-5d5d064f_postgres_data"  Created
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Creating
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Created
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Starting
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Started
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Waiting
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Healthy
+
+exit=0

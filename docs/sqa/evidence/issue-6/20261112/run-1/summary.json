@@ -1,0 +1,332 @@
+{
+  "status": "FAIL",
+  "startedAt": "2026-11-12T02:57:40.221Z",
+  "project": "reqquality-verify-1794452260220-11d35819",
+  "environment": {
+    "platform": "linux",
+    "node": "v22.23.4",
+    "runUrl": "https://github.com/thqhuong/ReqQuality/actions/runs/43144855984"
+  },
+  "checks": [
+    {
+      "name": "Engine reachable; unused project, separate ports and generated credentials",
+      "status": "PASS"
+    },
+    {
+      "name": "Backend runtime, frontend nginx and seed images build",
+      "status": "PASS"
+    },
+    {
+      "name": "Fresh isolated database verified before application migration",
+      "status": "PASS",
+      "database": {
+        "database": "reqquality",
+        "user": "reqquality",
+        "tables": 0
+      },
+      "volume": "reqquality-verify-1794452260220-11d35819_postgres_data"
+    },
+    {
+      "name": "Migrations complete; backend runs as node; API and nginx ready",
+      "status": "PASS",
+      "migrations": [
+        "202609220001_core",
+        "202609220002_integrity"
+      ]
+    },
+    {
+      "name": "Cleanup removes only this verification project's containers, volume and network",
+      "status": "PASS"
+    }
+  ],
+  "snapshots": {
+    "seedOnce": {
+      "_prisma_migrations": {
+        "count": 2,
+        "fullRowSha256": "2a832158f98808ce00eca427793d920cea65860023ec8c53fc5a15e1331ada78",
+        "idsSha256": "2aac4b3dc59481a8ddfe72b34a3f32acc2b3085f63dd4923a0ac4a104ca387ee"
+      },
+      "defect_requirement_versions": {
+        "count": 4,
+        "fullRowSha256": "7d262912fe6cefa68ad919ca3c90ab119420c61cdb0fc696f5bbc68de69b3aee",
+        "idsSha256": "6cd8cec706fa11110d83fb46f97df1f9be43b4c570f3390e7c7f6a5173f595e6"
+      },
+      "defect_status_history": {
+        "count": 12,
+        "fullRowSha256": "f55fd359654d6082dfc8361a66896361b2450bc165e84ce9b947129bd585fbdb",
+        "idsSha256": "dadde324888adeb1a111cd53387a725658c834ff942a7bd4ff80f835c079b0ac"
+      },
+      "defects": {
+        "count": 4,
+        "fullRowSha256": "9a4916266a460535a9abfe224803eaffdd7e24dc87cae52fede9bb6e62a9db71",
+        "idsSha256": "6236e898571ddd21fcc7c671898432b64fa96cf3e52e8432ccb1992233797e84"
+      },
+      "execution_requirement_versions": {
+        "count": 14,
+        "fullRowSha256": "5a2fd7102e749eb0622b4a07fe7c04c17cdc63d5c9335c802cc223f6e034404b",
+        "idsSha256": "43d619d58709aac8485a38ec93f2459fe5482e01e8a13db4d6f2078610c7af51"
+      },
+      "notifications": {
+        "count": 1,
+        "fullRowSha256": "4eda265438a603bd005ee2187535ca63dfcb4557988d2b5b7b08c93cc934119c",
+        "idsSha256": "3668d49e9f78517fd60db0778a307129c3cb7e8eb8bbf5fbb26ca5c951d9e2c7"
+      },
+      "project_members": {
+        "count": 4,
+        "fullRowSha256": "865dd23a2ac0e8b1a0aebdf7c850c51e988e3b53331a923176c168a7c422359e",
+        "idsSha256": "460d7e6678fcd361df16924082a1367f465f74396ef7209b7bd5b17ba2b5e8bd"
+      },
+      "projects": {
+        "count": 2,
+        "fullRowSha256": "4f65775ef785b11dc95781233b1a9f1ddfa1f2421c254996e9f7c8e9ccc630a2",
+        "idsSha256": "2658af5b0537bea6a5a81034c0b31d9baf3463015c5bc9cd25d8d1394709c37c"
+      },
+      "requirement_test_cases": {
+        "count": 13,
+        "fullRowSha256": "0fda99395d2d641891722ce7335ebc6f3ce57ce6412475e7530fab09567f3e8c",
+        "idsSha256": "4b9365bd118e008f8aa739e7e7e4a1365e449ec7bda9dc99ac6960cbcd3104ca"
+      },
+      "requirement_versions": {
+        "count": 7,
+        "fullRowSha256": "485fd5c633e7e2253cfeb62d080e4e890d2abe8a34bc8bbc8b39c305242e76d8",
+        "idsSha256": "02c72ca45ba8848a577639121fa0bb232d7270c5bcd168cd79dc5ae641903cbc"
+      },
+      "requirements": {
+        "count": 6,
+        "fullRowSha256": "35979a74ab0119562c64057db474cb5522d39fec6f149c7a419d514917d5d919",
+        "idsSha256": "8b38144cff671c1ae6d9fe30c352584ce7e3ee93ae78e4631d36525194f88df2"
+      },
+      "test_cases": {
+        "count": 12,
+        "fullRowSha256": "abd869c8e2f6e8785d04168eddaf891768d9e0b22f6d666b27ee3bddfef194ad",
+        "idsSha256": "b8c4d935acb4b9410d8cb1e2ea980e203bb5c945e0c6380bc13fc64153693c65"
+      },
+      "test_executions": {
+        "count": 13,
+        "fullRowSha256": "8004820d75d696cfb227094f3bacfbf6bd4aebc31f28759c26589f9446af37f1",
+        "idsSha256": "9fa101aab2d88bec8e47c374ccb728a3451817ac52dd0ff6dd68999db435dd3a"
+      },
+      "test_plan_cases": {
+        "count": 12,
+        "fullRowSha256": "d0b8a56a936458f0150b2f60ed7da6da5148d8c4fc2cec63bf2b551e8e55f9ef",
+        "idsSha256": "e8e67f77c7df82f43ac7fa176356d1fa181fdbf259807be5a382b5858c839821"
+      },
+      "test_plans": {
+        "count": 1,
+        "fullRowSha256": "389051f1c759bb1a0d1c804809e7a69469ec56fd34a89b4feaccf9642d3198b9",
+        "idsSha256": "aab2b5552294f2f81d7b87879e5b5dcf0225b213bec5f523e8ed5aae4a3b129a"
+      },
+      "users": {
+        "count": 3,
+        "fullRowSha256": "52367fc17ed40600dac76d7af685aac48a66db1a394923ed449bc05590d0601f",
+        "idsSha256": "363c14b7c02ab73421e94b12a99bbd7520614471ed76cb9c02de837070ba9e1b"
+      }
+    }
+  },
+  "sourceFiles": {
+    "project/backend/.dockerignore": "04aaed4c28828676fbc3f6a5865a4328802135384901754ab593599a962c0e58",
+    "project/backend/Dockerfile": "a0f8e40f8d2afbe02f8b48bc68c5e81ae74a36be4695685408a84b8405705eb7",
+    "project/backend/jest.config.cjs": "e7dc2e39b61fccfcc2a89f4eedab9f1db8af1ff9b333a8948022bc7bdb073b30",
+    "project/backend/nest-cli.json": "e58d533243bf2d6fcd8161c80530c242fe4412acfc2025d947a88e517ea97f42",
+    "project/backend/package-lock.json": "b4a065b5cfd3c9646b52e0c628890bffb2640502ea2817ed282adaf9cb46d811",
+    "project/backend/package.json": "f1148725dca5fbacef42b9d3086abe49bc66e4f884d421b91ff8feb9ea03a64c",
+    "project/backend/prisma/migrations/202609220001_core/migration.sql": "e84a3b2edf31afe4e8cb1ec4ad650ecaed9b625fb294f2372144cc7cb7c8f06e",
+    "project/backend/prisma/migrations/202609220002_integrity/migration.sql": "705f96ef9917977ec4146810474507264095c94625b8b83fde2b801954a8b643",
+    "project/backend/prisma/migrations/README.md": "16394400f5fd7571a033c4cda2267e5acb508d79dbad0004245f9e3896776bbb",
+    "project/backend/prisma/migrations/migration_lock.toml": "1db17a8d051aa136110736752c5e1f8b7ed92b6ea8e803112fbbe2497047c210",
+    "project/backend/prisma/schema.prisma": "021afc86ffd5906a8ccee3f0dc6a6ebef0cedb168240a7445a669b0d2d6b34f9",
+    "project/backend/prisma/seed.ts": "4f7353219f674cf9f3f28feb664ab14bd59c33ce1a4bca99b2e5de132951f36c",
+    "project/backend/src/app.module.ts": "a8a4a928b518084cbfc9051d0a2e147229f81b7a4b0f396013d065aeea6d9e8b",
+    "project/backend/src/common/access.module.ts": "15145d9a84bf560415d7cd5aadf30c21d37d797fba81de63258f6ca4226e79b6",
+    "project/backend/src/common/access.service.ts": "d8ab4c6217c78be04d2fa5689b2aff2de2d0c06ea2054d7010d7d92bb323cdf4",
+    "project/backend/src/common/api-exception.filter.ts": "c0a164035dca5942ac9062a07f67b23bbd4fa9f79278049b0dfaa1c56db3c8e2",
+    "project/backend/src/common/auth.types.ts": "8a8b460dc544dd50197997329b090c2c0062b47dd1644339be1a458325f10788",
+    "project/backend/src/common/decorators/roles.decorator.ts": "f4400b66f2e4a3251460340d2c769205f1c8b03ae45e500511f4ea24ae003321",
+    "project/backend/src/common/guards/roles.guard.ts": "7dfc850700ddf5b089d2b36723839ba1d5fa09ca7ff7324e78696573bfe529c5",
+    "project/backend/src/health.controller.ts": "d212dd2406fa6a315081413eb2977de05aef5a29b584c92f5d308d6c21f79afe",
+    "project/backend/src/main.ts": "26dd7f8c2f1ccf5e4363bac76ebd6faac67b872e818fe555e1a06c04523ad980",
+    "project/backend/src/modules/auth/auth.controller.ts": "c38edc3441b9a225e8d5937897814fa3f299a72177b94572f668d4bfb6ef8825",
+    "project/backend/src/modules/auth/auth.dto.ts": "7eabc52e1c8b30809288509fd735cb4b4c24e9830fef9fcc5b1f4451b721c0ff",
+    "project/backend/src/modules/auth/auth.module.ts": "23e24a64564e31477d2a49b48222bc284d163412c5f7be82403f007b84a91cce",
+    "project/backend/src/modules/auth/auth.service.ts": "6dd95dce6ec264dc4c1bed0d22902a1a2fa91f9957b110b933c863a7f8139d85",
+    "project/backend/src/modules/auth/jwt-auth.guard.ts": "6cdd6cfcfb2793c7bf22ed5e3c2b0888c9e98936d8f78d4c788fef6afc30ec5e",
+    "project/backend/src/modules/auth/login-throttle.guard.ts": "45764f2dabdd7f900019b6a13b055fc3afc96729957300ef64739e75510499b6",
+    "project/backend/src/modules/auth/public.decorator.ts": "d86f96ad99eb4021f21960d0e7bb6c237f71d25a434548d33910464671017986",
+    "project/backend/src/modules/defects/defects.controller.ts": "1231c4caa58732bc2bf3738d8448fe01b7e7455829d8c90c97f561226e860225",
+    "project/backend/src/modules/defects/defects.module.ts": "1988b5b6895c34483d7db95b608020d85bfe52d6e1d991a9878adf794c434c10",
+    "project/backend/src/modules/defects/defects.service.ts": "2399329adb608fe69cee7eaffad07b61f9a9478baa445a298eff610c5e1b63a2",
+    "project/backend/src/modules/domain/domain.dto.ts": "4b3c76c9297b2c663247188a02eda5a0f80537e747982df6d092c703a38d02eb",
+    "project/backend/src/modules/domain/domain.spec.ts": "3f4822ec3acaae63037861df69db62eeab4760248a5e9e2f7ff91a5838736993",
+    "project/backend/src/modules/domain/domain.util.ts": "54efdaf1a386c09d9b4c642ffb28aea5b87e734e1380597d3acf971eb182e856",
+    "project/backend/src/modules/exports/exports.module.ts": "1e54d4e5ae6be36c73305db1f5209892f35fe72e13df66ca060f618d2433bd6c",
+    "project/backend/src/modules/metrics/metrics.module.ts": "c4439fa5a82bf8a12dd67268bee6dcd70c7c0c91e776bd4224d8a370823ed127",
+    "project/backend/src/modules/notifications/notifications.module.ts": "db0b715a76e4479bd019372e141ebaebe847baa0b39084a0fa904248d83dda25",
+    "project/backend/src/modules/projects/projects.controller.ts": "3cb208f92cc6744ff8e0b214d224361199c29908d88ccc945d42121fb6c47599",
+    "project/backend/src/modules/projects/projects.dto.ts": "728f9a96a884a7156c4028b7edd88b0712311b84ee2237c63996f29b7264ce4e",
+    "project/backend/src/modules/projects/projects.module.ts": "d6f781827c12276d5fd3a0d461a11f2194f05467e4fb17cf707dbc31d4abaa2c",
+    "project/backend/src/modules/projects/projects.service.ts": "344cfb3a4bced5619284ad06ce2d98452a8f23713e99a8aba909438b4ea3b04e",
+    "project/backend/src/modules/requirements/requirements.controller.ts": "c05b34d32085f3b73985461fb2ad675575b414a94fbdc7f668ec991f0cb3b57b",
+    "project/backend/src/modules/requirements/requirements.module.ts": "0a607e6d5231d4ce2606268f70aadc8b877e2ad4d0068293422ad61b58d50681",
+    "project/backend/src/modules/requirements/requirements.service.ts": "e313f3c2521b2eff950775c82c0ea30ec6159fa528214f4d49612b82bdd00421",
+    "project/backend/src/modules/tests/execution.util.ts": "17a2b2a5e6cbf10af194290e29b9f9eed5a231e54fae56256ec80fda5625aa1c",
+    "project/backend/src/modules/tests/tests.controller.ts": "3c524df1d74fe1c3a88888e17c1f733ae6a79fcc479a5346d75b788155008b71",
+    "project/backend/src/modules/tests/tests.module.ts": "d3ef0fb1495b9014aee5e7947838a11e55eb27c776e0396eaf9c25187201f9a2",
+    "project/backend/src/modules/tests/tests.service.ts": "8a1ee27aa6683af2fd30b15503062ab34c7d5b49b4b6da46b834d8375e58784e",
+    "project/backend/src/modules/traceability/traceability.controller.ts": "e84c19f44e6238ae4e4c73631f7cb3052ddfafa3bc302302cd97016c0de71136",
+    "project/backend/src/modules/traceability/traceability.logic.ts": "42516d7a4a8d5f45f25fc48c08c6835e03d507b7e4de33f05cec9dee8d09196e",
+    "project/backend/src/modules/traceability/traceability.module.ts": "863d464e0460c5ed484dbca9c79cfdd7a92a086ccdbc8c805cac243e5d94ef4f",
+    "project/backend/src/modules/traceability/traceability.service.ts": "efa42db1ff2bff298521ad506acea625a341b57c7b4e13c098ba515ee35e8a70",
+    "project/backend/src/prisma/prisma.module.ts": "9223a0889abb0669020e94a9b8c1e68274cdc05533c1f79d84fe516450e94ebd",
+    "project/backend/src/prisma/prisma.service.ts": "092fb7b72bf76e2bd33dbe21228a3613df5c21383dfe961629672135c86c9508",
+    "project/backend/test/app.integration.spec.ts": "3a7d8962a3355691149af070c73e06a907809c8560a7bda48d146cadf6fa3de7",
+    "project/backend/test/domain-edge.integration.spec.ts": "905d81f9b81187144cd97549db9e6e7af116a0fd7096f6e4e426a3fd99b8c17b",
+    "project/backend/test/export-filter.spec.ts": "b15d26d8352496c17f606ad4898ef7cc59b438e5f26945853d131939b64b6453",
+    "project/backend/test/project-access.spec.ts": "3b9c95a4c30b224d26c1b323a029bd17ba0b78ba8aa694ced53484020715d342",
+    "project/backend/tsconfig.build.json": "8a72f78fb9a3e5b85de5378b47cc6697f6dc2aa4b742d4b60a6495099c09c77a",
+    "project/backend/tsconfig.json": "0fd360def9226104787fbf41c69e966ccedf9abe04b462e786c660cc503835fb",
+    "project/frontend/.dockerignore": "04aaed4c28828676fbc3f6a5865a4328802135384901754ab593599a962c0e58",
+    "project/frontend/Dockerfile": "d5864c775f55ec7a35e860f65025e704228aa85c6cdae5f5653ef5166f82bf70",
+    "project/frontend/e2e/demo.spec.ts": "65b299b778031a5881e7d2c06d4d7522441cc15aeb4f312cc37a6813416bc231",
+    "project/frontend/e2e/docker-runtime.spec.ts": "13163f3912184abf35d783794a36caa75ab55b71b28a41d32bf3bd7f0582c88d",
+    "project/frontend/e2e/workflow.spec.ts": "33e33c96bd23577b34e4e8f0841643e6e18d0d0c188f0d53bcf61ffb251290b3",
+    "project/frontend/index.html": "0c97c233b1ac0379c35ef210cc31c14caf0015f8321bacb6d0e7e93169838593",
+    "project/frontend/jest.config.cjs": "d86c5aed2047c19b697ebbf85db7a8e222d57e67b33ca016b80660fc461010a7",
+    "project/frontend/legacy-prototype/README.md": "fe223a42e1f071a816e86cfe02b8c3d42efbab81265d1a29bb6a8904576fd6b3",
+    "project/frontend/legacy-prototype/components/common/Badge.tsx": "fa8a6dc5cfcf70504778d4538eeb4476f43ebb56c2c504a64063fe037841d5b3",
+    "project/frontend/legacy-prototype/components/common/Button.tsx": "df796b0a2e41a5b4d7ec56b91b7c482e8bf20b4dc185899fff8d5097672bf027",
+    "project/frontend/legacy-prototype/components/common/Card.tsx": "6f0947bc579b8d0fde8c160184a1e3509e516e9d582fa2b365ec5241422c8466",
+    "project/frontend/legacy-prototype/components/common/Drawer.tsx": "2c60a84156b620b01fbb55c3c445bee8fc118b65efcf7236fb68397cb3cdf414",
+    "project/frontend/legacy-prototype/components/common/Modal.tsx": "1ed500c1e5355a208f4d76f5a151fd6a17c8882b2682f9f96604dbada5eea0c7",
+    "project/frontend/legacy-prototype/components/common/Tabs.tsx": "c2142b75c20091bcbbf7244409b40db8df75511a32da8ed386047e9a79a02bc0",
+    "project/frontend/legacy-prototype/components/layout/Header.tsx": "d53b62ee0623d9410702f1aa15302dececca35785b77ae954eebb09a336a6a0b",
+    "project/frontend/legacy-prototype/components/layout/KpiSection.tsx": "42091e406287e91f46cbd81569ccdad9c24533f8d0c22af946e9734ab88eafe4",
+    "project/frontend/legacy-prototype/components/layout/Sidebar.tsx": "b49c75604dc823900cc2787dc26fc5d3f4859813b248299b3d50fdb779589c30",
+    "project/frontend/legacy-prototype/components/layout/Topbar.tsx": "3d96274dbf8f870644bf2607e4d1fd8b7f0bc9a945378162b7906d515765826c",
+    "project/frontend/legacy-prototype/components/requirements/RequirementDetailDrawer.tsx": "0affad5d8bf72f3da2a2ee96af7217d67c3e18d3f61aa76f68cd7aee3e234d0e",
+    "project/frontend/legacy-prototype/components/requirements/VersionBumpModal.tsx": "82beb8fcaa3983987b0354b1149ffa23c96a2a4d4d975747533aa95e57f9ede9",
+    "project/frontend/legacy-prototype/components/tests/TestExecutionModal.tsx": "2e79fa61f87f2724052aa30e71e06eb7272108c226089fbf377277b3eb3787ae",
+    "project/frontend/legacy-prototype/data/mockData.ts": "d6ff3c30c97a141c515b6f8e7ac65646cd553eac9099488bf03930433ceb4431",
+    "project/frontend/legacy-prototype/manifest.json": "9c5bb454481e800fcc4b73880cf58bfbdba2491d2728d3377c79a52ce9c1d56e",
+    "project/frontend/legacy-prototype/pages/DefectsBoardPage.tsx": "f76771d930994bde600f7003c1d0557eff6f92ea593420cf41a403f15c2baf1f",
+    "project/frontend/legacy-prototype/pages/QualityMetricsPage.tsx": "7e2f93ca61cde460701a76ccf3e03e3dfbd23e7549993fcf1c85384861887576",
+    "project/frontend/legacy-prototype/pages/RequirementsListPage.tsx": "20c352914b023de3e7ccda75b3790d9bdb98b920998de3f3d2cf6daceb2c8ac6",
+    "project/frontend/legacy-prototype/pages/TestManagementPage.tsx": "6231f7eb3690a3a33940af60a87d1085f10ee5b69c9a8b21e0cbfc882339482e",
+    "project/frontend/legacy-prototype/pages/TraceabilityMatrixPage.tsx": "2b2e58deb01539d678d2ce4f1b091140d880d4a4c79fcb70d5897c6c7101119c",
+    "project/frontend/legacy-prototype/types/domain.types.ts": "dedcd32d937496d5b8a4588c0c88ce044fbfa9b0f0393561a52e1e7e6e947de1",
+    "project/frontend/nginx.conf": "5742e60735a4b0a93bf0c39f2243d156be9a063d28550c892c5f85eb1325d6f5",
+    "project/frontend/package-lock.json": "04a1ad442c1ee30e7ceb47f01219aa7a829f2d4be643fc31546c57db79a62d47",
+    "project/frontend/package.json": "31f0bd4a8038f632be418cead0427235334590b9812e26d74f5210eefc6953bc",
+    "project/frontend/playwright.config.ts": "e2f66d975a5c2602b853dc2d771a786a8e446106a4c0071f6a48516186069634",
+    "project/frontend/postcss.config.js": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+    "project/frontend/public/favicon.svg": "28578dcd917d3ac81589a9b5d5254df856ea4e099c3593b61fe8139c538a531a",
+    "project/frontend/src/App.tsx": "7c1173c7aea21cc62935d9c62da1b252712397f89d4e3bf2bef1c9b813761900",
+    "project/frontend/src/index.css": "32cf633e60617453f4560ec05e2b966a1814a5aed89b4ada029286ac202d0427",
+    "project/frontend/src/lib/api.ts": "f0ce7b3a6ef74fcf74086a9274dd29e9018e33124982a8252a02eb48c8f991e9",
+    "project/frontend/src/lib/domain.ts": "e2d7f5ab15361bcde13db8c97011d29f81c37d766d4c719c1c4409ad514314d6",
+    "project/frontend/src/lib/hooks.ts": "8c88c613be14b395bb5e676ce1235dbef8976864f59849461498ac72fcb91792",
+    "project/frontend/src/lib/session.tsx": "d675de923ff145cf91dfff9ffe9f21e45e29aae3a51e44612d0dcb8806487768",
+    "project/frontend/src/main.tsx": "14a10dee4aaa2130d9f57c136db7f16f95f524d60d77146b17776e91c2ab626c",
+    "project/frontend/src/test/api.test.ts": "c60bc2ff41c3bde29aedd3fe513ede50f9376ffd37a860e878e9517acc7841d5",
+    "project/frontend/src/test/projects.test.tsx": "6ef3f407d18ec5572af4410251962e9793d5cae3760794fd9f372879b2f97d0f",
+    "project/frontend/src/test/setup.ts": "558f4f18b685d4247d0d02265cfe2db2556f9fcb22a0e764ca31f90f79b73eb8",
+    "project/frontend/src/test/testing-workspace.test.tsx": "0527e8f3e202e295ac44f306dac21489d6a08d0eb351880bd9cd81519b8c7e88",
+    "project/frontend/src/test/ui.test.tsx": "a7760f45e9fad8646036408d5da98b29f3b476012f70d6324e69021b01bd60ab",
+    "project/frontend/src/test/workspace.test.tsx": "5b3c854db47a1646487470c8013ba88668c10e7ea19661a18df699402d505ee8",
+    "project/frontend/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "project/frontend/src/workspace/defects.tsx": "5473213142e43e5105a4f608dee92db807da973f81a7c9cc2107089c6c7969fb",
+    "project/frontend/src/workspace/export.tsx": "3b8965bed2bfdf007ec9f637306bff4adf0d3f85076f81734ec27e08f6e972b2",
+    "project/frontend/src/workspace/insights.tsx": "6c415ce3b36deb23e70b2bded9ecda6008c3cde8f3758864091798bfd4eefbf4",
+    "project/frontend/src/workspace/projects.tsx": "bb9d39550cd0f89f8cc28e80f3260b926a179f7a6b4508d5969b1344098731b6",
+    "project/frontend/src/workspace/requirements.tsx": "23b8371d8f41dd8c472b82bec5548c9587dc4070f5f5aa09eeb75834ac5355ba",
+    "project/frontend/src/workspace/testing.tsx": "94a8b21acc461622e66ab72970d2a6e05e3044fb822c653b2c7b8261e671ec6b",
+    "project/frontend/src/workspace/ui.tsx": "cfaa311485204fe4d1d40e9a003bd0c52f964f04aaacf321f1bcf3a59507b7cb",
+    "project/frontend/tailwind.config.js": "9508ef73fe38ba7633764569e7b81da234cb9458f65eb6aba4fb694f66a73328",
+    "project/frontend/tsconfig.json": "3dbbde6e820d93d3bc05d0c54de9aba50d39b9e7fb6b736713a60a2edf5a17af",
+    "project/frontend/vercel.json": "52de9ee0c7f0e3e2ec29608dfd5b7c6d9820e47d56a0b248338655b6a587ecab",
+    "project/frontend/vite.config.ts": "30eda56af3511be6f43cc2d0f66e4574550b27ef73239d8e0f84efeac595d62d",
+    "project/scripts/verify-docker-runtime.mjs": "5648f4f1cf27ef76e8ab31a976349b219e63d39df5e80debdd25ca5856d3434b",
+    ".github/workflows/ci.yml": "7c564e63406e0344ec317e42f7bc0170f7b7f64001451bcb69e191706569c39e",
+    ".github/workflows/docker-runtime.yml": "f878a8a44b206f8e35d75b59d9e62ec0d0947d9f238aa127ca96255eb49fd0b6",
+    "project/docker-compose.yml": "b62d101416b9b72eadc48d94b5af2e4dc03dcf6bad3ac1f84331111fed5fd8ba"
+  },
+  "commit": "63532b185e9b31fe47addbd49abc426707e4e902",
+  "versions": {
+    "docker": {
+      "Client": {
+        "Platform": {
+          "Name": "Docker Engine - Community"
+        },
+        "Version": "28.0.4",
+        "ApiVersion": "1.48",
+        "DefaultAPIVersion": "1.48",
+        "GitCommit": "b8034c0",
+        "GoVersion": "go1.23.7",
+        "Os": "linux",
+        "Arch": "amd64",
+        "BuildTime": "Tue Mar 25 15:07:16 2025",
+        "Context": "default"
+      },
+      "Server": {
+        "Platform": {
+          "Name": "Docker Engine - Community"
+        },
+        "Components": [
+          {
+            "Name": "Engine",
+            "Version": "28.0.4",
+            "Details": {
+              "ApiVersion": "1.48",
+              "Arch": "amd64",
+              "BuildTime": "Tue Mar 25 15:07:16 2025",
+              "Experimental": "false",
+              "GitCommit": "6430e49",
+              "GoVersion": "go1.23.7",
+              "KernelVersion": "7.0.0-1017-azure",
+              "MinAPIVersion": "1.24",
+              "Os": "linux"
+            }
+          },
+          {
+            "Name": "containerd",
+            "Version": "v2.4.2",
+            "Details": {
+              "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+            }
+          },
+          {
+            "Name": "runc",
+            "Version": "1.5.2",
+            "Details": {
+              "GitCommit": "v1.5.2-0-g29dd3dc2"
+            }
+          },
+          {
+            "Name": "docker-init",
+            "Version": "0.19.0",
+            "Details": {
+              "GitCommit": "de40ad0"
+            }
+          }
+        ],
+        "Version": "28.0.4",
+        "ApiVersion": "1.48",
+        "MinAPIVersion": "1.24",
+        "GitCommit": "6430e49",
+        "GoVersion": "go1.23.7",
+        "Os": "linux",
+        "Arch": "amd64",
+        "KernelVersion": "7.0.0-1017-azure",
+        "BuildTime": "2025-03-25T15:07:16.000000000+00:00"
+      }
+    },
+    "compose": "2.38.2"
+  },
+  "ports": {
+    "postgres": 43657,
+    "api": 36179,
+    "web": 46573
+  },
+  "baseUrl": "http://127.0.0.1:46573",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 1\n\n    at file:///home/runner/work/ReqQuality/ReqQuality/project/scripts/verify-docker-runtime.mjs:316:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)",
+  "finishedAt": "2026-11-12T02:59:40.762Z"
+}

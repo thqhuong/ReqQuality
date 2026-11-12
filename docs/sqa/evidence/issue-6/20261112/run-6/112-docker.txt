@@ -1,0 +1,3 @@
+$ docker container ls --all --quiet --filter label=com.docker.compose.project=reqquality-verify-1794453568433-88993f01
+
+exit=0

@@ -1,0 +1,4 @@
+$ git rev-parse HEAD
+63532b185e9b31fe47addbd49abc426707e4e902
+
+exit=0

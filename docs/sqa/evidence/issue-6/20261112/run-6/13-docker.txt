@@ -1,0 +1,22 @@
+$ docker compose --project-name reqquality-verify-1794453568433-88993f01 --env-file /home/runner/work/ReqQuality/ReqQuality/.local/docker-runtime/reqquality-verify-1794453568433-88993f01/compose.env --file /home/runner/work/ReqQuality/ReqQuality/project/docker-compose.yml up --detach --wait --wait-timeout 240 backend frontend
+ Container reqquality-verify-1794453568433-88993f01-postgres-1  Running
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Creating
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Created
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Creating
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Created
+ Container reqquality-verify-1794453568433-88993f01-postgres-1  Waiting
+ Container reqquality-verify-1794453568433-88993f01-postgres-1  Healthy
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Starting
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Started
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Waiting
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Healthy
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Starting
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Started
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Waiting
+ Container reqquality-verify-1794453568433-88993f01-postgres-1  Waiting
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Waiting
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Healthy
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Healthy
+ Container reqquality-verify-1794453568433-88993f01-postgres-1  Healthy
+
+exit=0

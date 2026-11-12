@@ -1,0 +1,4 @@
+$ docker compose version --short
+2.38.2
+
+exit=0

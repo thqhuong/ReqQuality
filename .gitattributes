@@ -11,3 +11,5 @@ project/frontend/legacy-prototype/** -text
 docs/archive/** whitespace=-blank-at-eol
 reports/archive/** whitespace=-blank-at-eol
 project/frontend/legacy-prototype/** whitespace=-blank-at-eol
+
+docs/sqa/evidence/issue-6/**/*.txt -whitespace
