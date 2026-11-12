@@ -31,6 +31,9 @@ jobs:
         working-directory: project/frontend
         timeout-minutes: 10
         run: |
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            sudo sed -i -E 's|https?://[a-z0-9.-]+\.ec2\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
           npm ci
           npx playwright install --with-deps --only-shell chromium
       - name: Verify isolated Docker runtime
