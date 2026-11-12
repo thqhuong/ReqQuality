@@ -134,6 +134,7 @@ function resources(kind) {
   return run("docker", [
     kind,
     "ls",
+    ...(kind === "container" ? ["--all"] : []),
     "--quiet",
     "--filter",
     `label=com.docker.compose.project=${project}`,
@@ -313,7 +314,7 @@ try {
   compose(["--profile", "tools", "run", "--rm", "--no-deps", "seed"]);
   const initial = snapshot("seedOnce");
   assert.equal(initial.users.count, 3);
-  assert.equal(initial.projects.count, 1);
+  assert.equal(initial.projects.count, 2);
   assert.equal(initial.requirements.count, 6);
   assert.ok(initial.test_executions.count > 0);
   assert.ok(initial.defect_status_history.count > 0);
