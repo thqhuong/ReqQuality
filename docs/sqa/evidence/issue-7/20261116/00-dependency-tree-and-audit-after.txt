@@ -1,0 +1,18 @@
+reqquality-backend@1.0.0 C:\Users\Admin\source\repos\ReqQuality\.worktrees\issue-7\project\backend
++-- @nestjs/core@11.2.10
+| `-- @nestjs/platform-express@11.2.10 deduped
++-- @nestjs/platform-express@11.2.10
+| +-- express@5.2.1
+| | +-- body-parser@2.4.0
+| | | `-- qs@6.17.1 deduped
+| | `-- qs@6.17.1
+| `-- multer@2.5.0
++-- @nestjs/swagger@11.4.8
+| `-- js-yaml@5.5.0
+`-- prisma@6.19.3
+  `-- @prisma/config@6.19.3
+    `-- deepmerge-ts@8.0.2 overridden
+
+
+--- npm audit --omit=dev ---
+found 0 vulnerabilities

@@ -1,5 +1,7 @@
 # ReqQuality — Tiêu chí và bằng chứng nghiệm thu triển khai
 
+> **Kiểm chứng dependency production backend 16/11/2026 — issue #7:** [Biên bản kiểm chứng Issue #7](ISSUE_7_DEPENDENCY_AUDIT.md) ghi nhận xử lý 6 cảnh báo `npm audit --omit=dev` (4 moderate, 2 high) về **0 vulnerabilities**, kèm 100/100 backend unit + integration test trên PostgreSQL riêng, coverage giữ nguyên ngưỡng và phạm vi. Đây là kiểm chứng local chờ review chéo và CI/PR; không thay số liệu lịch sử bên dưới.
+
 > Mã: `DOC-SQA-20260922` · Cập nhật: 24/09/2026 · Chủ trì SQA: Đức Huy; nghiệm thu chéo: Quốc Hướng.
 > Tài liệu phân biệt mục tiêu kiểm thử với kết quả đã chạy; không phải biên bản GVHD phê duyệt.
 
