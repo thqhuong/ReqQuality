@@ -1,0 +1,56 @@
+name: Docker runtime verification
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "project/**"
+      - ".github/workflows/docker-runtime.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-runtime-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  docker-runtime:
+    name: Docker build, seed, nginx and browser workflow
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: project/frontend/package-lock.json
+      - name: Install browser test dependencies
+        working-directory: project/frontend
+        timeout-minutes: 10
+        run: |
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            printf '%s\n' 'https://archive.ubuntu.com/ubuntu/' 'https://security.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
+          fi
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            sudo sed -i -E 's|https?://[a-z0-9.-]+\.ec2\.archive\.ubuntu\.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          printf '%s\n' 'Acquire::Retries "1";' 'Acquire::http::Timeout "15";' 'Acquire::https::Timeout "15";' | sudo tee /etc/apt/apt.conf.d/zz-runtime-verification > /dev/null
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+      - name: Verify isolated Docker runtime
+        run: node project/scripts/verify-docker-runtime.mjs
+      - name: Upload runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            .local/docker-runtime/**
+            project/frontend/playwright-report/**
+            project/frontend/test-results/**

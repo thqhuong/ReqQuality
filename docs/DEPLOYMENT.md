@@ -9,6 +9,8 @@ Hướng dẫn đầy đủ ở [README](../README.md). Compose đặt trong `pr
 
 Backend Docker dùng Node 22, OpenSSL và Prisma 6; tạo Prisma Client và build trong image, bỏ devDependencies khỏi runtime. Prisma CLI nằm trong runtime để chạy `migrate deploy`. Nginx fallback về `index.html` cho deep link và chuyển `/api/` tới backend.
 
+Quy trình kiểm chứng build/runtime, seed lặp, nginx, trình duyệt và cleanup tài nguyên riêng: [Issue #6 — Docker runtime](sqa/ISSUE_6_DOCKER_RUNTIME.md). Các ghi nhận local có ngày bên dưới giữ nguyên theo môi trường đã kiểm tra.
+
 ### Bản local đã kiểm chứng trên máy HK5
 
 Do Docker Engine chưa chạy, phiên triển khai dùng PostgreSQL 15.19 tại `D:\Hoc\HK5\.local\reqquality`, lắng nghe `127.0.0.1:54329`. Dữ liệu đã khởi tạo ở `data`; kết nối và JWT secret nằm trong `.env` backend bị Git bỏ qua. Database `reqquality` dành cho demo, `reqquality_test` dành cho integration. Không ghi đè `.env` này bằng file mẫu khi tiếp tục dùng bản local.
