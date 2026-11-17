@@ -23,3 +23,9 @@ Tại revision `origin/develop` (`63bdcb6`), kết quả `npm audit --omit=dev` 
   - `@nestjs/swagger`: `11.4.7 → 11.4.8` (kéo theo `js-yaml 5.3.0 → 5.5.0` vá `GHSA-r3ph-w7gj-g6xm`, `@microsoft/tsdoc 0.16.0 → 0.17.1`, `swagger-ui-dist 5.32.13 → 5.34.1`).
   - Các gói gián tiếp dưới `express@5.2.1`: `body-parser 2.3.0 → 2.4.0` (vá `GHSA-27r3-jxmh-p828`) và `qs 6.16.0 → 6.17.1` (vá `GHSA-6pq8-jhm2-2vcw`).
 - **Kết quả kiểm chứng ngày 16/11/2026:** `npm audit --omit=dev` trên cả backend và frontend đều báo **0 vulnerabilities**. Các cảnh báo dev-only còn lại (`13 vulnerabilities` trên `npm audit` đầy đủ của backend: `jest` 29 / `ts-jest` 29 / `@nestjs/cli` 11) không nằm trong runtime production (`Dockerfile` thực hiện `npm prune --omit=dev`) và được ghi nhận tách biệt tại [biên bản kiểm chứng Issue #7](../sqa/ISSUE_7_DEPENDENCY_AUDIT.md).
+
+---
+
+## Cập nhật ngày 17/11/2026 — Chốt phiên bản tech stack & gỡ Dependabot
+
+Sau đợt cập nhật Issue #7, toàn bộ dải phiên bản `^` trong [project/backend/package.json](../../project/backend/package.json) và [project/frontend/package.json](../../project/frontend/package.json) đã được ghim cứng (`X.Y.Z`) khớp đúng với các phiên bản đã kiểm chứng trong `package-lock.json`, bổ sung `.npmrc` (`save-exact=true`), `.nvmrc` (`22.17.0`), giới hạn `engines.node` ở kênh `22.x`, và gỡ bỏ `.github/dependabot.yml` khỏi repository để ngăn các PR tự động nâng major phá vỡ tương thích. Bảng chốt đầy đủ xem tại [TECH_STACK.md](./TECH_STACK.md).
