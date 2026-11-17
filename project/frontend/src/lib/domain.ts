@@ -29,6 +29,7 @@ export interface Version {
   acceptanceCriteria?: string;
   type?: string;
   priority?: string;
+  storyPoints?: number;
   changeReason?: string;
   createdAt: string;
   reviewStatus?: string;
@@ -47,8 +48,8 @@ export interface Requirement {
   currentVersion: string;
   storyPoints?: number;
   backlogOrder?: number;
-  assignedToId?: string;
-  assignedTo?: Person;
+  assignedToId?: string | null;
+  assignedTo?: Person | null;
   approvedVersionId?: string;
   approvedVersion?: Version;
   currentVersionRecord?: Version;
@@ -203,6 +204,8 @@ export const labels: Record<string, string> = {
   VALID: "Hợp lệ",
   NEEDS_REVIEW: "Cần rà soát",
   BROKEN: "Mất liên kết",
+  true: "Cần rà soát",
+  false: "Không cần rà soát",
 };
 export const label = (value?: string) => (value ? labels[value] || value : "—");
 export const date = (value?: string) =>

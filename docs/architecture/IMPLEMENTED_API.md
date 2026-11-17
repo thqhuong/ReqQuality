@@ -8,6 +8,7 @@ Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:pro
 
 - `GET /requirements` (lọc `type,status,priority,assigneeId,search`), `POST /requirements`: body `{title,description,type: FUNCTIONAL|NON_FUNCTIONAL|USER_STORY,priority?:HIGH|MEDIUM|LOW,acceptanceCriteria?:string,storyPoints?:number,assignedToId?:string}`.
 - `GET /requirements/:id`; `PATCH /requirements/:id` cùng các trường nội dung + `expectedRevision`, `changeReason`. Mỗi lần lưu tạo snapshot DRAFT mới.
+- Hợp đồng assignment cập nhật ngày 08/11/2026 (#12/#13): PATCH bỏ trường `assignedToId` để giữ nguyên, gửi UUID của Developer đang hoạt động trong cùng project để gán, gửi `assignedToId: null` để gỡ. GET sau khi gỡ trả `assignedToId: null` và `assignedTo: null`. POST tạo vẫn dùng UUID hoặc bỏ trường, không nhận null. Gỡ assignment tuân thủ quyền/trạng thái/revision và không thay approved baseline hoặc snapshot cũ.
 - `GET /requirements/:id/versions` trả array snapshots.
 - `POST /requirements/:id/submit` và `/approve`: `{expectedRevision}`. Chỉ PM approve; snapshot phải UNDER_REVIEW. Chỉ approval mới đổi baseline và đánh suspect.
 - `POST /requirements/:id/archive`: `{expectedRevision}`.

@@ -115,6 +115,21 @@ test("invalidates the session and signals the application on unauthorized respon
   expect(expired).toHaveBeenCalledTimes(1);
   window.removeEventListener("session-expired", expired);
 });
+test("a late 401 cannot expire a replacement session even when the token string is reused", async () => {
+  setToken("same-token");
+  let finish!: (value: Response) => void;
+  (fetch as jest.Mock).mockReturnValue(new Promise<Response>((resolve) => { finish = resolve; }));
+  const pending = api("/projects");
+  setToken(null);
+  setToken("same-token");
+  const expired = jest.fn();
+  window.addEventListener("session-expired", expired);
+  finish(response({ message: "Old session expired" }, 401));
+  await expect(pending).rejects.toMatchObject({ status: 401 });
+  expect(sessionStorage.getItem("reqquality.token")).toBe("same-token");
+  expect(expired).not.toHaveBeenCalled();
+  window.removeEventListener("session-expired", expired);
+});
 test.each(["text/csv", null])(
   "downloads textual export with content type %s",
   async (type) => {

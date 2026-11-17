@@ -1,0 +1,44 @@
+
+> reqquality-frontend@1.0.0 test:coverage
+> jest --runInBand --coverage
+
+npm.cmd : PASS src/test/workspace.test.tsx (11.582 s)
+At line:2 char:1
++ npm.cmd run test:coverage > ../../tmp/sprint4-20261108/frontend-tests ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/test/w....tsx (11.582 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+PASS src/test/testing-workspace.test.tsx (6.513 s)
+PASS src/test/projects.test.tsx
+PASS src/test/sprint4-membership.test.tsx
+PASS src/test/sprint4.test.tsx
+PASS src/test/ui.test.tsx
+PASS src/test/session.test.tsx
+PASS src/test/api.test.ts
+-------------------|---------|----------|---------|---------|-------------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------------
+All files          |   94.11 |    88.71 |   91.14 |   94.86 |
+ src               |   77.94 |    60.71 |   82.35 |   78.46 |
+  App.tsx          |   77.94 |    60.71 |   82.35 |   78.46 | 108-118,130-133,155
+ src/lib           |   97.94 |    95.83 |   94.59 |   97.63 |
+  api.ts           |     100 |    96.77 |     100 |     100 | 26
+  domain.ts        |     100 |      100 |     100 |     100 |
+  hooks.ts         |     100 |       75 |     100 |     100 | 6
+  session.tsx      |   94.11 |      100 |   85.71 |   93.18 | 37-39
+ src/workspace     |   94.86 |    89.25 |   91.21 |   95.91 |
+  defects.tsx      |   92.07 |    85.61 |    87.8 |   92.78 | 139,210,228,276-285,313
+  export.tsx       |     100 |    66.66 |     100 |     100 | 9
+  insights.tsx     |   93.93 |    92.78 |    87.5 |   93.87 | 168,270,468,610,708-709
+  projects.tsx     |   97.22 |    95.29 |   91.66 |   97.18 | 208,301
+  requirements.tsx |   95.72 |    87.73 |   92.45 |   96.33 | 247-248,344,526
+  testing.tsx      |   95.85 |    90.72 |    91.3 |   97.28 | 551-552,716,962,1076
+  ui.tsx           |   93.16 |    84.52 |   95.45 |   96.15 | 31,43-44,59
+-------------------|---------|----------|---------|---------|-------------------------
+
+Test Suites: 8 passed, 8 total
+Tests:       140 passed, 140 total
+Snapshots:   0 total
+Time:        32.952 s
+Ran all test suites.

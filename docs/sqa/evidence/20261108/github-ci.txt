@@ -1,0 +1,487 @@
+Backend — Lint, Build & Test	Set up job	﻿2026-11-08T07:57:53.3720197Z Current runner version: '2.338.2'
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3748559Z ##[group]Runner Image Provisioner
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3749579Z Hosted Compute Agent
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3750153Z Version: 20261028.624
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3750750Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3751534Z Build Date: 2026-10-28T21:51:42Z
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3752178Z Worker ID: {6400a372-51a4-4a0d-971a-81700c28fd70}
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3752882Z Region: us-west-2
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3753661Z Cloud: AWS
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3754159Z ##[endgroup]
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3755755Z ##[group]Operating System
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3756377Z Ubuntu
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3756912Z 24.04.5
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3757414Z LTS
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3757900Z ##[endgroup]
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3758482Z ##[group]Runner Image
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3759093Z Image: ubuntu-24.04
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3759638Z Version: 20261101.114.1
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3760710Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.114/images/ubuntu/Ubuntu2404-Readme.md
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3762472Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.114
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3763755Z ##[endgroup]
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3764926Z ##[group]GITHUB_TOKEN Permissions
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3767060Z Contents: read
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3767734Z Metadata: read
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3768268Z Packages: read
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3768807Z ##[endgroup]
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3770850Z Secret source: Actions
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3771771Z Cache mode: write
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.3772513Z Prepare workflow directory
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.4298757Z Prepare all required actions
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.4350501Z Getting action download info
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:53.7849837Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:54.9112566Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Backend — Lint, Build & Test	Set up job	2026-11-08T07:57:55.1531977Z Complete job name: Backend — Lint, Build & Test
+Backend — Lint, Build & Test	Checkout repository	﻿2026-11-08T07:57:55.2160113Z ##[group]Run actions/checkout@v4
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2160861Z with:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2161297Z   repository: thqhuong/ReqQuality
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2165064Z   token: ***
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2165516Z   ssh-strict: true
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2165944Z   ssh-user: git
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2166384Z   persist-credentials: true
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2166859Z   clean: true
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2167380Z   sparse-checkout-cone-mode: true
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2167893Z   fetch-depth: 1
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2168310Z   fetch-tags: false
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2168771Z   show-progress: true
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2169247Z   lfs: false
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2169722Z   submodules: false
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2170197Z   set-safe-directory: true
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2170680Z   allow-unsafe-pr-checkout: false
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:55.2171396Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.3567804Z Syncing repository: thqhuong/ReqQuality
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.3569651Z ##[group]Getting Git version info
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.3570240Z Working directory is '/home/runner/work/ReqQuality/ReqQuality'
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.3595094Z [command]/usr/bin/git version
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6390823Z git version 2.56.0
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6407712Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6422159Z Temporarily overriding HOME='/home/runner/work/_temp/c07fcc14-a294-4cff-97a6-ed7a45066b01' before making global git config changes
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6424026Z Adding repository directory to the temporary git global config as a safe directory
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6427465Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ReqQuality/ReqQuality
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6789628Z Deleting the contents of '/home/runner/work/ReqQuality/ReqQuality'
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6791105Z ##[group]Initializing the repository
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.6792100Z [command]/usr/bin/git init /home/runner/work/ReqQuality/ReqQuality
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7352090Z hint: Using 'master' as the name for the initial branch. This default branch name
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7354570Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7355927Z hint: to use in all of your new repositories, which will suppress this warning,
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7356492Z hint: call:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7356824Z hint:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7357256Z hint: 	git config --global init.defaultBranch <name>
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7357958Z hint:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7358433Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7359403Z hint: 'development'. The just-created branch can be renamed via this command:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7359828Z hint:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7360183Z hint: 	git branch -m <name>
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7360943Z hint:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7361411Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7374730Z Initialized empty Git repository in /home/runner/work/ReqQuality/ReqQuality/.git/
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7377679Z [command]/usr/bin/git remote add origin https://github.com/thqhuong/ReqQuality
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7420388Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7422662Z ##[group]Disabling automatic garbage collection
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7424256Z [command]/usr/bin/git config --local gc.auto 0
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7457973Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7458526Z ##[group]Setting up auth
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7459141Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:57.7490974Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1344432Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1385696Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1530736Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1563487Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1724935Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1741230Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1742063Z ##[group]Fetching the repository
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.1755115Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c742e416543953a61f545061b534dc3bb40f99f5:refs/remotes/pull/19/merge
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8800617Z From https://github.com/thqhuong/ReqQuality
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8801519Z  * [new ref]         c742e416543953a61f545061b534dc3bb40f99f5 -> pull/19/merge
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8806497Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8807249Z ##[group]Determining the checkout info
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8808042Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8808694Z [command]/usr/bin/git sparse-checkout disable
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8853261Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8874978Z ##[group]Checking out the ref
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.8878081Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/19/merge
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9209614Z Note: switching to 'refs/remotes/pull/19/merge'.
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9210031Z
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9210516Z You are in 'detached HEAD' state. You can look around, make experimental
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9211127Z changes and commit them, and you can discard any commits you make in this
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9211589Z state without impacting any branches by switching back to a branch.
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9211928Z
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9212154Z If you want to create a new branch to retain commits you create, you may
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9212633Z do so (now or later) by using -c with the switch command. Example:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9212891Z
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9213665Z   git switch -c <new-branch-name>
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9213974Z
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9214118Z Or undo this operation with:
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9214378Z
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9214496Z   git switch -
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9214744Z
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9215149Z Turn off this advice by setting config variable advice.detachedHead to false
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9215466Z
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9215839Z HEAD is now at c742e41 Merge 146656fa0dc5bd4142bbc043e927baff24434497 into 63bdcb6123cffa66419607de133e8ee6575c1641
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9224357Z ##[endgroup]
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9263514Z [command]/usr/bin/git log -1 --format=%H
+Backend — Lint, Build & Test	Checkout repository	2026-11-08T07:57:58.9277028Z c742e416543953a61f545061b534dc3bb40f99f5
+Backend — Lint, Build & Test	Setup Node.js 22	﻿2026-11-08T07:57:58.9491341Z ##[group]Run actions/setup-node@v4
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9491925Z with:
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9492144Z   node-version: 22
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9492351Z   cache: npm
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9492641Z   cache-dependency-path: project/backend/package-lock.json
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9493191Z   always-auth: false
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9493501Z   check-latest: false
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9495549Z   token: ***
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:58.9495749Z ##[endgroup]
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:59.2001248Z Found in cache @ /opt/hostedtoolcache/node/22.23.4/x64
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:59.2002064Z (node:2032) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:59.2009279Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:57:59.2017484Z ##[group]Environment details
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:58:02.9369006Z node: v22.23.4
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:58:02.9369878Z npm: 10.9.9
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:58:02.9370442Z yarn: 1.22.22
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:58:02.9371734Z ##[endgroup]
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:58:02.9386514Z [command]/opt/hostedtoolcache/node/22.23.4/x64/bin/npm config get cache
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:58:03.2371235Z /home/runner/.npm
+Backend — Lint, Build & Test	Setup Node.js 22	2026-11-08T07:58:03.6038991Z npm cache is not found
+Backend — Lint, Build & Test	Install dependencies	﻿2026-11-08T07:58:03.6155994Z ##[group]Run npm ci
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:03.6156353Z ^[[36;1mnpm ci^[[0m
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:03.6194280Z shell: /usr/bin/bash -e {0}
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:03.6194600Z ##[endgroup]
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:06.5346099Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:07.6809730Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:07.7095644Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:07.7098135Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:07.7257652Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.3867451Z
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.3869032Z added 653 packages, and audited 654 packages in 12s
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.3869803Z
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.3870303Z 114 packages are looking for funding
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.3870958Z   run `npm fund` for details
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4068074Z
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4069956Z 19 vulnerabilities (8 low, 8 moderate, 2 high, 1 critical)
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4070663Z
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4071152Z To address issues that do not require attention, run:
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4071952Z   npm audit fix
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4072266Z
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4072595Z To address all issues (including breaking changes), run:
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4087002Z   npm audit fix --force
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4087595Z
+Backend — Lint, Build & Test	Install dependencies	2026-11-08T07:58:15.4087990Z Run `npm audit` for details.
+Backend — Lint, Build & Test	Generate Prisma Client	﻿2026-11-08T07:58:15.4499593Z ##[group]Run npm run prisma:generate
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:15.4499987Z ^[[36;1mnpm run prisma:generate^[[0m
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:15.4523655Z shell: /usr/bin/bash -e {0}
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:15.4523989Z ##[endgroup]
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:15.5267819Z
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:15.5268877Z > reqquality-backend@1.0.0 prisma:generate
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:15.5269686Z > prisma generate
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:15.5270013Z
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.1323838Z warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.1325549Z For more information, see: https://pris.ly/prisma-config
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.1326148Z
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.2810425Z Prisma schema loaded from prisma/schema.prisma
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7795188Z ┌─────────────────────────────────────────────────────────┐
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7795661Z
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7796414Z │  Update available 6.19.3 -> 8.0.0-rc.33                 │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7797077Z │                                                         │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7798192Z │  This is a major update - please follow the guide at    │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7805511Z │  https://pris.ly/d/major-version-upgrade                │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7806306Z │                                                         │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7806939Z │  Run the following to update                            │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7807745Z │    npm i --save-dev prisma@latest                       │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7808449Z │    npm i @prisma/client@latest                          │
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7809248Z ✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 268ms
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7823732Z
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7830641Z └─────────────────────────────────────────────────────────┘
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7844158Z Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7844728Z
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7845264Z Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+Backend — Lint, Build & Test	Generate Prisma Client	2026-11-08T07:58:16.7845774Z
+Backend — Lint, Build & Test	Build NestJS application	﻿2026-11-08T07:58:16.8015905Z ##[group]Run npm run build
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:16.8016216Z ^[[36;1mnpm run build^[[0m
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:16.8038374Z shell: /usr/bin/bash -e {0}
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:16.8038655Z ##[endgroup]
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:16.8743693Z
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:16.8744553Z > reqquality-backend@1.0.0 build
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:16.8745454Z > prisma generate && nest build
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:16.8745803Z
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:17.4312068Z warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:17.4315674Z For more information, see: https://pris.ly/prisma-config
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:17.4316387Z
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:17.5973655Z Prisma schema loaded from prisma/schema.prisma
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:18.0703662Z
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:18.0705558Z ✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 236ms
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:18.0706136Z
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:18.0706562Z Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:18.0707134Z
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:18.0707756Z Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+Backend — Lint, Build & Test	Build NestJS application	2026-11-08T07:58:18.0708270Z
+Backend — Lint, Build & Test	Run unit & integration tests	﻿2026-11-08T07:58:22.7035984Z ##[group]Run npm test
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:22.7036396Z ^[[36;1mnpm test^[[0m
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:22.7066311Z shell: /usr/bin/bash -e {0}
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:22.7066716Z ##[endgroup]
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:22.7827158Z
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:22.7828382Z > reqquality-backend@1.0.0 test
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:22.7829061Z > jest --runInBand
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:22.7829772Z
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:27.8577963Z PASS test/project-access.spec.ts
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.0269813Z PASS src/modules/domain/domain.spec.ts
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.2625214Z PASS test/export-filter.spec.ts
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.2635160Z
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.2641843Z Test Suites: 3 skipped, 3 passed, 3 of 6 total
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.2642822Z Tests:       31 skipped, 78 passed, 109 total
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.2643712Z Snapshots:   0 total
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.2644317Z Time:        5.263 s
+Backend — Lint, Build & Test	Run unit & integration tests	2026-11-08T07:58:28.2644725Z Ran all test suites.
+Backend — Lint, Build & Test	Post Setup Node.js 22	﻿2026-11-08T07:58:28.3139607Z Post job cleanup.
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:28.4096880Z (node:2320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:28.4098262Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:28.4336929Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReqQuality/ReqQuality --files-from manifest.txt --use-compress-program zstdmt
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:29.0633440Z (node:2320) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:30.0558406Z Sent 11468800 of 85004637 (13.5%), 10.9 MBs/sec
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:31.0567315Z Sent 58654720 of 85004637 (69.0%), 27.9 MBs/sec
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:31.8478532Z Sent 85004637 of 85004637 (100.0%), 29.0 MBs/sec
+Backend — Lint, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:32.1710444Z Cache saved with the key: node-cache-Linux-x64-npm-69d82b0902061d517ae31b36708c08fbb990be1f7d53ec95328a2e47d53ff14d
+Backend — Lint, Build & Test	Post Checkout repository	﻿2026-11-08T07:58:32.1851989Z Post job cleanup.
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.2564515Z [command]/usr/bin/git version
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.2604484Z git version 2.56.0
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.2696469Z Temporarily overriding HOME='/home/runner/work/_temp/9790e820-8c34-4c8e-8d8e-0d5213f506a1' before making global git config changes
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.2717653Z Adding repository directory to the temporary git global config as a safe directory
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.2734183Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ReqQuality/ReqQuality
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.2745187Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.2747025Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.3067076Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.3148000Z http.https://github.com/.extraheader
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.3150137Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.3191867Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.3517575Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Backend — Lint, Build & Test	Post Checkout repository	2026-11-08T07:58:32.3520631Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Backend — Lint, Build & Test	Complete job	﻿2026-11-08T07:58:32.3767594Z Cleaning up orphan processes
+Backend — Lint, Build & Test	Complete job	2026-11-08T07:58:32.4012823Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Frontend — Typecheck, Build & Test	Set up job	﻿2026-11-08T07:57:53.0372757Z Current runner version: '2.338.2'
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0401355Z ##[group]Runner Image Provisioner
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0402453Z Hosted Compute Agent
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0403255Z Version: 20261028.624
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0404070Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0405020Z Build Date: 2026-10-28T21:51:42Z
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0405979Z Worker ID: {c12287d7-a53e-4955-833c-3055cd6103a0}
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0406873Z Region: westus2
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0407532Z Cloud: Azure
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0408327Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0410016Z ##[group]Operating System
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0410910Z Ubuntu
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0411748Z 24.04.5
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0412363Z LTS
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0413088Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0413836Z ##[group]Runner Image
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0414676Z Image: ubuntu-24.04
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0415402Z Version: 20261101.360.1
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0416762Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261101.360/images/ubuntu/Ubuntu2404-Readme.md
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0419253Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261101.360
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0420579Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0422371Z ##[group]GITHUB_TOKEN Permissions
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0424558Z Contents: read
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0425381Z Metadata: read
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0426090Z Packages: read
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0426869Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0429226Z Secret source: Actions
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0430438Z Cache mode: write
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0431428Z Prepare workflow directory
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0881597Z Prepare all required actions
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.0936219Z Getting action download info
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.4942324Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.6160726Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Frontend — Typecheck, Build & Test	Set up job	2026-11-08T07:57:53.9584458Z Complete job name: Frontend — Typecheck, Build & Test
+Frontend — Typecheck, Build & Test	Checkout repository	﻿2026-11-08T07:57:54.0397203Z ##[group]Run actions/checkout@v4
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0397902Z with:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0398308Z   repository: thqhuong/ReqQuality
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0401906Z   token: ***
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0402281Z   ssh-strict: true
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0402663Z   ssh-user: git
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0403036Z   persist-credentials: true
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0403446Z   clean: true
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0403819Z   sparse-checkout-cone-mode: true
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0404247Z   fetch-depth: 1
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0404603Z   fetch-tags: false
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0404966Z   show-progress: true
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0405333Z   lfs: false
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0405677Z   submodules: false
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0406068Z   set-safe-directory: true
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0406481Z   allow-unsafe-pr-checkout: false
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.0407127Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5475434Z Syncing repository: thqhuong/ReqQuality
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5479484Z ##[group]Getting Git version info
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5481500Z Working directory is '/home/runner/work/ReqQuality/ReqQuality'
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5484282Z [command]/usr/bin/git version
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5485504Z git version 2.56.0
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5489628Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5516610Z Temporarily overriding HOME='/home/runner/work/_temp/30f0b504-caa2-4fe1-be56-fc152a10cfd3' before making global git config changes
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5519724Z Adding repository directory to the temporary git global config as a safe directory
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5522888Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ReqQuality/ReqQuality
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5527111Z Deleting the contents of '/home/runner/work/ReqQuality/ReqQuality'
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5529652Z ##[group]Initializing the repository
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5540166Z [command]/usr/bin/git init /home/runner/work/ReqQuality/ReqQuality
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5558563Z hint: Using 'master' as the name for the initial branch. This default branch name
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5561361Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5564128Z hint: to use in all of your new repositories, which will suppress this warning,
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5566096Z hint: call:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5567106Z hint:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5568341Z hint: 	git config --global init.defaultBranch <name>
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5569953Z hint:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5575226Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5577768Z hint: 'development'. The just-created branch can be renamed via this command:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5579628Z hint:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5580622Z hint: 	git branch -m <name>
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5581926Z hint:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5583485Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5586039Z Initialized empty Git repository in /home/runner/work/ReqQuality/ReqQuality/.git/
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5589930Z [command]/usr/bin/git remote add origin https://github.com/thqhuong/ReqQuality
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5602571Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5604341Z ##[group]Disabling automatic garbage collection
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5605916Z [command]/usr/bin/git config --local gc.auto 0
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5609136Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5610851Z ##[group]Setting up auth
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5623066Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5633105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5753992Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.5787869Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.6055399Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.6063075Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.6286081Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.6467235Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.6468731Z ##[group]Fetching the repository
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:54.6480840Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c742e416543953a61f545061b534dc3bb40f99f5:refs/remotes/pull/19/merge
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2843247Z From https://github.com/thqhuong/ReqQuality
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2929196Z  * [new ref]         c742e416543953a61f545061b534dc3bb40f99f5 -> pull/19/merge
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2931825Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2932650Z ##[group]Determining the checkout info
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2933450Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2934154Z [command]/usr/bin/git sparse-checkout disable
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2935605Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2937329Z ##[group]Checking out the ref
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.2938061Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/19/merge
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3271503Z Note: switching to 'refs/remotes/pull/19/merge'.
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3271980Z
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3272301Z You are in 'detached HEAD' state. You can look around, make experimental
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3273068Z changes and commit them, and you can discard any commits you make in this
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3273771Z state without impacting any branches by switching back to a branch.
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3274297Z
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3274653Z If you want to create a new branch to retain commits you create, you may
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3285500Z do so (now or later) by using -c with the switch command. Example:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3286190Z
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3286994Z   git switch -c <new-branch-name>
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3291521Z
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3291982Z Or undo this operation with:
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3292453Z
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3292811Z   git switch -
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3293427Z
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3293961Z Turn off this advice by setting config variable advice.detachedHead to false
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3294599Z
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3295287Z HEAD is now at c742e41 Merge 146656fa0dc5bd4142bbc043e927baff24434497 into 63bdcb6123cffa66419607de133e8ee6575c1641
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3298216Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3334464Z [command]/usr/bin/git log -1 --format=%H
+Frontend — Typecheck, Build & Test	Checkout repository	2026-11-08T07:57:55.3366653Z c742e416543953a61f545061b534dc3bb40f99f5
+Frontend — Typecheck, Build & Test	Setup Node.js 22	﻿2026-11-08T07:57:55.3644875Z ##[group]Run actions/setup-node@v4
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3645270Z with:
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3645577Z   node-version: 22
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3645885Z   cache: npm
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3646249Z   cache-dependency-path: project/frontend/package-lock.json
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3646673Z   always-auth: false
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3647029Z   check-latest: false
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3719473Z   token: ***
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.3720023Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.5022793Z (node:2019) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.5026619Z Found in cache @ /opt/hostedtoolcache/node/22.23.4/x64
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.5027846Z ##[group]Environment details
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.5032124Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.9734701Z node: v22.23.4
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.9734997Z npm: 10.9.9
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.9735213Z yarn: 1.22.22
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.9735830Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:55.9736293Z [command]/opt/hostedtoolcache/node/22.23.4/x64/bin/npm config get cache
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:56.0648092Z /home/runner/.npm
+Frontend — Typecheck, Build & Test	Setup Node.js 22	2026-11-08T07:57:56.3315536Z npm cache is not found
+Frontend — Typecheck, Build & Test	Install dependencies	﻿2026-11-08T07:57:56.3460324Z ##[group]Run npm ci
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:56.3460586Z ^[[36;1mnpm ci^[[0m
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:56.3491981Z shell: /usr/bin/bash -e {0}
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:56.3492209Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:58.0607336Z npm warn deprecated whatwg-encoding@2.0.0: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:58.6633698Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:58.9470096Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:59.3834835Z npm warn deprecated abab@2.0.6: Use your platform's native atob() and btoa() methods instead
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:57:59.4412122Z npm warn deprecated domexception@4.0.0: Use your platform's native DOMException instead
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2121811Z
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2122649Z added 479 packages, and audited 480 packages in 8s
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2123709Z
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2123990Z 62 packages are looking for funding
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2124382Z   run `npm fund` for details
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2365574Z
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2366450Z 11 vulnerabilities (7 low, 1 moderate, 2 high, 1 critical)
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2367338Z
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2367873Z To address issues that do not require attention, run:
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2368795Z   npm audit fix
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2369191Z
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2369953Z To address all issues (including breaking changes), run:
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2370671Z   npm audit fix --force
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2371480Z
+Frontend — Typecheck, Build & Test	Install dependencies	2026-11-08T07:58:04.2371874Z Run `npm audit` for details.
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	﻿2026-11-08T07:58:04.2854828Z ##[group]Run npm run build
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:04.2855097Z ^[[36;1mnpm run build^[[0m
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:04.2874550Z shell: /usr/bin/bash -e {0}
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:04.2874771Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:04.3693476Z
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:04.3698804Z > reqquality-frontend@1.0.0 build
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:04.3699337Z > tsc && vite build
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:04.3699611Z
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:09.1649366Z ^[[36mvite v6.4.3 ^[[32mbuilding for production...^[[36m^[[39m
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:09.6873119Z transforming...
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:12.5614805Z ^[[32m✓^[[39m 1658 modules transformed.
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:12.8932363Z rendering chunks...
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:12.9009897Z computing gzip size...
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:12.9113684Z ^[[2mdist/^[[22m^[[32mindex.html                 ^[[39m^[[1m^[[2m  1.05 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   0.58 kB^[[22m
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:12.9122489Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[35mindex-IzpZib3e.css  ^[[39m^[[1m^[[2m 36.65 kB^[[22m^[[1m^[[22m^[[2m │ gzip:   8.22 kB^[[22m
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:12.9123789Z ^[[2mdist/^[[22m^[[2massets/^[[22m^[[36mindex-mxBQdsil.js   ^[[39m^[[1m^[[2m408.91 kB^[[22m^[[1m^[[22m^[[2m │ gzip: 122.27 kB^[[22m
+Frontend — Typecheck, Build & Test	Typecheck and build SPA	2026-11-08T07:58:12.9124839Z ^[[32m✓ built in 3.72s^[[39m
+Frontend — Typecheck, Build & Test	Run frontend unit tests	﻿2026-11-08T07:58:13.0602968Z ##[group]Run npm test
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:13.0603362Z ^[[36;1mnpm test^[[0m
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:13.0625603Z shell: /usr/bin/bash -e {0}
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:13.0625909Z ##[endgroup]
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:13.3265207Z
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:13.3282506Z > reqquality-frontend@1.0.0 test
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:13.3283097Z > jest --runInBand
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:13.3283273Z
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:21.8506340Z PASS src/test/workspace.test.tsx (7.776 s)
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:24.2910600Z PASS src/test/testing-workspace.test.tsx
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:25.6522447Z PASS src/test/sprint4.test.tsx
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:26.8661343Z PASS src/test/projects.test.tsx
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:27.4337019Z PASS src/test/ui.test.tsx
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.4859901Z PASS src/test/sprint4-membership.test.tsx
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.5868266Z PASS src/test/api.test.ts
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.6711219Z PASS src/test/session.test.tsx
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.6722398Z
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.6730759Z Test Suites: 8 passed, 8 total
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.6731577Z Tests:       140 passed, 140 total
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.6732325Z Snapshots:   0 total
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.6732918Z Time:        15.074 s
+Frontend — Typecheck, Build & Test	Run frontend unit tests	2026-11-08T07:58:28.6733405Z Ran all test suites.
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	﻿2026-11-08T07:58:28.7451985Z Post job cleanup.
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:28.8490251Z (node:2167) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:28.8491679Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:28.8741195Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/ReqQuality/ReqQuality --files-from manifest.txt --use-compress-program zstdmt
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:29.3429993Z (node:2167) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:30.3350730Z Sent 19726336 of 39830226 (49.5%), 18.8 MBs/sec
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:30.9572722Z Sent 39830226 of 39830226 (100.0%), 23.4 MBs/sec
+Frontend — Typecheck, Build & Test	Post Setup Node.js 22	2026-11-08T07:58:31.2347299Z Cache saved with the key: node-cache-Linux-x64-npm-5ac99b16ea6e2e7045faa9f7db85386efb17e6f18b47802d9ce4d5f9776618b1
+Frontend — Typecheck, Build & Test	Post Checkout repository	﻿2026-11-08T07:58:31.2529222Z Post job cleanup.
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3282014Z [command]/usr/bin/git version
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3351565Z git version 2.56.0
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3403160Z Temporarily overriding HOME='/home/runner/work/_temp/cac66ec1-574b-4e4a-bec5-4cc9b4d70a25' before making global git config changes
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3409201Z Adding repository directory to the temporary git global config as a safe directory
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3413583Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ReqQuality/ReqQuality
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3511530Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3586831Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3905479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3944847Z http.https://github.com/.extraheader
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.3968888Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.4071130Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.4364181Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Frontend — Typecheck, Build & Test	Post Checkout repository	2026-11-08T07:58:31.4407504Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Frontend — Typecheck, Build & Test	Complete job	﻿2026-11-08T07:58:31.4759169Z Cleaning up orphan processes
+Frontend — Typecheck, Build & Test	Complete job	2026-11-08T07:58:31.5064893Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

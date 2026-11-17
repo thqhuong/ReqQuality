@@ -1,0 +1,28 @@
+node.exe : warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please
+migrate to a Prisma config file (e.g., `prisma.config.ts`).
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warn The config...ma.config.ts`).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "reqquality_sprint4_20261108_test", schema "public" at "127.0.0.1:55438"
+
+2 migrations found in prisma/migrations
+
+Applying migration `202609220001_core`
+Applying migration `202609220002_integrity`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202609220001_core/
+    └─ migration.sql
+  └─ 202609220002_integrity/
+    └─ migration.sql
+
+All migrations have been successfully applied.

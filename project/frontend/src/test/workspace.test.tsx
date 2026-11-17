@@ -19,7 +19,7 @@ type Request = {
 };
 let state: any;
 let requests: Request[];
-let failure: { path: string; method: string; message: string } | undefined;
+let failure: { path: string; method: string; message: string; status?: number } | undefined;
 const timestamp = "2026-09-23T03:00:00.000Z";
 const page = (data: any[], url: URL) => ({
   items: data,
@@ -379,7 +379,7 @@ beforeEach(() => {
     const csv = typeof value === "string";
     return {
       ok: !failed,
-      status: failed ? 409 : 200,
+      status: failed ? failure?.status || 409 : 200,
       headers: { get: () => (csv ? "text/csv" : "application/json") },
       json: async () => structuredClone(value),
       text: async () => String(value),
@@ -421,6 +421,35 @@ function save(dialog: HTMLElement, label = "Lưu thay đổi") {
 }
 
 describe("Requirement workspace", () => {
+  test.each([400, 403, 409])("a failed assignment clear (%s) retains the edited form", async (status) => {
+    failure = { path: "/projects/p1/requirements/r1", method: "PATCH", message: "Assignment update rejected", status };
+    await open("requirements/r1", "PROJECT_MANAGER");
+    fireEvent.click(await screen.findByRole("button", { name: "Chỉnh sửa" }));
+    const dialog = await screen.findByRole("dialog");
+    const form = within(dialog);
+    await form.findByRole("option", { name: "Developer One" });
+    change(/Người phụ trách/, "", form);
+    change(/Lý do thay đổi/, "Remove assignment", form);
+    save(dialog, "Lưu bản nháp");
+    expect(await form.findByRole("alert")).toHaveTextContent("Assignment update rejected");
+    expect(form.getByLabelText(/Người phụ trách/)).toHaveValue("");
+    expect(form.getByLabelText(/Lý do thay đổi/)).toHaveValue("Remove assignment");
+    expect((await sent("requirements/r1", "PATCH")).body.assignedToId).toBeNull();
+  });
+  test("clearing the developer sends explicit null rather than omitting the assignment", async () => {
+    await open("requirements/r1", "PROJECT_MANAGER");
+    fireEvent.click(await screen.findByRole("button", { name: "Chỉnh sửa" }));
+    const dialog = await screen.findByRole("dialog");
+    const form = within(dialog);
+    await form.findByRole("option", { name: "Developer One" });
+    change(/Người phụ trách/, "", form);
+    change(/Lý do thay đổi/, "Remove assignment", form);
+    save(dialog, "Lưu bản nháp");
+    expect((await sent("requirements/r1", "PATCH")).body).toMatchObject({
+      assignedToId: null, expectedRevision: 4, changeReason: "Remove assignment",
+    });
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
   test("list filters update server queries and retain list context through detail navigation", async () => {
     await open(
       "requirements?search=login&type=USER_STORY&page=2",

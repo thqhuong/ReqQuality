@@ -8,13 +8,18 @@ export class ApiError extends Error {
 }
 
 let accessToken: string | null = sessionStorage.getItem("reqquality.token");
+let sessionVersion = 0;
 export function setToken(token: string | null) {
+  sessionVersion += 1;
   accessToken = token;
   if (token) sessionStorage.setItem("reqquality.token", token);
   else sessionStorage.removeItem("reqquality.token");
 }
 export function hasToken() {
   return Boolean(accessToken);
+}
+export function getSessionVersion() {
+  return sessionVersion;
 }
 declare const __API_BASE_URL__: string;
 const baseUrl = (
@@ -27,6 +32,7 @@ export async function api<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
+  const requestSession = getSessionVersion();
   let response: Response;
   try {
     response = await fetch(`${baseUrl}${path}`, {
@@ -45,7 +51,8 @@ export async function api<T>(
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    if (response.status === 401) {
+    // A late failure from a previous session must not invalidate the current one.
+    if (response.status === 401 && requestSession === getSessionVersion()) {
       setToken(null);
       window.dispatchEvent(new Event("session-expired"));
     }
