@@ -1,5 +1,7 @@
 # API ReqQuality — hợp đồng triển khai
 
+> **Bổ sung 12/11/2026 — issue #5:** Auth, project/member, status code và ma trận quyền nền tảng được đối chiếu riêng tại [FOUNDATION_API.md](FOUNDATION_API.md); bằng chứng ở [biên bản kiểm chứng nền tảng](../sqa/ISSUE_5_FOUNDATION_ACCEPTANCE.md). Ngoại lệ ARCHIVED vẫn chờ quyết định nhóm #3.
+
 > **Đối chiếu mô tả ngày 14/10/2026:** Quy tắc và giới hạn bên dưới dựa trên controller/service hiện có; lần đồng bộ này không chạy API hoặc thay mã. Phân tích nghiệp vụ và điểm chờ nhóm xác nhận ở [User Story v2](../srs/USER_STORIES_DETAILED.md).
 
 Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:projectId`, cần JWT. Ngày giờ ISO 8601; enum UPPER_SNAKE_CASE. Danh sách nhận `page=1&pageSize=25&search=` và trả `{items,total,page,pageSize}`; pageSize tối đa 100. Lỗi dùng HTTP 400/401/403/404/409, `message`. POST tạo không yêu cầu nhập mã; server sinh mã theo project. Gửi `expectedRevision` tại các endpoint có khai báo trường này để tránh ghi đè; không suy rằng mọi mutation đều có cùng kiểm tra revision.

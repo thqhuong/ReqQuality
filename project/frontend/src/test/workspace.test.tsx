@@ -718,7 +718,10 @@ describe("Test planning and immutable executions", () => {
     change(/Kết quả thực tế/, "Authentication fails", form);
     change(/Môi trường/, "Staging Firefox", form);
     change(/Kế hoạch kiểm thử/, "pl1", form);
-    save(dialog, "Ghi nhận kết quả");
+    await act(async () => {
+      save(dialog, "Ghi nhận kết quả");
+      await sent("executions");
+    });
     expect((await sent("executions")).body).toMatchObject({
       testCaseId: "tc1",
       expectedRevision: 3,

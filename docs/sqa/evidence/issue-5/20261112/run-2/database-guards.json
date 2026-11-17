@@ -1,0 +1,20 @@
+[
+  {
+    "name": "missing-test-url",
+    "exitCode": 1,
+    "expectedError": "Set TEST_DATABASE_URL explicitly",
+    "pass": true
+  },
+  {
+    "name": "application-database-name",
+    "exitCode": 1,
+    "expectedError": "Database name must end in _test",
+    "pass": true
+  },
+  {
+    "name": "nonempty-test-database",
+    "exitCode": 1,
+    "expectedError": "Use a fresh empty database",
+    "pass": true
+  }
+]
