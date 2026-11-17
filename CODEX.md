@@ -40,20 +40,23 @@ Hệ thống hoạt động theo mô hình **Architect – Implementer Loop (Mak
 
 ## 4. Ngăn xếp Công nghệ Thực tế (Actual Technology Stack)
 
-Codex **phải tuân thủ nghiêm ngặt** đúng stack công nghệ hiện có của repository, tuyệt đối không suy diễn sang ngôn ngữ/framework khác:
+Codex **phải tuân thủ nghiêm ngặt** đúng stack công nghệ hiện có đã chốt của repository (xem bảng chi tiết tại [TECH_STACK.md](./docs/architecture/TECH_STACK.md)), tuyệt đối không suy diễn sang ngôn ngữ/framework khác hoặc tự ý nâng major:
 
+- **Runtime & Toolchain**:
+  - **Node.js `22.x`** (`.nvmrc`: `22.17.0`; `engines.node: "22.x"`; Docker `node:22-bookworm-slim`), **TypeScript `5.9.3`**, `save-exact=true` trong `.npmrc`, khóa phiên bản chính xác trong `package.json` và `package-lock.json`.
 - **Frontend** (`project/frontend/`):
-  - Framework: **React 19** (`react`/`react-dom`: `^19.0.0` trong `project/frontend/package.json`) + **TypeScript** + **Vite**; đối chiếu package/lockfile khi nâng cấp.
-  - Styling: **Tailwind CSS** + PostCSS.
-  - Testing: **Jest** (Unit/Component) + **Playwright** (End-to-End E2E).
+  - Framework: **React `19.3.0`** + **React Router DOM `7.18.4`** + **TanStack Query `5.103.2`** + **TypeScript `5.9.3`** + **Vite `6.4.3`**.
+  - Styling: **Tailwind CSS `3.4.19`** + **PostCSS `8.5.28`** + **Autoprefixer `10.6.0`**.
+  - Testing: **Jest `29.7.0`** (Unit/Component, `@testing-library/react` `16.3.3`) + **Playwright `1.63.0`** (End-to-End E2E).
 - **Backend** (`project/backend/`):
-  - Framework: **NestJS** (TypeScript).
-  - ORM: **Prisma ORM** (`prisma/schema.prisma` đã định nghĩa sẵn các models & enums).
-  - Authentication: **JWT** + Phân quyền **RBAC** (`ProjectRole: PROJECT_MANAGER, DEVELOPER, TESTER`).
-  - Testing: **Jest** (Unit & E2E).
+  - Framework: **NestJS `11.2.10`** (`@nestjs/swagger` `11.4.8`, `@nestjs/jwt` `11.0.2`, `@nestjs/passport` `11.0.5`, Express `5.2.1`).
+  - ORM: **Prisma ORM `6.19.3`** (`prisma/schema.prisma` đã định nghĩa sẵn các models & enums).
+  - Authentication: **JWT** (`passport-jwt` `4.0.1`, `bcrypt` `6.0.0`) + Phân quyền **RBAC** (`ProjectRole: PROJECT_MANAGER, DEVELOPER, TESTER`).
+  - Testing: **Jest `29.7.0`** (`ts-jest` `29.4.12`, `supertest` `7.2.2`, Unit & Integration).
 - **Database & DevOps** (`project/`):
-  - Database: **PostgreSQL**.
-  - Containerization: `docker-compose.yml` (chạy postgres, backend, frontend).
+  - Database: **PostgreSQL 15** (`postgres:15-alpine`).
+  - Containerization & Hosting: `docker-compose.yml` (postgres, backend, frontend `nginx:1.28-alpine`), Render (`render.yaml`), Vercel (`project/frontend/vercel.json`).
+  - CI: GitHub Actions (`actions/checkout@v4`, `actions/setup-node@v4`, `actions/upload-artifact@v4`); không sử dụng Dependabot.
 
 ---
 

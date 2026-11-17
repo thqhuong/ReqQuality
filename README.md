@@ -55,7 +55,7 @@ flowchart LR
 
 ## Chạy local bằng npm
 
-Cần **Node.js 22**, npm và **PostgreSQL 15**. Chạy các lệnh từ thư mục môn học. Tạo database trống dành riêng cho ReqQuality; không dùng database chứa dữ liệu cần giữ của hệ thống khác.
+Cần **Node.js 22** (`.nvmrc` đặt `22.17.0`, `engines.node: "22.x"`), npm và **PostgreSQL 15**. Chạy các lệnh từ thư mục môn học. Tạo database trống dành riêng cho ReqQuality; không dùng database chứa dữ liệu cần giữ của hệ thống khác. Bảng phiên bản đã chốt xem tại [TECH_STACK.md](docs/architecture/TECH_STACK.md).
 
 Backend, terminal thứ nhất:
 
@@ -171,6 +171,7 @@ Số liệu 22–24/09 trên đây là bằng chứng lịch sử. Kiểm tra tr
 | Tài liệu | Vai trò |
 | --- | --- |
 | [Kế hoạch cải tổ](docs/REQQUALITY_IMPLEMENTATION_PLAN.md) | Quyết định, checklist, phân công |
+| [Chốt phiên bản Tech Stack](docs/architecture/TECH_STACK.md) | Phiên bản runtime, thư viện và container đã khóa |
 | [API đã triển khai](docs/architecture/IMPLEMENTED_API.md) | Endpoint và hợp đồng frontend/backend |
 | [Mô hình hiện hành](docs/architecture/IMPLEMENTATION_MODEL.md) | Domain, versioning, truy vết |
 | [Nghiệm thu và SQA](docs/sqa/IMPLEMENTATION_ACCEPTANCE.md) | Tình huống, số liệu, bằng chứng kiểm thử |
