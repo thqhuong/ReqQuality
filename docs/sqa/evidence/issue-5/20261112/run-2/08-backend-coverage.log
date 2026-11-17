@@ -1,0 +1,13 @@
+PASS test/app.integration.spec.ts (27.328 s)
+PASS test/domain-edge.integration.spec.ts (9.296 s)
+PASS test/project-access.spec.ts
+PASS src/modules/domain/domain.spec.ts
+PASS test/foundation.integration.spec.ts (7.567 s)
+PASS test/export-filter.spec.ts
+
+Test Suites: 6 passed, 6 total
+Tests:       116 passed, 116 total
+Snapshots:   0 total
+Time:        51.372 s
+Ran all test suites.
+Test results written to: ..\..\docs\sqa\evidence\issue-5\20261112\run-2\jest-results.json

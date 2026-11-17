@@ -1,4 +1,6 @@
-# NHẬN XÉT & ĐÁNH GIÁ CỦA GIẢNG VIÊN HƯỚNG DẪN (SPRINT 3)
+# DỰ THẢO NỘI BỘ PHỤC VỤ REVIEW SPRINT 3
+
+> **Đính chính 08/11/2026:** Đây là bản mô phỏng nội bộ, không phải nhận xét/chữ ký hay xác nhận của GVHD. Chưa có nguồn chứng minh ThS. Võ Tuấn Kiệt đã review/nghiệm thu Sprint 3. Các nhận định bên dưới là nội dung dự thảo cũ, không dùng làm bằng chứng tiến độ. Audit 25/10 nằm tại `docs/sqa/AUDIT_20261025.md` trong workspace, chưa xuất bản cùng đợt này; [bàn giao 08/11](./sprints/SPRINT4_HANDOFF_20261108.md) có bằng chứng mới được đóng gói riêng. Báo cáo đã lưu giữ nguyên.
 
 > **Môn học**: Đồ án 1 (SE121) — Học kỳ 1, Năm học 2026–2027  
 > **Đề tài STT 119**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)  
@@ -10,9 +12,9 @@
 
 ---
 
-## 1. Tổng quan Đánh giá từ Giảng viên
+## 1. Nhận định dự thảo chưa được xác nhận
 
-Qua quá trình theo dõi mã nguồn, kiến trúc hệ thống và kiểm tra trực tiếp giao diện ứng dụng **ReqQuality** tại mốc kết thúc Sprint 3, tôi ghi nhận và đánh giá như sau:
+Các nhận định sau được soạn nội bộ để nhóm đối chiếu với mã nguồn và bằng chứng. Không gán việc quan sát hay đánh giá này cho giảng viên.
 
 ### 1.1. Điểm tiến bộ vượt bậc
 1. **Kiến trúc hệ thống chuẩn mực**:
@@ -29,9 +31,9 @@ Qua quá trình theo dõi mã nguồn, kiến trúc hệ thống và kiểm tra 
 
 ---
 
-## 2. Các yêu cầu chuyên môn bắt buộc cho Sprint 4 (26/10/2026 – 08/11/2026)
+## 2. Các nội dung nghiệp vụ dự thảo cần đối chiếu phạm vi chính thức
 
-Để đảm bảo hệ thống bám sát bản chất học thuật của môn **Kỹ thuật Phần mềm** và **Đảm bảo chất lượng phần mềm**, tôi yêu cầu Nhóm 05 tập trung giải quyết triệt để các bài toán cốt lõi sau trong Sprint 4:
+Nội dung dự thảo dưới đây không thay [phạm vi chính thức](../Noi%20Dung.md) hoặc kế hoạch sprint. Requirement/baseline và Test Plan/Test Case thuộc Sprint 4; phát triển Execution/Defect mới giữ Sprint 5, dashboard/thông báo/export giữ Sprint 6.
 
 ### 2.1. Phân hệ Quản lý Yêu cầu (Requirements Management)
 * **Quản lý phiên bản yêu cầu (Requirement Versioning)**:
@@ -60,10 +62,7 @@ Qua quá trình theo dõi mã nguồn, kiến trúc hệ thống và kiểm tra 
 
 - **Hình thức**: Nhóm tuân thủ rất tốt quy định định dạng báo cáo. Tài liệu trình bày gọn gàng trong **đúng 01 trang A4/Letter**, font Times New Roman cỡ 13, tiêu đề 16 in đậm, lề chuẩn 2.54 cm. Không sử dụng các bảng màu trang trí rườm rà.
 - **Nội dung**: Phản ánh trung thực khối lượng công việc thực tế đã hoàn thành trong Sprint 3 (Nền tảng frontend/backend, giao diện quản trị dự án, thành viên, và tái cấu trúc UI/UX). Kế hoạch Sprint 4 rõ ràng, có phân công cụ thể cho từng thành viên (Quốc Hướng, Đức Huy).
-- **Kết luận**: **THÔNG QUA TIẾN ĐỘ SPRINT 3**. Đề nghị nhóm tiếp tục giữ vững tiến độ và chất lượng cho Sprint 4.
+- **Trạng thái**: Chưa có xác nhận GVHD thông qua hoặc nhóm nghiệm thu; trạng thái nộp theo [reports/README.md](../reports/README.md).
 
 ---
-*TP. Hồ Chí Minh, ngày 25 tháng 10 năm 2026*  
-**Giảng viên hướng dẫn**  
-*(Đã ký)*  
-**ThS. Võ Tuấn Kiệt**
+*Dự thảo nội bộ mang mốc Sprint 3 ngày 25/10/2026; đính chính ngày 08/11/2026. Chưa có chữ ký/phê duyệt của GVHD hoặc xác nhận review của hai thành viên.*

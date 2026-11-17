@@ -251,8 +251,22 @@ export class TestsService {
       if (start && end && start > end)
         throw new BadRequestException("Ngày bắt đầu phải trước ngày kết thúc.");
       if (testCaseIds) {
-        const ids = await this.validateCases(tx, projectId, testCaseIds);
-        await tx.testPlanCase.deleteMany({ where: { testPlanId: id } });
+        const historical = await tx.testPlanCase.findMany({
+          where: {
+            testPlanId: id,
+            testCase: { projectId, status: "DEPRECATED" },
+          },
+          select: { testCaseId: true },
+        });
+        const retainedIds = historical.map((entry) => entry.testCaseId);
+        const retained = new Set(retainedIds);
+        const ids = await this.validateCases(
+          tx, projectId, testCaseIds.filter((caseId) => !retained.has(caseId)),
+        );
+        // Historical join rows stay untouched, including for an empty selection.
+        await tx.testPlanCase.deleteMany({
+          where: { testPlanId: id, testCaseId: { notIn: retainedIds } },
+        });
         if (ids.length)
           await tx.testPlanCase.createMany({
             data: ids.map((testCaseId) => ({ testCaseId, testPlanId: id })),
@@ -313,8 +327,22 @@ export class TestsService {
         throw new ConflictException("Ca kiểm thử đã lưu trữ.");
       const { expectedRevision, testPlanIds, testSteps, ...fields } = dto;
       if (testPlanIds) {
-        const plans = await this.validatePlans(tx, projectId, testPlanIds);
-        await tx.testPlanCase.deleteMany({ where: { testCaseId: id } });
+        const historical = await tx.testPlanCase.findMany({
+          where: {
+            testCaseId: id,
+            testPlan: { projectId, status: "ARCHIVED" },
+          },
+          select: { testPlanId: true },
+        });
+        const retainedIds = historical.map((entry) => entry.testPlanId);
+        const retained = new Set(retainedIds);
+        const plans = await this.validatePlans(
+          tx, projectId, testPlanIds.filter((planId) => !retained.has(planId)),
+        );
+        // Historical join rows stay untouched, including for an empty selection.
+        await tx.testPlanCase.deleteMany({
+          where: { testCaseId: id, testPlanId: { notIn: retainedIds } },
+        });
         if (plans.length)
           await tx.testPlanCase.createMany({
             data: plans.map((testPlanId) => ({ testPlanId, testCaseId: id })),

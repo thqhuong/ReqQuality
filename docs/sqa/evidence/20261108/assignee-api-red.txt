@@ -1,0 +1,67 @@
+
+> reqquality-backend@1.0.0 test
+> jest --runInBand test/domain-edge.integration.spec.ts clears assignment explicitly
+
+node.exe : FAIL test/domain-edge.integration.spec.ts (14.087 s)
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL test/domai...c.ts (14.087 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  Domain edge workflows against isolated PostgreSQL projects
+    × clears assignment explicitly while preserving the approved baseline and old snapshots (125 ms)
+    × rejects invalid assignment, stale clears and forbidden edits without partial changes (76 ms)
+    √ applies requirement filters server-side and validates filter enums (166 ms)
+    √ updates plan membership atomically and rejects foreign or stale references (229 ms)
+    √ changes test plan memberships without rewriting old execution snapshots (222 ms)
+    √ filters review queues and validates the selected plan during execution (271 ms)
+    √ exports all filtered requirement records safely instead of only the current page (103 ms)
+    √ filters traceability exports by the approved baseline and shows project-wide metrics (175 ms)
+    √ validates defect sources, rejects invalid transitions and excludes rejected defects from density (253 ms)
+    √ rejects null mutation fields without advancing revisions or destroying relationships (128 ms)
+    √ keeps archived projects readable while rejecting domain mutations (122 ms)
+
+  ● Domain edge workflows against isolated PostgreSQL projects › clears assignment explicitly while preserving the
+approved baseline and old snapshots
+
+    PATCH /projects/560d898c-be8f-4c4f-ad48-7677971d2a7b/requirements/158779e7-1f5d-49c6-8ba5-3eee9ae55573: expected
+200, received 400: {"statusCode":400,"message":["assignedToId must be a UUID"],"path":"/api/v1/projects/560d898c-be8f-4
+c4f-ad48-7677971d2a7b/requirements/158779e7-1f5d-49c6-8ba5-3eee9ae55573"}
+
+      27 |   async function call(actor: string | null, method: string, path: string, body?: object, status = 200) {
+      28 |     const result = await response(actor, method, path, body);
+    > 29 |     if (result.status !== status) throw new Error(`${method.toUpperCase()} ${path}: expected ${status},
+received ${result.status}: ${JSON.stringify(result.body)}`);
+         |                                         ^
+      30 |     return result.body;
+      31 |   }
+      32 |
+
+      at call (test/domain-edge.integration.spec.ts:29:41)
+      at Object.<anonymous> (test/domain-edge.integration.spec.ts:88:11)
+
+  ● Domain edge workflows against isolated PostgreSQL projects › rejects invalid assignment, stale clears and
+forbidden edits without partial changes
+
+    PATCH /projects/c455a769-7fff-4f51-a9e8-bd4d686b1181/requirements/3faed8c8-1fd4-4e9e-bd8f-0199db8173d2: expected
+403, received 400: {"statusCode":400,"message":["assignedToId must be a UUID"],"path":"/api/v1/projects/c455a769-7fff-4
+f51-a9e8-bd4d686b1181/requirements/3faed8c8-1fd4-4e9e-bd8f-0199db8173d2"}
+
+      27 |   async function call(actor: string | null, method: string, path: string, body?: object, status = 200) {
+      28 |     const result = await response(actor, method, path, body);
+    > 29 |     if (result.status !== status) throw new Error(`${method.toUpperCase()} ${path}: expected ${status},
+received ${result.status}: ${JSON.stringify(result.body)}`);
+         |                                         ^
+      30 |     return result.body;
+      31 |   }
+      32 |
+
+      at call (test/domain-edge.integration.spec.ts:29:41)
+      at Object.<anonymous> (test/domain-edge.integration.spec.ts:111:5)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 9 passed, 11 total
+Snapshots:   0 total
+Time:        14.521 s
+Ran all test suites matching /test\\domain-edge.integration.spec.ts|clears assignment explicitly/i.

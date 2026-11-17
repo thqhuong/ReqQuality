@@ -1,5 +1,7 @@
 # API ReqQuality — hợp đồng triển khai
 
+> **Bổ sung 12/11/2026 — issue #5:** Auth, project/member, status code và ma trận quyền nền tảng được đối chiếu riêng tại [FOUNDATION_API.md](FOUNDATION_API.md); bằng chứng ở [biên bản kiểm chứng nền tảng](../sqa/ISSUE_5_FOUNDATION_ACCEPTANCE.md). Ngoại lệ ARCHIVED vẫn chờ quyết định nhóm #3.
+
 > **Đối chiếu mô tả ngày 14/10/2026:** Quy tắc và giới hạn bên dưới dựa trên controller/service hiện có; lần đồng bộ này không chạy API hoặc thay mã. Phân tích nghiệp vụ và điểm chờ nhóm xác nhận ở [User Story v2](../srs/USER_STORIES_DETAILED.md).
 
 Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:projectId`, cần JWT. Ngày giờ ISO 8601; enum UPPER_SNAKE_CASE. Danh sách nhận `page=1&pageSize=25&search=` và trả `{items,total,page,pageSize}`; pageSize tối đa 100. Lỗi dùng HTTP 400/401/403/404/409, `message`. POST tạo không yêu cầu nhập mã; server sinh mã theo project. Gửi `expectedRevision` tại các endpoint có khai báo trường này để tránh ghi đè; không suy rằng mọi mutation đều có cùng kiểm tra revision.
@@ -8,6 +10,7 @@ Base URL `/api/v1`. Tất cả endpoint bên dưới nằm trong `/projects/:pro
 
 - `GET /requirements` (lọc `type,status,priority,assigneeId,search`), `POST /requirements`: body `{title,description,type: FUNCTIONAL|NON_FUNCTIONAL|USER_STORY,priority?:HIGH|MEDIUM|LOW,acceptanceCriteria?:string,storyPoints?:number,assignedToId?:string}`.
 - `GET /requirements/:id`; `PATCH /requirements/:id` cùng các trường nội dung + `expectedRevision`, `changeReason`. Mỗi lần lưu tạo snapshot DRAFT mới.
+- Hợp đồng assignment cập nhật ngày 08/11/2026 (#12/#13): PATCH bỏ trường `assignedToId` để giữ nguyên, gửi UUID của Developer đang hoạt động trong cùng project để gán, gửi `assignedToId: null` để gỡ. GET sau khi gỡ trả `assignedToId: null` và `assignedTo: null`. POST tạo vẫn dùng UUID hoặc bỏ trường, không nhận null. Gỡ assignment tuân thủ quyền/trạng thái/revision và không thay approved baseline hoặc snapshot cũ.
 - `GET /requirements/:id/versions` trả array snapshots.
 - `POST /requirements/:id/submit` và `/approve`: `{expectedRevision}`. Chỉ PM approve; snapshot phải UNDER_REVIEW. Chỉ approval mới đổi baseline và đánh suspect.
 - `POST /requirements/:id/archive`: `{expectedRevision}`.

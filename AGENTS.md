@@ -3,6 +3,8 @@
 > **Tài liệu ngữ cảnh và chỉ dẫn dành cho AI Agents (Context & Agent Instructions)**
 > *Được cập nhật tự động để bất kỳ AI Agent nào khi làm việc trong thư mục này đều nắm bắt chính xác tiến độ, vai trò và yêu cầu kỹ thuật của Đồ án 1.*
 
+> **Cập nhật 08/11/2026:** Hôm nay chốt Sprint 4 (26/10–08/11), hạn báo cáo 23:59 Asia/Saigon. Quốc Hướng đã hoàn thiện phần triển khai và kiểm chứng cục bộ; đọc [bàn giao Sprint 4](./docs/sprints/SPRINT4_HANDOFF_20261108.md) khi tiếp tục #11/#13/#14/#18. Báo cáo `reports/Nhom05_20261108.*` được chuẩn bị, chưa có bằng chứng nộp hoặc review Đức Huy. Sprint 5 bắt đầu 09/11, báo cáo tiếp theo 22/11; bộ prompt hoàn thiện trước 24/11. Các trạng thái có ngày bên dưới là lịch sử.
+
 > **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ `reports/Nhom05_20261011.*` đang lưu; giữ nguyên các bản này. Ngày 14/10 là ngày xác nhận, không phải ngày thực nộp và không xác nhận nghiệm thu kỹ thuật. Phạm vi theo [Noi Dung.md](./Noi%20Dung.md); hình thức theo DOCX submitted lần 1; trạng thái và lịch nộp theo [reports/README.md](./reports/README.md).
 
 ---
@@ -24,6 +26,8 @@
 
 > [!NOTE]
 > Mọi đề xuất phân công công việc từ AI Agent phải chia đều và phối hợp chặt chẽ giữa 2 thành viên: **Quốc Hướng** và **Đức Huy** thuộc **Nhóm 05**.
+>
+> 🤖 **Hệ thống Dual-Agent (Antigravity & OpenAI Codex):** Chi tiết phân nhiệm và quy thức cộng tác giữa Antigravity (Local Implementer) và OpenAI Codex (`gpt-6.1-sol` SQA Auditor) được quy định tại [CODEX.md](./CODEX.md).
 
 ---
 
@@ -149,5 +153,5 @@ d:\Hoc\HK5\SE121 - Đồ án 1/
    - Vào cuối mỗi chu kỳ 2 tuần (Chủ nhật), chủ động hỗ trợ người dùng tổng hợp nhanh các công việc đã hoàn thành, kế hoạch 2 tuần tiếp theo và các khó khăn vào mẫu [`reports/MAU_BAO_CAO_TIEN_DO.md`](./reports/MAU_BAO_CAO_TIEN_DO.md).
    - Nhắc nhở người dùng xuất file **PDF** theo định dạng `Nhom<Số Nhóm>_<YYYYMMDD>.pdf` và upload lên [thư mục Google Drive của GVHD](https://drive.google.com/drive/folders/1bczCzY-9eyE_PovDRjLZi7I5uljXtgx4?usp=sharing).
 5. **Vẽ sơ đồ**: Mọi sơ đồ phân tích yêu cầu, sơ đồ quan hệ, ma trận truy vết phải sử dụng cú pháp **Mermaid.js**.
-6. **Ngôn ngữ**: Tài liệu học thuật, báo cáo, giải thích: **Tiếng Việt**. Code, comment, commit: **Tiếng Anh**.
+6. **Ngôn ngữ**: Tài liệu học thuật, báo cáo, giải thích: **Tiếng Việt**. Code, comment, commit: **Tiếng Anh**. Báo cáo và mô tả tiến độ viết từ góc nhìn nhóm hoặc thành viên phụ trách ("nhóm đã thực hiện", "Quốc Hướng đã hoàn thiện"), không nêu công cụ hỗ trợ làm chủ thể. Giữ đúng số liệu và trạng thái review/nộp; nhật ký prompt ghi riêng theo mục 3.
 7. **Nguồn tóm tắt đề cương**: Trước khi lập kế hoạch, phân tích phạm vi hoặc phân công sprint, đọc [`Noi Dung.md`](./Noi%20Dung.md). File này ghi nhận phạm vi và lịch đã chốt trong đề cương: không có RAG/AI trong Đồ án 1; demo dùng Vercel (frontend), Render (backend) và Supabase (PostgreSQL); lịch thực hiện 07/09/2026 - 26/12/2026.
