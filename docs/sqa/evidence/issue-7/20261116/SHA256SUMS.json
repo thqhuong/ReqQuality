@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-11-16T15:24:23.266Z",
+  "algorithm": "sha256",
+  "files": {
+    "00-audit-after-prod.json": "b12aac59337104726f967f1b70406619db5439beb342a8a2e4a23be24ad7f08b",
+    "00-audit-all-comparison.json": "03357973522a789c480654ada245bff6be846577c2e8e76f85ebd315f6ea5765",
+    "00-audit-before-prod.json": "20b84b7d50155d189217f1f36749735878471d2dc7844cbceb6b4ec82fc2021d",
+    "00-dependency-tree-and-audit-after.txt": "0d02e5b2e007e13376b67aa58a40feed5eea60a10d1061bddd38449290eb1041",
+    "00-lockfile-version-diff.json": "c7646064fc801f64d962148e01609dec740eb044263ab4d13b4edcc37c8eb211",
+    "01-prisma-validate.txt": "5d5e594f08ad511809ae2713d7b532a7f179fff67b4cb4bfc6e56ad742dd4d7e",
+    "02-migrate-deploy.txt": "0447a2d840ef7ec0071be10684c805c7caa809f704bfe05631358026f89e89c2",
+    "03-migrate-status.txt": "8be6dd94f759a91f33cf586e53cb2a1f1a8d908714a872062a22971561c9995b",
+    "04-backend-build.txt": "962474073b0c5e87ef6c32192d79f2927bdb9b4d11a074eb527fe0df230276e8",
+    "05-backend-test-cov.txt": "b2cfd7d3ffbbdfd513dce0e09b1e612d3d98f57a911d170547566b9a43b00e07",
+    "05-test-coverage-summary.json": "6008c4b1e9f875dea3c4da45e817c68129d05b1ea987d61df56c83efcb9066ff",
+    "06-runtime-smoke.json": "8282afb549f64ef1fd2cf22ab93d0275320808adc29b4807724101fe93210acc"
+  }
+}

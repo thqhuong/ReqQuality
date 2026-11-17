@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   Link,
+  useLocation,
   useNavigate,
   useParams,
   useSearchParams,
@@ -78,6 +79,9 @@ function CaseEditor({
   onClose: () => void;
 }) {
   const [testCase] = useState(initialTestCase);
+  const historicalPlans = testCase?.planMemberships?.filter(
+    (membership) => membership.testPlan.status === "ARCHIVED",
+  ) || [];
   const project = useProject();
   const plans = useOptions<Plan>("test-plans");
   const mutation = useAction((v: Values) => {
@@ -156,12 +160,25 @@ function CaseEditor({
               priority: testCase.priority,
               status: testCase.status,
               testPlanIds:
-                testCase.planMemberships?.map((m) => m.testPlanId) || [],
+                testCase.planMemberships
+                  ?.filter((m) => m.testPlan.status !== "ARCHIVED")
+                  .map((m) => m.testPlanId) || [],
             }
           : { priority: "MEDIUM", status: "DRAFT", testPlanIds: [] }
       }
       onSubmit={mutation.mutateAsync}
     >
+      {historicalPlans.length > 0 && (
+        <section>
+          <h3>Kế hoạch đã lưu trữ</h3>
+          <p className="muted text-small">
+            Các liên kết này chỉ đọc và được giữ nguyên cho lịch sử khi lưu.
+          </p>
+          {historicalPlans.map(({ testPlanId, testPlan }) => (
+            <p key={testPlanId}>{testPlan.planCode} · {testPlan.title}</p>
+          ))}
+        </section>
+      )}
       {testCase && (
         <Notice>
           Thay đổi nội dung ca kiểm thử tạo revision mới. Kết quả cũ vẫn được
@@ -179,6 +196,9 @@ function PlanEditor({
   onClose: () => void;
 }) {
   const [plan] = useState(initialPlan);
+  const historicalCases = plan?.testCases?.filter(
+    (membership) => membership.testCase.status === "DEPRECATED",
+  ) || [];
   const project = useProject();
   const cases = useOptions<TestCase>("test-cases");
   const mutation = useAction((v: Values) => {
@@ -235,12 +255,26 @@ function PlanEditor({
               environment: plan.environment || "",
               startDate: plan.startDate?.slice(0, 10) || "",
               endDate: plan.endDate?.slice(0, 10) || "",
-              testCaseIds: plan.testCases?.map((t) => t.testCaseId) || [],
+              testCaseIds: plan.testCases
+                ?.filter((t) => t.testCase.status !== "DEPRECATED")
+                .map((t) => t.testCaseId) || [],
             }
           : { testCaseIds: [] }
       }
       onSubmit={mutation.mutateAsync}
-    />
+    >
+      {historicalCases.length > 0 && (
+        <section>
+          <h3>Ca kiểm thử đã ngừng sử dụng</h3>
+          <p className="muted text-small">
+            Các liên kết này chỉ đọc và được giữ nguyên cho lịch sử khi lưu.
+          </p>
+          {historicalCases.map(({ testCaseId, testCase }) => (
+            <p key={testCaseId}>{testCase.testCode} · {testCase.title}</p>
+          ))}
+        </section>
+      )}
+    </FormDialog>
   );
 }
 export function PlansPage() {
@@ -432,9 +466,30 @@ export function CasesPage() {
   const project = useProject();
   const [creating, setCreating] = useState(false);
   const [params, setParams] = useSearchParams();
-  const result = useResource<TestCase>("test-cases", {
+  const plans = useOptions<Plan>("test-plans");
+  const filters = {
     search: params.get("search") || "",
     status: params.get("status") || "",
+    testPlanId: params.get("testPlanId") || "",
+    priority: params.get("priority") || "",
+    needsReview: params.get("needsReview") || "",
+  };
+  const filtered = Object.values(filters).some(Boolean);
+  const change = (key: string, value: string) =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      value ? next.set(key, value) : next.delete(key);
+      if (key !== "page") next.delete("page");
+      return next;
+    });
+  const clearFilters = () => setParams((prev) => {
+    const next = new URLSearchParams(prev);
+    Object.keys(filters).forEach((key) => next.delete(key));
+    next.delete("page");
+    return next;
+  });
+  const result = useResource<TestCase>("test-cases", {
+    ...filters,
     page: Number(params.get("page") || 1),
   });
   const editable = project.role === "TESTER" && project.status !== "ARCHIVED";
@@ -455,33 +510,50 @@ export function CasesPage() {
       />
       <div className="toolbar">
         <SearchBox
-          value={params.get("search") || ""}
-          onChange={(v) =>
-            setParams((prev) => {
-              prev.set("search", v);
-              prev.delete("page");
-              return prev;
-            })
-          }
+          value={filters.search}
+          onChange={(v) => change("search", v)}
         />
         <Select
           ariaLabel="Trạng thái ca kiểm thử"
-          value={params.get("status") || ""}
+          value={filters.status}
           options={["DRAFT", "READY", "DEPRECATED"]}
-          onChange={(v) =>
-            setParams((prev) => {
-              prev.set("status", v);
-              prev.delete("page");
-              return prev;
-            })
-          }
+          onChange={(v) => change("status", v)}
         />
+        <select
+          aria-label="Lọc kế hoạch kiểm thử"
+          value={filters.testPlanId}
+          onChange={(e) => change("testPlanId", e.target.value)}
+        >
+          <option value="">Mọi kế hoạch kiểm thử</option>
+          {filters.testPlanId && !items(plans.data).some((p) => p.id === filters.testPlanId) && (
+            <option value={filters.testPlanId}>Kế hoạch đã chọn</option>
+          )}
+          {items(plans.data).map((plan) => (
+            <option key={plan.id} value={plan.id}>{plan.planCode} · {plan.title}</option>
+          ))}
+        </select>
+        <Select
+          ariaLabel="Lọc ưu tiên ca kiểm thử"
+          value={filters.priority}
+          options={priorities}
+          onChange={(v) => change("priority", v)}
+          placeholder="Mọi độ ưu tiên"
+        />
+        <Select
+          ariaLabel="Lọc trạng thái rà soát"
+          value={filters.needsReview}
+          options={["true", "false"]}
+          onChange={(v) => change("needsReview", v)}
+          placeholder="Mọi trạng thái rà soát"
+        />
+        {filtered && <Button onClick={clearFilters}>Xóa bộ lọc</Button>}
       </div>
+      <ErrorBox error={plans.error} retry={() => plans.refetch()} />
       <ErrorBox error={result.error} retry={() => result.refetch()} />
       {result.isPending ? (
         <Loading />
       ) : !items(result.data).length ? (
-        <Empty />
+        <Empty title="Không tìm thấy ca kiểm thử" />
       ) : (
         <div className="table-wrap">
           <table>
@@ -498,10 +570,10 @@ export function CasesPage() {
               {items(result.data).map((tc) => (
                 <tr key={tc.id}>
                   <td className="wide-cell">
-                    <Link className="mono" to={tc.id}>
+                    <Link className="mono" to={tc.id} state={{ listQuery: params.toString() }}>
                       {tc.testCode}
                     </Link>
-                    <Link className="entity-title" to={tc.id}>
+                    <Link className="entity-title" to={tc.id} state={{ listQuery: params.toString() }}>
                       {tc.title}
                     </Link>
                   </td>
@@ -537,12 +609,7 @@ export function CasesPage() {
           </table>
           <Pagination
             data={result.data}
-            onPage={(p) =>
-              setParams((prev) => {
-                prev.set("page", String(p));
-                return prev;
-              })
-            }
+            onPage={(p) => change("page", String(p))}
           />
         </div>
       )}
@@ -554,6 +621,7 @@ export function CaseDetail() {
   const { id } = useParams();
   const [params] = useSearchParams();
   const project = useProject();
+  const location = useLocation();
   const navigate = useNavigate();
   const result = useDetail<TestCase>("test-cases", id);
   const reqs = useOptions<Requirement>("requirements");
@@ -583,7 +651,10 @@ export function CaseDetail() {
     links.every((l) => l.status === "VALID");
   return (
     <>
-      <Link className="back-link" to=".." relative="path">
+      <Link
+        className="back-link"
+        to={`/projects/${project.id}/test-cases${location.state?.listQuery ? `?${location.state.listQuery}` : ""}`}
+      >
         <ArrowLeft size={15} />
         Ca kiểm thử
       </Link>

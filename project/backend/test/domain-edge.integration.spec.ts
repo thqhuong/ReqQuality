@@ -79,6 +79,46 @@ integration('Domain edge workflows against isolated PostgreSQL projects', () => 
 
   afterAll(async () => { if (app) await app.close(); });
 
+  it('clears assignment explicitly while preserving the approved baseline and old snapshots', async () => {
+    const base = await project();
+    let req = await requirement(base, { assignedToId: accounts.dev.user.id });
+    const path = `${base}/requirements/${req.id}`;
+    const baseline = req.approvedVersionId;
+    const snapshots = await call('pm', 'get', path + '/versions');
+    req = await call('pm', 'patch', path, { expectedRevision: req.revision, changeReason: 'Clear assignment', assignedToId: null });
+    expect(req.assignedToId).toBeNull();
+    expect(req.assignedTo).toBeNull();
+    expect(req.approvedVersionId).toBe(baseline);
+    expect((await call('pm', 'get', path)).assignedToId).toBeNull();
+    expect(await call('pm', 'get', path + '/versions')).toEqual(expect.arrayContaining(snapshots));
+    expect((await call('pm', 'get', base + '/requirements?assigneeId=' + accounts.dev.user.id)).items).toHaveLength(0);
+    req = await call('pm', 'patch', path, { expectedRevision: req.revision, changeReason: 'Assign developer', assignedToId: accounts.dev.user.id });
+    req = await call('pm', 'patch', path, { expectedRevision: req.revision, changeReason: 'Omitted assignment keeps the developer', title: 'Still assigned' });
+    expect(req.assignedToId).toBe(accounts.dev.user.id);
+    req = await call('dev', 'patch', path, { expectedRevision: req.revision, changeReason: 'Developer clears draft assignment', assignedToId: null });
+    expect(req.assignedToId).toBeNull();
+  });
+
+  it('rejects invalid assignment, stale clears and forbidden edits without partial changes', async () => {
+    const base = await project();
+    const req = await requirement(base, { assignedToId: accounts.dev.user.id }, false);
+    const path = `${base}/requirements/${req.id}`;
+    const edit = { expectedRevision: req.revision, changeReason: 'Invalid assignment' };
+    for (const assignedToId of ['', 'invalid-uuid', accounts.outsider.user.id, accounts.tester.user.id]) {
+      await call('pm', 'patch', path, { ...edit, assignedToId }, 400);
+    }
+    await call('pm', 'patch', path, { ...edit, assignedToId: null, title: null }, 400);
+    await call('tester', 'patch', path, { ...edit, assignedToId: null }, 403);
+    await call('outsider', 'patch', path, { ...edit, assignedToId: null }, 403);
+    await call('pm', 'patch', path, { ...edit, expectedRevision: req.revision + 1, assignedToId: null }, 409);
+    const unchanged = await call('pm', 'get', path);
+    expect(unchanged.assignedToId).toBe(accounts.dev.user.id);
+    expect(unchanged.revision).toBe(req.revision);
+    expect(await call('pm', 'get', path + '/versions')).toHaveLength(1);
+    await call('pm', 'patch', base, { status: 'ARCHIVED' });
+    await call('pm', 'patch', path, { ...edit, assignedToId: null }, 403);
+  });
+
   it('applies requirement filters server-side and validates filter enums', async () => {
     const base = await project();
     const chosen = await requirement(base, { title: 'Searchable filter target', type: 'NON_FUNCTIONAL', priority: 'HIGH', assignedToId: accounts.dev.user.id }, false);

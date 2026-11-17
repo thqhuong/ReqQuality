@@ -1,0 +1,18 @@
+
+> reqquality-frontend@1.0.0 test
+> jest --runInBand src/test/session.test.tsx src/test/api.test.ts
+
+node.exe : PASS src/test/session.test.tsx
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS src/test/session.test.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+PASS src/test/api.test.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        1.995 s, estimated 2 s
+Ran all test suites matching /src\\test\\session.test.tsx|src\\test\\api.test.ts/i.

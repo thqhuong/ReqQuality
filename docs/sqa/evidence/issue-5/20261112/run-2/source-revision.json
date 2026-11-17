@@ -1,0 +1,8 @@
+{
+  "sourceRevision": "2eba4a820cca9b734591a9cdf2515f9a1880ca88",
+  "baseRevision": "63bdcb6123cffa66419607de133e8ee6575c1641",
+  "normalization": "UTF-8 text with LF newlines",
+  "matchedInputs": 63,
+  "mismatches": [],
+  "interpretation": "Backend source/config/test content in the recorded run matches the local source commit; documentation-only follow-up does not replace the runtime results."
+}

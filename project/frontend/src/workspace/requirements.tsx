@@ -40,6 +40,20 @@ import {
   enumOptions,
 } from "./ui";
 
+const snapshotFields = [
+  { key: "title", title: "Tiêu đề" },
+  { key: "description", title: "Mô tả" },
+  { key: "acceptanceCriteria", title: "Tiêu chí chấp nhận" },
+  { key: "type", title: "Loại yêu cầu" },
+  { key: "priority", title: "Ưu tiên" },
+  { key: "storyPoints", title: "Story points" },
+] as const;
+function snapshotValue(version: Version | undefined, key: (typeof snapshotFields)[number]["key"]) {
+  if (key === "type" || key === "priority") return label(version?.[key]);
+  const value = version?.[key];
+  return value === "" ? "—" : value ?? "—";
+}
+
 function RequirementEditor({
   requirement: initialRequirement,
   onClose,
@@ -126,7 +140,7 @@ function RequirementEditor({
         action.mutateAsync({
           ...v,
           storyPoints: Number(v.storyPoints || 0),
-          assignedToId: v.assignedToId || undefined,
+          assignedToId: v.assignedToId || (requirement ? null : undefined),
           ...(requirement ? { expectedRevision: requirement.revision } : {}),
         })
       }
@@ -145,6 +159,21 @@ export function RequirementsPage() {
   const editable = project.role !== "TESTER" && project.status !== "ARCHIVED";
   const [params, setParams] = useSearchParams();
   const [creating, setCreating] = useState(false);
+  const members = useOptions<Member>("members");
+  const filters = {
+    search: params.get("search") || "",
+    type: params.get("type") || "",
+    status: params.get("status") || "",
+    priority: params.get("priority") || "",
+    assigneeId: params.get("assigneeId") || "",
+  };
+  const filtered = Object.values(filters).some(Boolean);
+  const clearFilters = () => setParams((prev) => {
+    const next = new URLSearchParams(prev);
+    Object.keys(filters).forEach((key) => next.delete(key));
+    next.delete("page");
+    return next;
+  });
   const change = (key: string, value: string) =>
     setParams((prev) => {
       const next = new URLSearchParams(prev);
@@ -153,10 +182,8 @@ export function RequirementsPage() {
       return next;
     });
   const result = useResource<Requirement>("requirements", {
+    ...filters,
     page: Number(params.get("page") || 1),
-    search: params.get("search") || "",
-    type: params.get("type") || "",
-    status: params.get("status") || "",
   });
   return (
     <>
@@ -166,14 +193,7 @@ export function RequirementsPage() {
         description="Từ ý tưởng đến baseline. Mọi thay đổi được lưu thành phiên bản."
         actions={
           <>
-            <ExportButton
-              resource="requirements"
-              filters={{
-                search: params.get("search") || "",
-                type: params.get("type") || "",
-                status: params.get("status") || "",
-              }}
-            />
+            <ExportButton resource="requirements" filters={filters} />
             {editable && (
               <Button kind="primary" onClick={() => setCreating(true)}>
                 <Plus size={16} />
@@ -185,24 +205,46 @@ export function RequirementsPage() {
       />
       <div className="toolbar">
         <SearchBox
-          value={params.get("search") || ""}
+          value={filters.search}
           onChange={(v) => change("search", v)}
         />
         <Select
           ariaLabel="Lọc loại yêu cầu"
           options={requirementTypes}
-          value={params.get("type") || ""}
+          value={filters.type}
           onChange={(v) => change("type", v)}
           placeholder="Mọi loại yêu cầu"
         />
         <Select
           ariaLabel="Lọc trạng thái yêu cầu"
           options={requirementStatuses}
-          value={params.get("status") || ""}
+          value={filters.status}
           onChange={(v) => change("status", v)}
           placeholder="Mọi trạng thái"
         />
+        <Select
+          ariaLabel="Lọc ưu tiên yêu cầu"
+          options={priorities}
+          value={filters.priority}
+          onChange={(v) => change("priority", v)}
+          placeholder="Mọi độ ưu tiên"
+        />
+        <select
+          aria-label="Lọc người phụ trách"
+          value={filters.assigneeId}
+          onChange={(e) => change("assigneeId", e.target.value)}
+        >
+          <option value="">Mọi người phụ trách</option>
+          {filters.assigneeId && !items(members.data).some((m) => m.userId === filters.assigneeId) && (
+            <option value={filters.assigneeId}>Người phụ trách đã chọn</option>
+          )}
+          {items(members.data).map((m) => (
+            <option key={m.userId} value={m.userId}>{m.user.fullName}</option>
+          ))}
+        </select>
+        {filtered && <Button onClick={clearFilters}>Xóa bộ lọc</Button>}
       </div>
+      <ErrorBox error={members.error} retry={() => members.refetch()} />
       <ErrorBox error={result.error} retry={() => result.refetch()} />
       {result.isPending ? (
         <Loading />
@@ -488,6 +530,8 @@ export function RequirementDetail() {
                 <div>
                   <strong className="mono">{version.versionNumber}</strong>{" "}
                   <Badge value={version.reviewStatus} />
+                  {version.id === req.currentVersionRecord?.id && <span className="chip">Bản làm việc</span>}
+                  {version.id === req.approvedVersionId && <span className="chip">Baseline hiện hành</span>}
                   <p>{version.changeReason || "Phiên bản đầu tiên"}</p>
                   <span className="cell-sub">
                     {date(version.createdAt)} ·{" "}
@@ -495,11 +539,14 @@ export function RequirementDetail() {
                   </span>
                   <details>
                     <summary>Xem nội dung snapshot</summary>
-                    <p className="prose">{version.title}</p>
-                    <p className="prose">{version.description}</p>
-                    <p className="prose criteria">
-                      {version.acceptanceCriteria}
-                    </p>
+                    {snapshotFields.map(({ key, title }) => (
+                      <section key={key}>
+                        <h3>{title}</h3>
+                        <p className={key === "acceptanceCriteria" ? "prose criteria" : "prose"}>
+                          {snapshotValue(version, key)}
+                        </p>
+                      </section>
+                    ))}
                   </details>
                 </div>
               </div>
@@ -610,9 +657,7 @@ export function RequirementDetail() {
                       </option>
                     ))}
                   </select>
-                  {(
-                    ["title", "description", "acceptanceCriteria"] as const
-                  ).map((key) => (
+                  {snapshotFields.map(({ key, title }) => (
                     <section
                       className={
                         left?.[key] !== right?.[key]
@@ -621,16 +666,8 @@ export function RequirementDetail() {
                       }
                       key={key}
                     >
-                      <h3>
-                        {
-                          {
-                            title: "Tiêu đề",
-                            description: "Mô tả",
-                            acceptanceCriteria: "Tiêu chí chấp nhận",
-                          }[key]
-                        }
-                      </h3>
-                      <p className="prose">{version?.[key] || "—"}</p>
+                      <h3>{title}</h3>
+                      <p className="prose">{snapshotValue(version, key)}</p>
                     </section>
                   ))}
                 </div>
