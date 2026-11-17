@@ -9,9 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- GitHub Actions CI/CD pipeline (`.github/workflows/ci.yml`) for automated backend and frontend validation.
-- Standardized Dev Company repository infrastructure (`pull_request_template.md`, issue templates, Dependabot).
-- `CONTRIBUTING.md` and repository hygiene guides.
+- GitHub Actions CI/CD pipeline (`.github/workflows/ci.yml`) and Docker runtime verification workflow (`.github/workflows/docker-runtime.yml`).
+- Standardized repository templates (`pull_request_template.md`, issue templates), `CONTRIBUTING.md`, `.nvmrc`, and `.npmrc` (`save-exact=true`).
+- Locked tech stack version matrix (`docs/architecture/TECH_STACK.md`).
+
+### Changed
+- Pinned exact `dependencies` and `devDependencies` versions in `project/backend/package.json` and `project/frontend/package.json` (and restricted `engines.node` to `22.x`).
+
+### Removed
+- Removed `.github/dependabot.yml` to prevent unrequested automated major version bump PRs.
 
 ---
 
