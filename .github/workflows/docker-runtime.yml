@@ -44,7 +44,7 @@ jobs:
         run: node project/scripts/verify-docker-runtime.mjs
       - name: Upload runtime evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: docker-runtime-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 7
