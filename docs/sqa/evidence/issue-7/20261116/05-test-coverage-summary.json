@@ -1,0 +1,85 @@
+{
+  "database": "reqquality_issue7_20261116_mwjev31e_test",
+  "nodeVersion": "v24.22.1",
+  "numTotalTestSuites": 5,
+  "numPassedTestSuites": 5,
+  "numFailedTestSuites": 0,
+  "numTotalTests": 100,
+  "numPassedTests": 100,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "suites": [
+    {
+      "name": "test/app.integration.spec.ts",
+      "status": "passed",
+      "assertionCount": 13,
+      "passed": 13,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "test/domain-edge.integration.spec.ts",
+      "status": "passed",
+      "assertionCount": 9,
+      "passed": 9,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "test/project-access.spec.ts",
+      "status": "passed",
+      "assertionCount": 48,
+      "passed": 48,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "src/modules/domain/domain.spec.ts",
+      "status": "passed",
+      "assertionCount": 29,
+      "passed": 29,
+      "failed": 0,
+      "pending": 0
+    },
+    {
+      "name": "test/export-filter.spec.ts",
+      "status": "passed",
+      "assertionCount": 1,
+      "passed": 1,
+      "failed": 0,
+      "pending": 0
+    }
+  ],
+  "coverageTotal": {
+    "lines": {
+      "total": 899,
+      "covered": 882,
+      "skipped": 0,
+      "pct": 98.1
+    },
+    "statements": {
+      "total": 1027,
+      "covered": 1000,
+      "skipped": 0,
+      "pct": 97.37
+    },
+    "functions": {
+      "total": 229,
+      "covered": 225,
+      "skipped": 0,
+      "pct": 98.25
+    },
+    "branches": {
+      "total": 404,
+      "covered": 365,
+      "skipped": 0,
+      "pct": 90.34
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

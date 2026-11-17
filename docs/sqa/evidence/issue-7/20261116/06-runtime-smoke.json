@@ -1,0 +1,35 @@
+{
+  "verifiedAt": "2026-11-16T15:22:15.233Z",
+  "database": "reqquality_issue7_20261116_mwjev31e_test",
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "swaggerJson": {
+    "status": 200,
+    "openapi": "3.0.0",
+    "title": "ReqQuality API",
+    "pathCount": 39
+  },
+  "swaggerUiStatus": 200,
+  "unauthenticatedProjectsQuery": {
+    "status": 401,
+    "body": {
+      "statusCode": 401,
+      "message": "Vui lòng đăng nhập.",
+      "path": "/api/v1/projects"
+    }
+  },
+  "invalidLoginPayload": {
+    "status": 400,
+    "body": {
+      "statusCode": 400,
+      "message": [
+        "email must be an email"
+      ],
+      "path": "/api/v1/auth/login"
+    }
+  }
+}

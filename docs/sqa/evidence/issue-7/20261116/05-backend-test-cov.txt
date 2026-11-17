@@ -1,0 +1,17 @@
+
+> reqquality-backend@1.0.0 test:cov
+> jest --runInBand --coverage --json --outputFile C:\Users\Admin\source\repos\ReqQuality\.worktrees\issue-7\.jest-after.json
+
+
+PASS test/app.integration.spec.ts (23.154 s)
+PASS test/domain-edge.integration.spec.ts (8.305 s)
+PASS test/project-access.spec.ts
+PASS src/modules/domain/domain.spec.ts
+PASS test/export-filter.spec.ts
+
+Test Suites: 5 passed, 5 total
+Tests:       100 passed, 100 total
+Snapshots:   0 total
+Time:        36.684 s
+Ran all test suites.
+Test results written to: ..\..\.jest-after.json

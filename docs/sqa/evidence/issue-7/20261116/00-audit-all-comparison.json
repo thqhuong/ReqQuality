@@ -1,0 +1,716 @@
+{
+  "baseRevision": "63bdcb6123cffa66419607de133e8ee6575c1641",
+  "checkedAt": "2026-11-16T22:18:03+07:00",
+  "before": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 8,
+        "moderate": 8,
+        "high": 2,
+        "critical": 1,
+        "total": 19
+      },
+      "dependencies": {
+        "prod": 182,
+        "dev": 473,
+        "optional": 3,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 654
+      }
+    },
+    "vulnerabilities": {
+      "@jest/core": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/@jest/core"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "jest-config"
+        ]
+      },
+      "@nestjs/cli": {
+        "severity": "moderate",
+        "isDirect": true,
+        "range": ">=7.3.0-next.1",
+        "nodes": [
+          "node_modules/@nestjs/cli"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "fork-ts-checker-webpack-plugin",
+          "glob"
+        ]
+      },
+      "@nestjs/platform-express": {
+        "severity": "moderate",
+        "isDirect": true,
+        "range": "11.1.28 - 11.2.5 || 12.0.0-alpha.0 - 12.0.2",
+        "nodes": [
+          "node_modules/@nestjs/platform-express"
+        ],
+        "fixAvailable": true,
+        "via": [
+          "multer"
+        ]
+      },
+      "@nestjs/swagger": {
+        "severity": "moderate",
+        "isDirect": true,
+        "range": "11.4.6 - 11.4.7 || 12.0.0-alpha.0 - 12.0.0",
+        "nodes": [
+          "node_modules/@nestjs/swagger"
+        ],
+        "fixAvailable": true,
+        "via": [
+          "js-yaml"
+        ]
+      },
+      "body-parser": {
+        "severity": "high",
+        "isDirect": false,
+        "range": "2.0.0 - 2.3.0",
+        "nodes": [
+          "node_modules/body-parser"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1243074,
+            "name": "body-parser",
+            "severity": "high",
+            "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+            "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+            "range": ">=2.0.0 <2.4.0"
+          }
+        ]
+      },
+      "create-jest": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=29.7.0",
+        "nodes": [
+          "node_modules/create-jest"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "jest-config"
+        ]
+      },
+      "deepmerge": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=4.2.0",
+        "nodes": [
+          "node_modules/deepmerge"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          {
+            "source": 1243505,
+            "name": "deepmerge",
+            "severity": "low",
+            "title": "deepmerge mergeObject() allows prototype poisoning of returned objects",
+            "url": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
+            "range": ">=4.2.0 <=4.3.1"
+          }
+        ]
+      },
+      "fast-uri": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "3.0.0 - 3.1.8",
+        "nodes": [
+          "node_modules/fast-uri"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1243098,
+            "name": "fast-uri",
+            "severity": "moderate",
+            "title": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding",
+            "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg",
+            "range": ">=3.0.0 <3.1.9"
+          },
+          {
+            "source": 1243101,
+            "name": "fast-uri",
+            "severity": "low",
+            "title": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
+            "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h",
+            "range": ">=3.0.0 <3.1.9"
+          },
+          {
+            "source": 1243104,
+            "name": "fast-uri",
+            "severity": "moderate",
+            "title": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization",
+            "url": "https://github.com/advisories/GHSA-wjr9-j795-jxcr",
+            "range": ">=3.1.3 <3.1.9"
+          },
+          {
+            "source": 1243107,
+            "name": "fast-uri",
+            "severity": "low",
+            "title": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references",
+            "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp",
+            "range": ">=3.0.0 <3.1.9"
+          }
+        ]
+      },
+      "fork-ts-checker-webpack-plugin": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=5.0.0-alpha.1",
+        "nodes": [
+          "node_modules/fork-ts-checker-webpack-plugin"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "deepmerge"
+        ]
+      },
+      "glob": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "9.0.0 - 14.0.1",
+        "nodes": [
+          "node_modules/glob"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          {
+            "source": 1244013,
+            "name": "glob",
+            "severity": "moderate",
+            "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+            "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+            "range": ">=9.0.0 <=14.0.1"
+          },
+          "minimatch"
+        ]
+      },
+      "handlebars": {
+        "severity": "critical",
+        "isDirect": false,
+        "range": "3.0.0 - 4.7.9",
+        "nodes": [
+          "node_modules/handlebars"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1241676,
+            "name": "handlebars",
+            "severity": "moderate",
+            "title": "Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates",
+            "url": "https://github.com/advisories/GHSA-xw65-4hp5-5hc7",
+            "range": ">=4.0.0 <=4.7.9"
+          },
+          {
+            "source": 1241677,
+            "name": "handlebars",
+            "severity": "critical",
+            "title": "Handlebars: JavaScript Injection via AST Type Confusion in compile (bypass of CVE-2026-33937)",
+            "url": "https://github.com/advisories/GHSA-8r5x-fm3f-whwj",
+            "range": ">=4.0.0 <=4.7.9"
+          },
+          {
+            "source": 1242173,
+            "name": "handlebars",
+            "severity": "critical",
+            "title": "Handlebars: JavaScript Injection via Own Property Check Bypass",
+            "url": "https://github.com/advisories/GHSA-p8wg-vrv2-v86f",
+            "range": ">=3.0.0 <=4.7.9"
+          }
+        ]
+      },
+      "jest": {
+        "severity": "low",
+        "isDirect": true,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/jest"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "@jest/core",
+          "jest-cli"
+        ]
+      },
+      "jest-cli": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/jest-cli"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "@jest/core",
+          "create-jest",
+          "jest-config"
+        ]
+      },
+      "jest-config": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/jest-config"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "deepmerge"
+        ]
+      },
+      "js-yaml": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "5.0.0 - 5.4.0",
+        "nodes": [
+          "node_modules/js-yaml"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1239991,
+            "name": "js-yaml",
+            "severity": "moderate",
+            "title": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+            "url": "https://github.com/advisories/GHSA-r3ph-w7gj-g6xm",
+            "range": ">=5.0.0 <=5.4.0"
+          }
+        ]
+      },
+      "minimatch": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "7.0.0 - 11.0.0",
+        "nodes": [
+          "node_modules/glob/node_modules/minimatch"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          {
+            "source": 1244623,
+            "name": "minimatch",
+            "severity": "moderate",
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "range": ">=7.0.0 <11.0.1"
+          }
+        ]
+      },
+      "multer": {
+        "severity": "high",
+        "isDirect": false,
+        "range": "2.0.0 - 2.4.0",
+        "nodes": [
+          "node_modules/multer"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1239935,
+            "name": "multer",
+            "severity": "moderate",
+            "title": "multer vulnerable to Denial of Service via orphaned disk writes on aborted uploads",
+            "url": "https://github.com/advisories/GHSA-3pph-fpjx-jg34",
+            "range": ">=2.2.0 <2.4.0"
+          },
+          {
+            "source": 1243083,
+            "name": "multer",
+            "severity": "high",
+            "title": "multer vulnerable to Denial of Service via a pending asynchronous fileFilter after request teardown",
+            "url": "https://github.com/advisories/GHSA-q7qp-rjg7-q26m",
+            "range": ">=2.0.0 <2.5.0"
+          }
+        ]
+      },
+      "qs": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "6.7.0 - 6.16.0",
+        "nodes": [
+          "node_modules/qs"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1243687,
+            "name": "qs",
+            "severity": "moderate",
+            "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+            "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+            "range": ">=6.7.0 <=6.16.0"
+          }
+        ]
+      },
+      "ts-jest": {
+        "severity": "low",
+        "isDirect": true,
+        "range": ">=25.10.0-alpha.1",
+        "nodes": [
+          "node_modules/ts-jest"
+        ],
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "25.5.1",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "jest"
+        ]
+      }
+    }
+  },
+  "after": {
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 8,
+        "moderate": 4,
+        "high": 0,
+        "critical": 1,
+        "total": 13
+      },
+      "dependencies": {
+        "prod": 176,
+        "dev": 478,
+        "optional": 3,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 653
+      }
+    },
+    "vulnerabilities": {
+      "@jest/core": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/@jest/core"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "jest-config"
+        ]
+      },
+      "@nestjs/cli": {
+        "severity": "moderate",
+        "isDirect": true,
+        "range": ">=7.3.0-next.1",
+        "nodes": [
+          "node_modules/@nestjs/cli"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "fork-ts-checker-webpack-plugin",
+          "glob"
+        ]
+      },
+      "create-jest": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=29.7.0",
+        "nodes": [
+          "node_modules/create-jest"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "jest-config"
+        ]
+      },
+      "deepmerge": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=4.2.0",
+        "nodes": [
+          "node_modules/deepmerge"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          {
+            "source": 1243505,
+            "name": "deepmerge",
+            "severity": "low",
+            "title": "deepmerge mergeObject() allows prototype poisoning of returned objects",
+            "url": "https://github.com/advisories/GHSA-gcqx-w48m-w2h4",
+            "range": ">=4.2.0 <=4.3.1"
+          }
+        ]
+      },
+      "fast-uri": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "3.0.0 - 3.1.8",
+        "nodes": [
+          "node_modules/fast-uri"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1243098,
+            "name": "fast-uri",
+            "severity": "moderate",
+            "title": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding",
+            "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg",
+            "range": ">=3.0.0 <3.1.9"
+          },
+          {
+            "source": 1243101,
+            "name": "fast-uri",
+            "severity": "low",
+            "title": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
+            "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h",
+            "range": ">=3.0.0 <3.1.9"
+          },
+          {
+            "source": 1243104,
+            "name": "fast-uri",
+            "severity": "moderate",
+            "title": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization",
+            "url": "https://github.com/advisories/GHSA-wjr9-j795-jxcr",
+            "range": ">=3.1.3 <3.1.9"
+          },
+          {
+            "source": 1243107,
+            "name": "fast-uri",
+            "severity": "low",
+            "title": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references",
+            "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp",
+            "range": ">=3.0.0 <3.1.9"
+          }
+        ]
+      },
+      "fork-ts-checker-webpack-plugin": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=5.0.0-alpha.1",
+        "nodes": [
+          "node_modules/fork-ts-checker-webpack-plugin"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "deepmerge"
+        ]
+      },
+      "glob": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "9.0.0 - 14.0.1",
+        "nodes": [
+          "node_modules/glob"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          {
+            "source": 1244013,
+            "name": "glob",
+            "severity": "moderate",
+            "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+            "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+            "range": ">=9.0.0 <=14.0.1"
+          },
+          "minimatch"
+        ]
+      },
+      "handlebars": {
+        "severity": "critical",
+        "isDirect": false,
+        "range": "3.0.0 - 4.7.9",
+        "nodes": [
+          "node_modules/handlebars"
+        ],
+        "fixAvailable": true,
+        "via": [
+          {
+            "source": 1241676,
+            "name": "handlebars",
+            "severity": "moderate",
+            "title": "Handlebars: JavaScript Injection via Unsafe Inline Embedding of Precompiled Templates",
+            "url": "https://github.com/advisories/GHSA-xw65-4hp5-5hc7",
+            "range": ">=4.0.0 <=4.7.9"
+          },
+          {
+            "source": 1241677,
+            "name": "handlebars",
+            "severity": "critical",
+            "title": "Handlebars: JavaScript Injection via AST Type Confusion in compile (bypass of CVE-2026-33937)",
+            "url": "https://github.com/advisories/GHSA-8r5x-fm3f-whwj",
+            "range": ">=4.0.0 <=4.7.9"
+          },
+          {
+            "source": 1242173,
+            "name": "handlebars",
+            "severity": "critical",
+            "title": "Handlebars: JavaScript Injection via Own Property Check Bypass",
+            "url": "https://github.com/advisories/GHSA-p8wg-vrv2-v86f",
+            "range": ">=3.0.0 <=4.7.9"
+          }
+        ]
+      },
+      "jest": {
+        "severity": "low",
+        "isDirect": true,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/jest"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "@jest/core",
+          "jest-cli"
+        ]
+      },
+      "jest-cli": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/jest-cli"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "@jest/core",
+          "create-jest",
+          "jest-config"
+        ]
+      },
+      "jest-config": {
+        "severity": "low",
+        "isDirect": false,
+        "range": ">=25.2.0-alpha.86",
+        "nodes": [
+          "node_modules/jest-config"
+        ],
+        "fixAvailable": {
+          "name": "jest",
+          "version": "25.1.0",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "deepmerge"
+        ]
+      },
+      "minimatch": {
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "7.0.0 - 11.0.0",
+        "nodes": [
+          "node_modules/glob/node_modules/minimatch"
+        ],
+        "fixAvailable": {
+          "name": "@nestjs/cli",
+          "version": "12.0.13",
+          "isSemVerMajor": true
+        },
+        "via": [
+          {
+            "source": 1244623,
+            "name": "minimatch",
+            "severity": "moderate",
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "range": ">=7.0.0 <11.0.1"
+          }
+        ]
+      },
+      "ts-jest": {
+        "severity": "low",
+        "isDirect": true,
+        "range": ">=25.10.0-alpha.1",
+        "nodes": [
+          "node_modules/ts-jest"
+        ],
+        "fixAvailable": {
+          "name": "ts-jest",
+          "version": "25.5.1",
+          "isSemVerMajor": true
+        },
+        "via": [
+          "jest"
+        ]
+      }
+    }
+  }
+}
