@@ -1,0 +1,4 @@
+$ docker compose --project-name reqquality-verify-1794453568433-88993f01 --env-file /home/runner/work/ReqQuality/ReqQuality/.local/docker-runtime/reqquality-verify-1794453568433-88993f01/compose.env --file /home/runner/work/ReqQuality/ReqQuality/project/docker-compose.yml ps --quiet postgres
+5790e0cb462e14abbc0e88f7e78fed5116db49c2e56efa2c492bc9d77877aef6
+
+exit=0

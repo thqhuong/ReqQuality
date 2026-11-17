@@ -1,7 +1,11 @@
 # SE121 - Đồ án 1 (Capstone Project 1)
 
-> **Tài liệu ngữ cảnh và chỉ dẫn dành cho AI Agents (Context & Agent Instructions)**  
+> **Tài liệu ngữ cảnh và chỉ dẫn dành cho AI Agents (Context & Agent Instructions)**
 > *Được cập nhật tự động để bất kỳ AI Agent nào khi làm việc trong thư mục này đều nắm bắt chính xác tiến độ, vai trò và yêu cầu kỹ thuật của Đồ án 1.*
+
+> **Cập nhật 08/11/2026:** Hôm nay chốt Sprint 4 (26/10–08/11), hạn báo cáo 23:59 Asia/Saigon. Quốc Hướng đã hoàn thiện phần triển khai và kiểm chứng cục bộ; đọc [bàn giao Sprint 4](./docs/sprints/SPRINT4_HANDOFF_20261108.md) khi tiếp tục #11/#13/#14/#18. Báo cáo `reports/Nhom05_20261108.*` được chuẩn bị, chưa có bằng chứng nộp hoặc review Đức Huy. Sprint 5 bắt đầu 09/11, báo cáo tiếp theo 22/11; bộ prompt hoàn thiện trước 24/11. Các trạng thái có ngày bên dưới là lịch sử.
+
+> **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ `reports/Nhom05_20261011.*` đang lưu; giữ nguyên các bản này. Ngày 14/10 là ngày xác nhận, không phải ngày thực nộp và không xác nhận nghiệm thu kỹ thuật. Phạm vi theo [Noi Dung.md](./Noi%20Dung.md); hình thức theo DOCX submitted lần 1; trạng thái và lịch nộp theo [reports/README.md](./reports/README.md).
 
 ---
 
@@ -22,6 +26,8 @@
 
 > [!NOTE]
 > Mọi đề xuất phân công công việc từ AI Agent phải chia đều và phối hợp chặt chẽ giữa 2 thành viên: **Quốc Hướng** và **Đức Huy** thuộc **Nhóm 05**.
+>
+> 🤖 **Hệ thống Dual-Agent (Antigravity & OpenAI Codex):** Chi tiết phân nhiệm và quy thức cộng tác giữa Antigravity (Local Implementer) và OpenAI Codex (`gpt-6.1-sol` SQA Auditor) được quy định tại [CODEX.md](./CODEX.md).
 
 ---
 
@@ -29,7 +35,7 @@
 
 ### 2.1. Mốc tiền dự án
 
-Các mốc dưới đây là lịch sử chuẩn bị trước khi thời gian thực hiện chính thức bắt đầu; chúng không thuộc sprint.
+Các mốc dưới đây ghi lịch sử chuẩn bị và thiết lập ngữ cảnh; không tự dùng chúng làm bằng chứng hoàn thành hoặc nghiệm thu công việc của sprint.
 
 | Ngày | Mốc | Trạng thái |
 | :---: | :--- | :---: |
@@ -42,21 +48,25 @@ Các mốc dưới đây là lịch sử chuẩn bị trước khi thời gian t
 > [!IMPORTANT]
 > **Nguồn chính thức:** [`charter/De Cuong DA1 - Nhom05.docx`](./charter/De%20Cuong%20DA1%20-%20Nhom05.docx). Thời gian thực hiện là **07/09/2026 - 26/12/2026**, gồm 8 sprint. Ngày 29/12/2026 không thuộc kế hoạch chính thức.
 
-> **Trạng thái tại 15/09/2026:** Nhóm đang trong **Sprint 1 (07/09 - 20/09)**.
+> **Hiệu chỉnh timeline ngày 27/09/2026:** Báo cáo ngày 27/09 là báo cáo tiến độ **lần 1**, tương ứng Sprint 1. Trong Sprint 1, nhóm mới thực hiện tìm hiểu và định hướng, chưa ghi nhận các đầu ra phân tích - thiết kế hoặc triển khai là đã hoàn thành. Sprint 2 bắt đầu ngày 28/09/2026.
+
+> **Chuẩn báo cáo hiện hành:** Người dùng xác nhận bản thực tế đã nộp lần 1 ngày 10/10. Dùng [DOCX nguồn đã nộp](./reports/submitted%20%28important%29/my_version_27-9.docx) để kế thừa hình thức; chỉ thay nội dung cho từng kỳ. Xem [chuẩn định dạng](./reports/REPORT_FORMAT_STANDARD.md) và [trạng thái báo cáo](./reports/README.md). Các bản `Nhom05_20260927` cũ nằm trong `reports/archive/pre-publication-20261011/` và không thay bản đã nộp.
+
+> **Mốc lịch:** Sprint 1 diễn ra từ **14/09 - 27/09/2026** và tập trung vào tìm hiểu đề tài. Khoảng 07/09 - 13/09 được xem là giai đoạn chuẩn bị, hoàn thiện và xin duyệt đề cương. Ngày 14/10 đang thuộc lịch Sprint 3 (**12/10 - 25/10**); báo cáo kế tiếp ngày **25/10**. Vị trí trong lịch không tự xác nhận công việc đã hoàn thành.
 
 | Sprint | Thời gian | Trần Hữu Quốc Hướng | Nguyễn Lê Đức Huy |
 | :---: | :---: | :--- | :--- |
-| **1** | **07/09 - 20/09** | Nghiên cứu Requirements Engineering; xác định bài toán, mục tiêu, phạm vi; soạn đề cương và backlog sơ bộ. | Nghiên cứu SQA, ISO/IEC 25010, Test Plan/Test Case/Defect; đề xuất tiêu chí chất lượng. |
-| **2** | **21/09 - 04/10** | Xây dựng User Story, Use Case và domain model cho Project, Requirement, Version. | Xây dựng ERD, luồng Test Plan/Test Case/Test Execution/Defect; rà soát truy vết. |
-| **3** | **05/10 - 18/10** | Thiết kế frontend, quản lý project/thành viên/backlog; giao diện Project Manager. | Thiết kế backend/database, JWT/RBAC và API nền tảng cho project/thành viên. |
-| **4** | **19/10 - 01/11** | Phát triển FR/NFR, User Story, Requirement Versioning và liên kết Requirement - Test Case. | Phát triển Test Plan/Test Case; chuẩn bị dữ liệu, kịch bản và quy tắc kiểm thử. |
-| **5** | **02/11 - 15/11** | Phát triển Test Plan, Test Case và Test Execution; rà soát liên kết Requirement - Test Case. | Phát triển Defect/Bug Tracking và liên kết Test Case - Bug; chuẩn bị dữ liệu kiểm thử. |
-| **6** | **16/11 - 29/11** | Hoàn thành tích hợp luồng lõi trước **21/11**; dashboard, thông báo, export báo cáo và bộ prompt trước **24/11**. | Kiểm thử tích hợp luồng lõi, tổng hợp chỉ số chất lượng và chuẩn bị bản thảo báo cáo. |
-| **7** | **30/11 - 13/12** | Hoàn thiện bản thảo báo cáo trước **01/12**; triển khai demo, chuẩn bị slide và video trước **08/12**. | Kiểm thử tích hợp, xử lý lỗi và chuẩn bị kịch bản UAT/demo. |
-| **8** | **14/12 - 26/12** | Tự rà soát phạm vi/traceability, hoàn thiện báo cáo cuối kỳ và dùng thời gian dự phòng. | Kiểm thử hệ thống cuối, xử lý defect còn lại và đối chiếu checklist nghiệm thu. |
+| **1** | **14/09 - 27/09** | Nghiên cứu Requirements Engineering; xác định bài toán, mục tiêu, phạm vi; soạn đề cương và backlog sơ bộ. | Nghiên cứu SQA, ISO/IEC 25010, Test Plan/Test Case/Defect; đề xuất tiêu chí chất lượng. |
+| **2** | **28/09 - 11/10** | Xây dựng User Story, Use Case và domain model cho Project, Requirement, Version. | Xây dựng ERD, luồng Test Plan/Test Case/Test Execution/Defect; rà soát truy vết. |
+| **3** | **12/10 - 25/10** | Thiết kế frontend, quản lý project/thành viên/backlog; giao diện Project Manager. | Thiết kế backend/database, JWT/RBAC và API nền tảng cho project/thành viên. |
+| **4** | **26/10 - 08/11** | Phát triển FR/NFR, User Story, Requirement Versioning và liên kết Requirement - Test Case. | Phát triển Test Plan/Test Case; chuẩn bị dữ liệu, kịch bản và quy tắc kiểm thử. |
+| **5** | **09/11 - 22/11** | Phát triển Test Plan, Test Case và Test Execution; rà soát liên kết Requirement - Test Case. | Phát triển Defect/Bug Tracking và liên kết Test Case - Bug; chuẩn bị dữ liệu kiểm thử. |
+| **6** | **23/11 - 06/12** | Hoàn thiện tích hợp luồng lõi, bộ prompt trước **24/11**, dashboard, thông báo, export và bản thảo trước **01/12**. | Kiểm thử tích hợp, tổng hợp chỉ số chất lượng và chuẩn bị nội dung báo cáo. |
+| **7** | **07/12 - 20/12** | Triển khai demo trước **08/12**; hoàn thiện slide, video và tài liệu hướng dẫn. | UAT, xử lý lỗi và chuẩn bị kịch bản demo/dự phòng local. |
+| **8** | **21/12 - 26/12** | Tự rà soát phạm vi/traceability, hoàn thiện báo cáo cuối kỳ và đóng gói sản phẩm. | Kiểm thử hệ thống cuối, xử lý defect còn lại và đối chiếu checklist nghiệm thu. |
 
 > [!NOTE]
-> Mốc tự rà soát, UAT và buffer nằm trong Sprint 8; hoàn tất công việc vào ngày **26/12/2026**. Mỗi sprint kết thúc bằng việc tổng hợp tiến độ theo quy định báo cáo hai tuần một lần.
+> Sprint 8 là sprint ngắn dành cho nghiệm thu cuối và dự phòng, kết thúc cùng mốc học phần ngày **26/12/2026**. Mỗi sprint kết thúc bằng việc tổng hợp tiến độ theo quy định báo cáo định kỳ.
 
 ---
 
@@ -64,46 +74,43 @@ Các mốc dưới đây là lịch sử chuẩn bị trước khi thời gian t
 
 Theo thông báo và quy định làm việc chính thức từ **ThS. Võ Tuấn Kiệt**:
 
-- **Tần suất & Thời hạn**: Cứ mỗi **2 tuần**, vào **cuối ngày Chủ nhật**, nhóm phải gửi báo cáo tiến độ cho thầy.
-- **Nội dung báo cáo** (ngắn gọn, súc tích theo mẫu [`reports/MAU_BAO_CAO_TIEN_DO.md`](./reports/MAU_BAO_CAO_TIEN_DO.md)):
-  1. *Những gì đã làm trong 2 tuần qua*: Tóm tắt tiến độ, tài liệu, tính năng, kiến trúc đã hoàn thành.
+- **Tần suất & Thời hạn**: Cứ mỗi **hai tuần**, vào **cuối ngày Chủ nhật**, các nhóm gửi báo cáo cho thầy theo mẫu đính kèm. Riêng hạn cuối **26/12/2026 (Thứ Bảy)** đã được người dùng xác nhận ngày 14/10; giữ mốc này cho Sprint 8.
+- **Nội dung báo cáo** (ngắn gọn, súc tích theo mẫu [`reports/MAU_BAO_CAO_TIEN_DO.md`](./reports/MAU_BAO_CAO_TIEN_DO.md) và hướng dẫn tại [`reports/README.md`](./reports/README.md)):
+  1. *Những gì đã làm trong 2 tuần qua*: Tổng kết ngắn gọn tiến độ, tài liệu, tính năng, kiến trúc đã hoàn thành.
   2. *Dự định làm trong 2 tuần kế tiếp*: Các mục tiêu cụ thể sẽ triển khai.
-  3. *Khó khăn, vướng mắc (nếu có)*: Nêu rõ để GVHD kịp thời định hướng và tháo gỡ.
+  3. *Khó khăn, vướng mắc (nếu có)*: Báo cáo luôn để GVHD kịp thời định hướng và tháo gỡ.
 - **Định dạng & Quy ước đặt tên file bắt buộc**:
-  - Chuyển file báo cáo sang định dạng **PDF**.
-  - Tên file chuẩn của nhóm: `Nhom05_<Ngày Báo Cáo>.pdf` (Định dạng ngày `YYYYMMDD`).  
-    *Ví dụ: Báo cáo nộp vào ngày 13/09/2026 sẽ đặt tên là `Nhom05_20260913.pdf`*.
+  - File báo cáo chuyển thành định dạng **PDF**.
+  - Đặt tên theo format chuẩn: `Nhom<Số Nhóm>_<Ngày Báo Cáo>.pdf` (Ví dụ báo cáo của nhóm 2 vào ngày 13/09/2026 sẽ đặt tên là `Nhom02_20260913.pdf`; với **Nhóm 05** đặt tên là `Nhom05_<YYYYMMDD>.pdf`).
+    *Ví dụ: Báo cáo lần 1 của Sprint 1 nộp ngày 27/09/2026 được đặt tên là `Nhom05_20260927.pdf`*.
 - **Thư mục Upload Báo cáo (Google Drive)**:
   - Link nộp bài: [Google Drive SE121 - Thư mục Báo cáo Tiến độ](https://drive.google.com/drive/folders/1bczCzY-9eyE_PovDRjLZi7I5uljXtgx4?usp=sharing)
   - *(Bắt buộc đăng nhập bằng tài khoản email sinh viên trường `@uit.edu.vn`)*.
 
-> [!WARNING]
-> **HÀNH ĐỘNG KHẨN CẤP**: Thầy Kiệt thông báo **Nhóm 05** là một trong các nhóm (cùng nhóm 6 và 11) **chưa gửi đề cương** cho thầy. Nhóm cần ưu tiên hoàn thiện đề cương / Project Charter để gửi thầy duyệt sớm nhất có thể.
+> **Trạng thái theo ghi nhận hiện hành:** Đề cương đã được GVHD duyệt theo hồ sơ nội bộ. Báo cáo lần 1 đã nộp theo xác nhận ngày 10/10; báo cáo lần 2 đã nộp đúng bản đang lưu theo xác nhận ngày 14/10. Trạng thái nộp không thay thế xác nhận review của hai thành viên hoặc nghiệm thu của GVHD.
 
 ---
 
 ## 4. Bản chất nghiệp vụ Đề tài 119
 
-Hệ thống tập trung vào 2 trụ cột cốt lõi của Kỹ thuật Phần mềm:
+Hệ thống tập trung vào 2 trụ cột cốt lõi của Kỹ thuật Phần mềm. Phạm vi chính thức theo [Noi Dung.md](./Noi%20Dung.md); sản phẩm Đồ án 1 không có AI/RAG, tích hợp Git/CI/CD hoặc truy vết mã nguồn.
 
 ### 4.1. Phân hệ Quản lý Yêu cầu (Requirements Management)
 - **Thu thập & Phân loại yêu cầu**: Quản lý Functional Requirements (FR), Non-Functional Requirements (NFR), User Stories, Use Cases.
-- **Ma trận truy vết yêu cầu (Traceability Matrix)**: Liên kết yêu cầu $\leftrightarrow$ Thiết kế kiến trúc $\leftrightarrow$ Mã nguồn $\leftrightarrow$ Test Cases để kiểm soát phạm vi và tránh sót tính năng.
+- **Ma trận truy vết yêu cầu (Traceability Matrix)**: Liên kết `Requirement → Test Case → Bug`; execution giữ bằng chứng của phiên bản yêu cầu đã kiểm thử.
 - **Quản lý phiên bản yêu cầu (Requirements Versioning)**: Theo dõi lịch sử thay đổi của từng yêu cầu.
-- **Phân tích tác động thay đổi (Impact Analysis)**: Khi một yêu cầu thay đổi, cảnh báo các module/test case bị ảnh hưởng.
-- **Trợ lý AI hỗ trợ yêu cầu (AI-Assisted)**: Phân tích độ mơ hồ (Ambiguity detection), phát hiện xung đột yêu cầu, gợi ý bổ sung yêu cầu thiếu.
+- **Rà soát tác động thay đổi**: Khi baseline yêu cầu mới được duyệt, đánh dấu các liên kết Test Case cần rà soát; bản nháp không thay baseline đang có hiệu lực.
 
 ### 4.2. Phân hệ Quản lý Chất lượng (Quality Assurance & Control)
 - **Quản lý Test Case & Test Execution**: Tạo kịch bản kiểm thử, ghi nhận kết quả test (Pass/Fail/Blocked), tính độ bao phủ (Test Coverage).
-- **Theo dõi lỗi (Bug / Defect Tracking)**: Vòng đời xử lý lỗi (Open $\rightarrow$ Assigned $\rightarrow$ In Progress $\rightarrow$ Resolved $\rightarrow$ Closed), phân cấp độ nghiêm trọng (Severity/Priority).
-- **Đo lường chất lượng theo chuẩn (ISO/IEC 25010)**: Đánh giá các tiêu chí độ tin cậy (Reliability), hiệu năng (Performance), bảo mật (Security), khả năng bảo trì (Maintainability).
-- **Trợ lý AI hỗ trợ QA**: Tự động sinh Test Case từ User Story / SRS, gợi ý kịch bản biên (Edge cases).
+- **Theo dõi lỗi (Bug / Defect Tracking)**: Quản lý nguồn phát hiện, phân công, xử lý, retest và đóng/mở lại lỗi theo quyền Project Manager, Developer, Tester; phân cấp Severity/Priority.
+- **Dashboard chất lượng và tiến độ**: Hiển thị coverage liên kết, kết quả execution và lỗi; nghiên cứu ISO/IEC 25010 phục vụ lựa chọn tiêu chí, không tự coi dashboard là điểm hoặc chứng nhận ISO.
 
 ---
 
 ## 5. Chuẩn mực tài liệu hóa (Học hỏi từ Project Charter mẫu)
 
-Dựa trên file tham khảo [`UIT.SE.66 - Project Charter (from another project).md`](./UIT.SE.66%20-%20Project%20Charter%20(from%20another%20project).md), đồ án này sẽ tuân thủ:
+Dựa trên file tham khảo [`UIT.SE.66 - Project Charter (from another project).md`](./UIT.SE.66%20-%20Project%20Charter%20%28from%20another%20project%29.md), đồ án này sẽ tuân thủ:
 1. **Document Control**: Mỗi tài liệu chính thức đều có Document ID, Document Owner, Version History, Approvals và Acronyms List.
 2. **Quản lý chất lượng & Kiểm thử**:
    - Unit Test cho Backend/Frontend với độ bao phủ (Coverage) $\ge 70\%$.
@@ -137,6 +144,8 @@ d:\Hoc\HK5\SE121 - Đồ án 1/
 
 ## 7. Chỉ thị dành cho AI Agents khi làm việc trong SE121
 
+> **Bàn giao 20/09/2026:** Khi làm việc trong workspace HK5, tham khảo `../ToDo20-9.md` nếu có. Đây là tài liệu ngoài Git repo SE121, chứa checklist, giới hạn kiểm chứng, định hướng UI, prompt Figma và bàn giao có ngày; checkout riêng repo không có file này. Đối chiếu trạng thái mới và dùng `Noi Dung.md` làm nguồn phạm vi chính thức.
+
 1. **Tuân thủ lịch trình**: Luôn kiểm tra ngày hiện tại và mốc deadline gần nhất trong bảng Timeline để ưu tiên giải quyết công việc phù hợp.
 2. **Kỷ luật phân chia công việc**: Mọi kế hoạch hoặc chia module công việc phải phân công rõ ràng cho 2 thành viên **Quốc Hướng** và **Đức Huy**.
 3. **Chủ động lưu vết Prompt**: Bất cứ khi nào AI hỗ trợ sinh prompt phân tích yêu cầu, sinh test case, hoặc viết code, hãy tự động định dạng và nhắc nhở lưu vào thư mục [`docs/prompts/`](./docs/prompts/) để phục vụ báo cáo ngày 24/11.
@@ -144,5 +153,5 @@ d:\Hoc\HK5\SE121 - Đồ án 1/
    - Vào cuối mỗi chu kỳ 2 tuần (Chủ nhật), chủ động hỗ trợ người dùng tổng hợp nhanh các công việc đã hoàn thành, kế hoạch 2 tuần tiếp theo và các khó khăn vào mẫu [`reports/MAU_BAO_CAO_TIEN_DO.md`](./reports/MAU_BAO_CAO_TIEN_DO.md).
    - Nhắc nhở người dùng xuất file **PDF** theo định dạng `Nhom<Số Nhóm>_<YYYYMMDD>.pdf` và upload lên [thư mục Google Drive của GVHD](https://drive.google.com/drive/folders/1bczCzY-9eyE_PovDRjLZi7I5uljXtgx4?usp=sharing).
 5. **Vẽ sơ đồ**: Mọi sơ đồ phân tích yêu cầu, sơ đồ quan hệ, ma trận truy vết phải sử dụng cú pháp **Mermaid.js**.
-6. **Ngôn ngữ**: Tài liệu học thuật, báo cáo, giải thích: **Tiếng Việt**. Code, comment, commit: **Tiếng Anh**.
+6. **Ngôn ngữ**: Tài liệu học thuật, báo cáo, giải thích: **Tiếng Việt**. Code, comment, commit: **Tiếng Anh**. Báo cáo và mô tả tiến độ viết từ góc nhìn nhóm hoặc thành viên phụ trách ("nhóm đã thực hiện", "Quốc Hướng đã hoàn thiện"), không nêu công cụ hỗ trợ làm chủ thể. Giữ đúng số liệu và trạng thái review/nộp; nhật ký prompt ghi riêng theo mục 3.
 7. **Nguồn tóm tắt đề cương**: Trước khi lập kế hoạch, phân tích phạm vi hoặc phân công sprint, đọc [`Noi Dung.md`](./Noi%20Dung.md). File này ghi nhận phạm vi và lịch đã chốt trong đề cương: không có RAG/AI trong Đồ án 1; demo dùng Vercel (frontend), Render (backend) và Supabase (PostgreSQL); lịch thực hiện 07/09/2026 - 26/12/2026.

@@ -1,0 +1,4 @@
+$ docker compose --project-name reqquality-verify-1794452919323-5d5d064f --env-file /home/runner/work/ReqQuality/ReqQuality/.local/docker-runtime/reqquality-verify-1794452919323-5d5d064f/compose.env --file /home/runner/work/ReqQuality/ReqQuality/project/docker-compose.yml ps --quiet backend
+27fb72d2b566d80ea31c9c6cd382d6119b8d1a2668e4594b0ff372184661a2c3
+
+exit=0

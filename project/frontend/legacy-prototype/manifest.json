@@ -1,0 +1,174 @@
+{
+  "description": "Bộ hiện vật UI prototype giữ nguyên từ workspace.",
+  "source_workspace": "D:\\Hoc\\HK5\\SE121 - Đồ án 1",
+  "source_backup": "backup-20261011-143025",
+  "source_collected_at": "2026-10-11T14:30:28.238909+07:00",
+  "prepared_at": "2026-10-11T14:34:24.123492+07:00",
+  "timezone": "Asia/Saigon",
+  "git_head_at_collection": "b565704e1b7f8d197a0a7375224866b7614daa11",
+  "git_snapshot_claim": false,
+  "preservation": "Copied from the verified workspace backup, not reconstructed from Git history.",
+  "standalone_runnable_snapshot": false,
+  "files": [
+    {
+      "source_path": "project/frontend/legacy-prototype/components/common/Badge.tsx",
+      "path": "project/frontend/legacy-prototype/components/common/Badge.tsx",
+      "sha256": "fa8a6dc5cfcf70504778d4538eeb4476f43ebb56c2c504a64063fe037841d5b3",
+      "size_bytes": 1438,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/common/Button.tsx",
+      "path": "project/frontend/legacy-prototype/components/common/Button.tsx",
+      "sha256": "df796b0a2e41a5b4d7ec56b91b7c482e8bf20b4dc185899fff8d5097672bf027",
+      "size_bytes": 1630,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/common/Card.tsx",
+      "path": "project/frontend/legacy-prototype/components/common/Card.tsx",
+      "sha256": "6f0947bc579b8d0fde8c160184a1e3509e516e9d582fa2b365ec5241422c8466",
+      "size_bytes": 476,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/common/Drawer.tsx",
+      "path": "project/frontend/legacy-prototype/components/common/Drawer.tsx",
+      "sha256": "2c60a84156b620b01fbb55c3c445bee8fc118b65efcf7236fb68397cb3cdf414",
+      "size_bytes": 2655,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/common/Modal.tsx",
+      "path": "project/frontend/legacy-prototype/components/common/Modal.tsx",
+      "sha256": "1ed500c1e5355a208f4d76f5a151fd6a17c8882b2682f9f96604dbada5eea0c7",
+      "size_bytes": 2482,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/common/Tabs.tsx",
+      "path": "project/frontend/legacy-prototype/components/common/Tabs.tsx",
+      "sha256": "c2142b75c20091bcbbf7244409b40db8df75511a32da8ed386047e9a79a02bc0",
+      "size_bytes": 1645,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/layout/Header.tsx",
+      "path": "project/frontend/legacy-prototype/components/layout/Header.tsx",
+      "sha256": "d53b62ee0623d9410702f1aa15302dececca35785b77ae954eebb09a336a6a0b",
+      "size_bytes": 3554,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/layout/KpiSection.tsx",
+      "path": "project/frontend/legacy-prototype/components/layout/KpiSection.tsx",
+      "sha256": "42091e406287e91f46cbd81569ccdad9c24533f8d0c22af946e9734ab88eafe4",
+      "size_bytes": 4709,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/layout/Sidebar.tsx",
+      "path": "project/frontend/legacy-prototype/components/layout/Sidebar.tsx",
+      "sha256": "b49c75604dc823900cc2787dc26fc5d3f4859813b248299b3d50fdb779589c30",
+      "size_bytes": 7575,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/layout/Topbar.tsx",
+      "path": "project/frontend/legacy-prototype/components/layout/Topbar.tsx",
+      "sha256": "3d96274dbf8f870644bf2607e4d1fd8b7f0bc9a945378162b7906d515765826c",
+      "size_bytes": 2713,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/requirements/RequirementDetailDrawer.tsx",
+      "path": "project/frontend/legacy-prototype/components/requirements/RequirementDetailDrawer.tsx",
+      "sha256": "0affad5d8bf72f3da2a2ee96af7217d67c3e18d3f61aa76f68cd7aee3e234d0e",
+      "size_bytes": 9567,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/requirements/VersionBumpModal.tsx",
+      "path": "project/frontend/legacy-prototype/components/requirements/VersionBumpModal.tsx",
+      "sha256": "82beb8fcaa3983987b0354b1149ffa23c96a2a4d4d975747533aa95e57f9ede9",
+      "size_bytes": 5769,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/components/tests/TestExecutionModal.tsx",
+      "path": "project/frontend/legacy-prototype/components/tests/TestExecutionModal.tsx",
+      "sha256": "2e79fa61f87f2724052aa30e71e06eb7272108c226089fbf377277b3eb3787ae",
+      "size_bytes": 7362,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/data/mockData.ts",
+      "path": "project/frontend/legacy-prototype/data/mockData.ts",
+      "sha256": "d6ff3c30c97a141c515b6f8e7ac65646cd553eac9099488bf03930433ceb4431",
+      "size_bytes": 8813,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/pages/DefectsBoardPage.tsx",
+      "path": "project/frontend/legacy-prototype/pages/DefectsBoardPage.tsx",
+      "sha256": "f76771d930994bde600f7003c1d0557eff6f92ea593420cf41a403f15c2baf1f",
+      "size_bytes": 7541,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/pages/QualityMetricsPage.tsx",
+      "path": "project/frontend/legacy-prototype/pages/QualityMetricsPage.tsx",
+      "sha256": "7e2f93ca61cde460701a76ccf3e03e3dfbd23e7549993fcf1c85384861887576",
+      "size_bytes": 6051,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/pages/RequirementsListPage.tsx",
+      "path": "project/frontend/legacy-prototype/pages/RequirementsListPage.tsx",
+      "sha256": "20c352914b023de3e7ccda75b3790d9bdb98b920998de3f3d2cf6daceb2c8ac6",
+      "size_bytes": 11054,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/pages/TestManagementPage.tsx",
+      "path": "project/frontend/legacy-prototype/pages/TestManagementPage.tsx",
+      "sha256": "6231f7eb3690a3a33940af60a87d1085f10ee5b69c9a8b21e0cbfc882339482e",
+      "size_bytes": 7500,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/pages/TraceabilityMatrixPage.tsx",
+      "path": "project/frontend/legacy-prototype/pages/TraceabilityMatrixPage.tsx",
+      "sha256": "2b2e58deb01539d678d2ce4f1b091140d880d4a4c79fcb70d5897c6c7101119c",
+      "size_bytes": 14967,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    },
+    {
+      "source_path": "project/frontend/legacy-prototype/types/domain.types.ts",
+      "path": "project/frontend/legacy-prototype/types/domain.types.ts",
+      "sha256": "dedcd32d937496d5b8a4588c0c88ce044fbfa9b0f0393561a52e1e7e6e947de1",
+      "size_bytes": 2171,
+      "source_kind": "untracked",
+      "byte_preservation": "exact"
+    }
+  ]
+}

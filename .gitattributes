@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+docs/archive/** -text
+reports/archive/** -text
+project/frontend/legacy-prototype/** -text
+docs/archive/** whitespace=-blank-at-eol
+reports/archive/** whitespace=-blank-at-eol
+project/frontend/legacy-prototype/** whitespace=-blank-at-eol
+# Preserve tool-generated spacing in issue 5 and issue 6 verification logs.
+docs/sqa/evidence/issue-5/**/*.log -whitespace
+docs/sqa/evidence/issue-6/**/*.txt -whitespace

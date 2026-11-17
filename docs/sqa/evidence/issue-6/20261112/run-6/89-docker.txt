@@ -1,0 +1,9 @@
+$ docker compose --project-name reqquality-verify-1794453568433-88993f01 --env-file /home/runner/work/ReqQuality/ReqQuality/.local/docker-runtime/reqquality-verify-1794453568433-88993f01/compose.env --file /home/runner/work/ReqQuality/ReqQuality/project/docker-compose.yml restart postgres backend frontend
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Restarting
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Restarting
+ Container reqquality-verify-1794453568433-88993f01-postgres-1  Restarting
+ Container reqquality-verify-1794453568433-88993f01-frontend-1  Started
+ Container reqquality-verify-1794453568433-88993f01-backend-1  Started
+ Container reqquality-verify-1794453568433-88993f01-postgres-1  Started
+
+exit=0

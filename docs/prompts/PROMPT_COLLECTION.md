@@ -1,9 +1,15 @@
 # BỘ SƯU TẬP PROMPT ENGINEERING (PROMPT COLLECTION FOR REQQUALITY)
 
-> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM  
-> **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)  
-> **Nhóm thực hiện**: **Nhóm 05** (Trần Hữu Quốc Hướng - Nguyễn Lê Đức Huy)  
-> **Mục đích**: Lưu trữ có hệ thống các câu nhắc (Prompts), cấu trúc ngữ cảnh và kết quả phục vụ mốc báo cáo ngày **24/11/2026** theo chỉ thị số 3 trong `AGENTS.md`.  
+> **Chỉ mục cập nhật 14/10/2026:** [Nhật ký phân tích Sprint 2 ngày 10/10](2026-10-10-sprint2-analysis.md) ghi đầu vào, cách rà soát tài liệu và chuẩn bị báo cáo lần 2. Nhật ký có ngày giữ bối cảnh lúc thực hiện; trạng thái nộp mới ở [hướng dẫn báo cáo](../../reports/README.md). Bộ prompt phục vụ mốc **24/11/2026**.
+
+> **Bổ sung 11/10/2026:** [Nhật ký prompt công bố lịch sử](2026-10-11-publication.md) ghi kế hoạch commit/push, bảo toàn nguồn và giới hạn xác minh của đợt này.
+
+> **Bổ sung 22/09/2026:** [Nhật ký prompt triển khai cải tổ](2026-09-22-implementation.md) ghi yêu cầu người dùng, phân chia, output và giới hạn kiểm chứng. Các prompt nghiên cứu trước đây được giữ nguyên để truy vết.
+
+> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM
+> **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)
+> **Nhóm thực hiện**: **Nhóm 05** (Trần Hữu Quốc Hướng - Nguyễn Lê Đức Huy)
+> **Mục đích**: Lưu trữ có hệ thống các câu nhắc (Prompts), cấu trúc ngữ cảnh và kết quả phục vụ mốc báo cáo ngày **24/11/2026** theo chỉ thị số 3 trong `AGENTS.md`.
 > **Mã tài liệu**: `DOC-PROMPT-01` | Cập nhật: Sprint 1 & Sprint 2
 
 ---

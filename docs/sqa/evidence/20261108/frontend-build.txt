@@ -1,0 +1,13 @@
+
+> reqquality-frontend@1.0.0 build
+> tsc && vite build
+
+vite v6.4.3 building for production...
+transforming...
+✓ 1658 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.05 kB │ gzip:   0.58 kB
+dist/assets/index-IzpZib3e.css   36.65 kB │ gzip:   8.22 kB
+dist/assets/index-mxBQdsil.js   408.91 kB │ gzip: 122.27 kB
+✓ built in 4.71s

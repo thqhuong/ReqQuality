@@ -1,369 +1,269 @@
-# THIẾT KẾ CƠ SỞ DỮ LIỆU & BIỂU ĐỒ THỰC THỂ - MỐI QUAN HỆ (DATABASE ERD & DATA DICTIONARY)
+# ReqQuality — ERD và từ điển dữ liệu hiện hành
 
-> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM  
-> **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)  
-> **Người thực hiện**: **Nguyễn Lê Đức Huy** (MSSV: `24520680` - Đồng phát triển)  
-> **Sprint phụ trách**: Sprint 2 (21/09/2026 - 04/10/2026)  
-> **Mã tài liệu**: `DOC-ARCH-02` | Phiên bản: `v1.0`
+> Mã tài liệu: `DOC-ARCH-02` · Phiên bản: `2.0` · Rà soát ngày **10/10/2026** (Asia/Saigon).
+> Sprint 2: **28/09–11/10/2026**. Đức Huy chủ trì ERD; Quốc Hướng (Trưởng nhóm) đối chiếu domain/yêu cầu và review chéo.
+> **Bản phân tích đã được AI rà soát, chờ hai thành viên xác nhận**. Phạm vi kiểm chứng là đọc schema/dịch vụ; chưa xác nhận migration đã được áp dụng hay dữ liệu runtime.
 
----
+> **Bổ sung đối chiếu ngày 14/10/2026:** Mục ràng buộc SQL dưới đây bổ sung phần ngoài schema Prisma đã có trong migration 002. Lần đồng bộ này chỉ đọc source; bằng chứng chạy migration trên DB riêng ngày 11/10 nằm ở [biên bản công bố](../publication/VERIFICATION.md). Giữ ghi nhận rà soát tĩnh ngày 10/10 riêng với bằng chứng runtime có ngày.
 
-## 1. Biểu đồ Quan hệ Thực thể (Entity Relationship Diagram - ERD)
+## 1. Nguồn và quy ước
 
-Hệ thống cơ sở dữ liệu được thiết kế trên hệ quản trị **PostgreSQL** (lưu trữ trên dịch vụ Supabase Cloud), quản lý thông qua **Prisma ORM**:
+Nguồn cấu trúc là [schema.prisma](../../project/backend/prisma/schema.prisma) cùng [migration integrity 002](../../project/backend/prisma/migrations/202609220002_integrity/migration.sql); quy tắc nghiệp vụ đối chiếu [IMPLEMENTATION_MODEL.md](IMPLEMENTATION_MODEL.md), [IMPLEMENTED_API.md](IMPLEMENTED_API.md), [DOMAIN_MODEL.md](DOMAIN_MODEL.md) và [phụ lục SRS](../srs/IMPLEMENTATION_AMENDMENT.md). Bản v1 được lưu ở [kho trước rà soát](../archive/sprint2-pre-review-20261010/architecture/DATABASE_ERD.md). Sơ đồ dùng các quan hệ Prisma; phần SQL bổ sung được ghi riêng, không tự xác nhận trạng thái migration của mọi môi trường.
+
+- Tên thực thể/thuộc tính trong sơ đồ và bảng dùng đúng tên Prisma. Bảng vật lý dùng `@@map`; cột đổi tên dùng `@map` trong schema, thường theo snake_case (ví dụ currentVersionId → current_version_id).
+- `?` chỉ giá trị nullable; PK là khóa chính, FK là quan hệ khóa ngoại khai báo trong Prisma, UK là ràng buộc duy nhất. Mọi FK đều tham chiếu `id` của thực thể đích.
+- `String @default(uuid())` là ID chuỗi có giá trị UUID do Prisma sinh; schema không dùng `@db.Uuid`, nên không khẳng định cột PostgreSQL là kiểu UUID. Tương tự, không tự thêm VARCHAR(255) hoặc TIMESTAMPTZ: schema chỉ dùng String/DateTime, ngoại trừ trường có `@db.Text` hay `@db.Date`.
+- `0..*` ở phía con phản ánh CSDL không buộc phải có bản ghi con. Dịch vụ tạo requirement/execution/defect đặt thêm quy tắc tối thiểu nêu ở mục 4.
+
+## 2. ERD đầy đủ theo 15 model
 
 ```mermaid
 erDiagram
-    USERS ||--o{ PROJECT_MEMBERS : "joins"
-    PROJECTS ||--|{ PROJECT_MEMBERS : "has"
-    PROJECTS ||--o{ REQUIREMENTS : "contains"
-    PROJECTS ||--o{ TEST_PLANS : "organizes"
-    PROJECTS ||--o{ TEST_CASES : "contains"
-    PROJECTS ||--o{ DEFECTS : "tracks"
-    PROJECTS ||--o{ TRACEABILITY_LINKS : "scopes"
-
-    REQUIREMENTS ||--|{ REQUIREMENT_VERSIONS : "snapshots"
-    REQUIREMENTS ||--o{ TRACEABILITY_LINKS : "originates"
-
-    TEST_PLANS ||--o{ TEST_CASES : "schedules"
-    TEST_CASES ||--o{ TEST_EXECUTIONS : "runs"
-    TEST_CASES ||--o{ TRACEABILITY_LINKS : "verifies"
-
-    TEST_EXECUTIONS ||--o| DEFECTS : "triggers_on_fail"
-    DEFECTS ||--o{ TRACEABILITY_LINKS : "impacts"
-
-    USERS {
-        uuid id PK
-        varchar email UK
-        varchar password_hash
-        varchar full_name
-        varchar avatar_url
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+    User {
+        string id PK
+        string email UK
+        boolean isActive
     }
-
-    PROJECTS {
-        uuid id PK
-        varchar key UK
-        varchar name
-        text description
-        varchar status
-        date start_date
-        date target_date
-        uuid owner_id FK
-        timestamp created_at
-        timestamp updated_at
+    Project {
+        string id PK
+        string key UK
+        string ownerId FK
+        int revision
     }
-
-    PROJECT_MEMBERS {
-        uuid id PK
-        uuid project_id FK
-        uuid user_id FK
-        varchar role
-        timestamp joined_at
+    ProjectMember {
+        string id PK
+        string projectId FK
+        string userId FK
+        string role
     }
-
-    REQUIREMENTS {
-        uuid id PK
-        varchar req_code
-        uuid project_id FK
-        varchar title
-        text description
-        varchar type
-        varchar priority
-        varchar status
-        varchar current_version
-        int story_points
-        uuid created_by_id FK
-        uuid assigned_to_id FK
-        timestamp created_at
-        timestamp updated_at
+    Requirement {
+        string id PK
+        string projectId FK
+        string reqCode
+        string currentVersionId FK "nullable"
+        string approvedVersionId FK "nullable"
+        string createdById FK
+        string assignedToId FK "nullable"
+        int revision
     }
-
-    REQUIREMENT_VERSIONS {
-        uuid id PK
-        uuid requirement_id FK
-        varchar version_number
-        varchar title
-        text description
-        varchar type
-        varchar priority
-        text change_reason
-        uuid modified_by_id FK
-        timestamp created_at
+    RequirementVersion {
+        string id PK
+        string requirementId FK
+        int sequence
+        string versionNumber
+        string modifiedById FK
+        string approvedById FK "nullable"
+        string reviewStatus
     }
-
-    TEST_PLANS {
-        uuid id PK
-        varchar plan_code
-        uuid project_id FK
-        varchar title
-        text description
-        varchar status
-        date start_date
-        date end_date
-        uuid lead_tester_id FK
-        timestamp created_at
-        timestamp updated_at
+    TestPlan {
+        string id PK
+        string projectId FK
+        string planCode
+        string leadTesterId FK
+        int revision
     }
-
-    TEST_CASES {
-        uuid id PK
-        varchar test_code
-        uuid project_id FK
-        uuid test_plan_id FK
-        varchar title
-        text preconditions
-        jsonb test_steps
-        text expected_result
-        varchar priority
-        varchar status
-        boolean needs_review
-        uuid author_id FK
-        timestamp created_at
-        timestamp updated_at
+    TestCase {
+        string id PK
+        string projectId FK
+        string testCode
+        string authorId FK
+        int revision
     }
-
-    TEST_EXECUTIONS {
-        uuid id PK
-        uuid test_case_id FK
-        uuid executed_by_id FK
-        varchar status
-        text actual_result
-        text execution_notes
-        int duration_ms
-        timestamp executed_at
+    TestPlanCase {
+        string testPlanId PK "FK to TestPlan"
+        string testCaseId PK "FK to TestCase"
     }
-
-    DEFECTS {
-        uuid id PK
-        varchar defect_code
-        uuid project_id FK
-        uuid test_execution_id FK
-        varchar title
-        text description
-        text steps_to_reproduce
-        varchar severity
-        varchar priority
-        varchar status
-        uuid reporter_id FK
-        uuid assignee_id FK
-        text resolution_notes
-        timestamp created_at
-        timestamp updated_at
-        timestamp closed_at
+    RequirementTestCase {
+        string id PK
+        string projectId FK
+        string requirementId FK
+        string testCaseId FK
+        string reviewedVersionId FK
+        string status
+        string reviewedById "scalar without User FK"
     }
-
-    TRACEABILITY_LINKS {
-        uuid id PK
-        uuid project_id FK
-        uuid requirement_id FK
-        uuid test_case_id FK
-        uuid defect_id FK
-        varchar link_type
-        varchar status
-        timestamp created_at
-        timestamp updated_at
+    TestExecution {
+        string id PK
+        string projectId FK
+        string testCaseId FK
+        string testPlanId FK "nullable"
+        string executedById FK
+        int testCaseRevision
+        json testCaseSnapshot
+        string status
     }
+    ExecutionRequirementVersion {
+        string testExecutionId PK "FK to TestExecution"
+        string requirementVersionId PK "FK to RequirementVersion"
+    }
+    Defect {
+        string id PK
+        string projectId FK
+        string defectCode
+        string source
+        string testExecutionId FK "nullable origin"
+        string reporterId FK
+        string assigneeId FK "nullable"
+        string verificationTestCaseId FK "nullable"
+        int verificationTestCaseRevision "nullable"
+        json verificationVersionIds "without FK"
+        int revision
+    }
+    DefectRequirementVersion {
+        string defectId PK "FK to Defect"
+        string requirementVersionId PK "FK to RequirementVersion"
+    }
+    DefectStatusHistory {
+        string id PK
+        string defectId FK
+        string actorId FK
+        string testExecutionId FK "nullable retest evidence"
+        string fromStatus "nullable"
+        string toStatus
+    }
+    Notification {
+        string id PK
+        string projectId FK
+        string userId FK
+        string entityType
+        string entityId "polymorphic scalar without FK"
+        datetime readAt "nullable"
+    }
+    User ||--o{ Project : owner
+    User ||--o{ ProjectMember : member
+    Project ||--o{ ProjectMember : authorizes
+    Project ||--o{ Requirement : contains
+    User ||--o{ Requirement : creates
+    User o|--o{ Requirement : assigned_to
+    Requirement ||--o{ RequirementVersion : owns
+    RequirementVersion o|--o{ Requirement : current_head
+    RequirementVersion o|--o{ Requirement : approved_baseline
+    User ||--o{ RequirementVersion : modifies
+    User o|--o{ RequirementVersion : approves
+    Project ||--o{ TestPlan : contains
+    User ||--o{ TestPlan : lead_tester
+    Project ||--o{ TestCase : contains
+    User ||--o{ TestCase : authors
+    TestPlan ||--o{ TestPlanCase : includes
+    TestCase ||--o{ TestPlanCase : scheduled_in
+    Project ||--o{ RequirementTestCase : scopes
+    Requirement ||--o{ RequirementTestCase : links
+    TestCase ||--o{ RequirementTestCase : verifies
+    RequirementVersion ||--o{ RequirementTestCase : reviewed_against
+    Project ||--o{ TestExecution : contains
+    TestCase ||--o{ TestExecution : executes
+    TestPlan o|--o{ TestExecution : optional_plan
+    User ||--o{ TestExecution : performs
+    TestExecution ||--o{ ExecutionRequirementVersion : preserves
+    RequirementVersion ||--o{ ExecutionRequirementVersion : tested_version
+    Project ||--o{ Defect : tracks
+    TestExecution o|--o{ Defect : discovery_origin
+    User ||--o{ Defect : reports
+    User o|--o{ Defect : assigned_to
+    TestCase o|--o{ Defect : verification_target
+    Defect ||--o{ DefectRequirementVersion : source_versions
+    RequirementVersion ||--o{ DefectRequirementVersion : affected_version
+    Defect ||--o{ DefectStatusHistory : history
+    User ||--o{ DefectStatusHistory : actor
+    TestExecution o|--o{ DefectStatusHistory : retest_evidence
+    Project ||--o{ Notification : scopes
+    User ||--o{ Notification : receives
 ```
 
----
+Cặp current_head/approved_baseline có phía Requirement là nhiều theo schema vì hai FK chưa khai báo unique. Dịch vụ chỉ gắn version thuộc chính requirement đó. ERD không thêm quan hệ User–RequirementTestCase.reviewedById hoặc RequirementVersion–Defect.verificationVersionIds: các trường này đang là scalar/JSON, không có FK khai báo.
 
-## 2. Từ điển Dữ liệu Chi tiết (PostgreSQL Data Dictionary)
+## 3. Từ điển dữ liệu và khóa
 
-### 2.1. Bảng `users` (Quản lý Tài khoản Người dùng)
-Lưu thông tin đăng nhập và danh tính của người dùng trong hệ thống.
+Tên thuộc tính liệt kê dưới đây bao phủ toàn bộ trường scalar của 15 model; quan hệ đã nằm trong ERD. `id` trên 12 bảng không phải bảng nối có `@id @default(uuid())`. Ba bảng nối `TestPlanCase`, `ExecutionRequirementVersion`, `DefectRequirementVersion` dùng PK ghép và không có id riêng.
 
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh người dùng duy nhất |
-| `email` | `VARCHAR(255)` | `NOT NULL, UNIQUE` | - | Địa chỉ email đăng nhập |
-| `password_hash` | `VARCHAR(255)` | `NOT NULL` | - | Chuỗi mật khẩu băm bằng bcrypt |
-| `full_name` | `VARCHAR(100)` | `NOT NULL` | - | Họ và tên đầy đủ |
-| `avatar_url` | `VARCHAR(500)` | `NULL` | - | Đường dẫn ảnh đại diện |
-| `is_active` | `BOOLEAN` | `NOT NULL` | `true` | Cờ trạng thái tài khoản |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm tạo tài khoản |
-| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật gần nhất |
+| Model → bảng vật lý | Thuộc tính scalar, kiểu và ý nghĩa |
+| --- | --- |
+| User → users | `id:String`, `email:String`, `passwordHash:String`, `fullName:String`, `avatarUrl:String?`, `isActive:Boolean=true`, `createdAt:DateTime=now()`, `updatedAt:DateTime=@updatedAt`. Chỉ lưu hash mật khẩu. |
+| Project → projects | `id:String`, `key:String`, `name:String`, `description:String? @db.Text`, `status:ProjectStatus=ACTIVE`, `startDate:DateTime? @db.Date`, `targetDate:DateTime? @db.Date`, `ownerId:String`, `revision:Int=1`, `createdAt:DateTime=now()`, `updatedAt:DateTime=@updatedAt`. |
+| ProjectMember → project_members | `id:String`, `projectId:String`, `userId:String`, `role:ProjectRole`, `joinedAt:DateTime=now()`. Role có phạm vi project. |
+| Requirement → requirements | `id:String`, `reqCode:String`, `projectId:String`, `title:String`, `description:String @db.Text`, `acceptanceCriteria:String="" @db.Text`, `type:RequirementType=FUNCTIONAL`, `priority:RequirementPriority=MEDIUM`, `status:RequirementStatus=DRAFT`, `currentVersion:String="v1"`, `currentVersionId:String?`, `approvedVersionId:String?`, `revision:Int=1`, `storyPoints:Int?=0`, `createdById:String`, `assignedToId:String?`, `createdAt:DateTime=now()`, `updatedAt:DateTime=@updatedAt`. Head và baseline là hai tham chiếu riêng. |
+| RequirementVersion → requirement_versions | `id:String`, `requirementId:String`, `versionNumber:String`, `sequence:Int`, `title:String`, `description:String @db.Text`, `acceptanceCriteria:String="" @db.Text`, `type:RequirementType`, `priority:RequirementPriority`, `storyPoints:Int?`, `reviewStatus:ReviewStatus=DRAFT`, `changeReason:String? @db.Text`, `modifiedById:String`, `approvedById:String?`, `approvedAt:DateTime?`, `createdAt:DateTime=now()`. Nội dung snapshot; chỉ metadata review/phê duyệt thay đổi qua lệnh riêng. |
+| TestPlan → test_plans | `id:String`, `planCode:String`, `projectId:String`, `title:String`, `description:String? @db.Text`, `objectives:String? @db.Text`, `scope:String? @db.Text`, `entryCriteria:String? @db.Text`, `exitCriteria:String? @db.Text`, `environment:String?`, `status:TestPlanStatus=ACTIVE`, `revision:Int=1`, `startDate:DateTime? @db.Date`, `endDate:DateTime? @db.Date`, `leadTesterId:String`, `createdAt:DateTime=now()`, `updatedAt:DateTime=@updatedAt`. |
+| TestCase → test_cases | `id:String`, `testCode:String`, `projectId:String`, `title:String`, `preconditions:String? @db.Text`, `testSteps:Json=[]`, `testData:String? @db.Text`, `expectedResult:String @db.Text`, `priority:TestPriority=MEDIUM`, `status:TestCaseStatus=READY`, `revision:Int=1`, `authorId:String`, `createdAt:DateTime=now()`, `updatedAt:DateTime=@updatedAt`. Không có testPlanId hoặc needsReview độc lập. |
+| TestPlanCase → test_plan_cases | `testPlanId:String`, `testCaseId:String`. Liên kết nhiều–nhiều kế hoạch–test. |
+| RequirementTestCase → requirement_test_cases | `id:String`, `projectId:String`, `requirementId:String`, `testCaseId:String`, `reviewedVersionId:String`, `status:LinkStatus=VALID`, `reviewReason:String?`, `reviewedById:String`, `reviewedAt:DateTime=now()`, `createdAt:DateTime=now()`. Dấu rà soát thiết kế test đối với baseline, không chứa kết quả test/defect. |
+| TestExecution → test_executions | `id:String`, `projectId:String`, `testCaseId:String`, `testPlanId:String?`, `testCaseRevision:Int`, `testCaseSnapshot:Json`, `executedById:String`, `status:ExecutionStatus`, `actualResult:String @db.Text`, `executionNotes:String? @db.Text`, `environment:String?`, `buildVersion:String?`, `executedAt:DateTime=now()`. Bản ghi lượt test bất biến; không có durationMs trong schema. |
+| ExecutionRequirementVersion → execution_requirement_versions | `testExecutionId:String`, `requirementVersionId:String`. Tập version đã kiểm tra ở một execution. |
+| Defect → defects | `id:String`, `defectCode:String`, `projectId:String`, `source:DefectSource`, `testExecutionId:String?`, `title:String`, `description:String @db.Text`, `stepsToReproduce:String @db.Text`, `severity:DefectSeverity=MAJOR`, `priority:DefectPriority=MEDIUM`, `status:DefectStatus=NEW`, `revision:Int=1`, `reporterId:String`, `assigneeId:String?`, `resolutionNotes:String? @db.Text`, `verificationTestCaseId:String?`, `verificationTestCaseRevision:Int?`, `verificationVersionIds:Json=[]`, `verificationNote:String? @db.Text`, `resolvedAt:DateTime?`, `closedAt:DateTime?`, `createdAt:DateTime=now()`, `updatedAt:DateTime=@updatedAt`. Nguồn phát hiện tách cấu hình retest. |
+| DefectRequirementVersion → defect_requirement_versions | `defectId:String`, `requirementVersionId:String`. Tập version nguồn chịu ảnh hưởng lúc tạo lỗi. |
+| DefectStatusHistory → defect_status_history | `id:String`, `defectId:String`, `fromStatus:DefectStatus?`, `toStatus:DefectStatus`, `actorId:String`, `note:String? @db.Text`, `testExecutionId:String?`, `createdAt:DateTime=now()`. Lịch sử có thể giữ execution retest; fromStatus null ở lần tạo. |
+| Notification → notifications | `id:String`, `projectId:String`, `userId:String`, `type:String`, `title:String`, `message:String @db.Text`, `entityType:String`, `entityId:String`, `createdAt:DateTime=now()`, `readAt:DateTime?`. Tham chiếu hiện vật theo cặp entityType/entityId ở tầng ứng dụng. |
 
-- **Chỉ mục (Indexes)**: `CREATE UNIQUE INDEX idx_users_email ON users(email);`
+| Model | UK/PK ghép và index đúng schema |
+| --- | --- |
+| User | UK `(email)` |
+| Project | UK `(key)` |
+| ProjectMember | UK `(projectId,userId)` |
+| Requirement | UK `(projectId,reqCode)`; UK `(id,projectId)` tên `requirement_project_identity`; index `(projectId,status)` |
+| RequirementVersion | UK `(requirementId,versionNumber)`; UK `(requirementId,sequence)`; UK `(id,requirementId)` tên `version_requirement_identity` |
+| TestPlan | UK `(projectId,planCode)` |
+| TestCase | UK `(projectId,testCode)`; UK `(id,projectId)` tên `test_case_project_identity` |
+| TestPlanCase | PK `(testPlanId,testCaseId)` |
+| RequirementTestCase | UK `(requirementId,testCaseId)`; index `(projectId,status)` |
+| TestExecution | UK `(id,projectId)` tên `execution_project_identity`; index `(projectId,executedAt)` và `(testCaseId,executedAt)` |
+| ExecutionRequirementVersion | PK `(testExecutionId,requirementVersionId)` |
+| Defect | UK `(projectId,defectCode)`; index `(projectId,status)` |
+| DefectRequirementVersion | PK `(defectId,requirementVersionId)` |
+| DefectStatusHistory | index `(defectId,createdAt)` |
+| Notification | index `(projectId,userId,readAt)` |
 
----
+UK có cả id và project/requirement giúp định danh ghép nhưng không tự tạo FK ghép trong schema Prisma. Các relation Prisma vẫn khai báo fields một ID; CSDL sau áp dụng migration 002 có thêm các FK ghép và CHECK dưới đây. Không suy rằng chúng bao phủ mọi tham chiếu liên project hoặc trường JSON.
 
-### 2.2. Bảng `projects` (Quản lý Không gian Dự án)
-Lưu thông tin các dự án phần mềm do các nhóm khởi tạo.
+### Ràng buộc SQL bổ sung ngoài quan hệ Prisma
 
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh dự án |
-| `key` | `VARCHAR(10)` | `NOT NULL, UNIQUE` | - | Mã định danh dự án (Ví dụ: `REQ`, `ECOMM`) |
-| `name` | `VARCHAR(255)` | `NOT NULL` | - | Tên dự án phần mềm |
-| `description` | `TEXT` | `NULL` | - | Mô tả tổng quan mục tiêu dự án |
-| `status` | `VARCHAR(20)` | `NOT NULL` | `'ACTIVE'` | Trạng thái (`PLANNING`, `ACTIVE`, `COMPLETED`, `ARCHIVED`) |
-| `start_date` | `DATE` | `NULL` | - | Ngày bắt đầu dự án |
-| `target_date` | `DATE` | `NULL` | - | Ngày dự kiến hoàn thành |
-| `owner_id` | `UUID` | `NOT NULL, FK` | - | Trỏ đến `users(id)` của người tạo (PM) |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm khởi tạo |
-| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật |
+[Migration 002](../../project/backend/prisma/migrations/202609220002_integrity/migration.sql) đã khai báo 12 constraints: bốn UNIQUE ghép, bảy FK ghép và một CHECK.
 
-- **Chỉ mục (Indexes)**: `CREATE UNIQUE INDEX idx_projects_key ON projects(key);`
+| Nhóm | Ràng buộc đã khai báo |
+| --- | --- |
+| Định danh ghép | Requirement/TestCase/TestExecution theo `(id, projectId)`; RequirementVersion theo `(id, requirementId)` |
+| Coverage | RequirementTestCase phải cùng project với Requirement và TestCase; reviewedVersion phải thuộc Requirement gốc |
+| Execution/nguồn lỗi | TestExecution phải cùng project với TestCase; Defect có execution nguồn phải cùng project với execution |
+| Head/baseline | currentVersionId và approvedVersionId phải thuộc Requirement sở hữu |
+| Nguồn defect | `defect_origin_consistent`: MANUAL không có testExecutionId; EXECUTION bắt buộc có testExecutionId |
 
----
+CHECK trên không tự chứng minh execution có kết quả FAILED; service kiểm tra kết quả nguồn. reviewedById và JSON verificationVersionIds vẫn không có FK tương ứng. Các ràng buộc về plan/case, tập phiên bản nguồn và verification target còn cần kiểm tra ở dịch vụ. [Quy tắc migration](../../project/backend/prisma/migrations/README.md) yêu cầu giữ các FK/CHECK bổ sung khi sinh migration mới; biên bản 11/10 ghi đủ 12 constraints trên DB kiểm thử riêng, không xác nhận DB khác đã được migrate.
 
-### 2.3. Bảng `project_members` (Phân quyền Thành viên theo Dự án - RBAC)
+## 4. Cardinality và ràng buộc dịch vụ
 
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh bản ghi thành viên |
-| `project_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `projects(id)` ON DELETE CASCADE |
-| `user_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `users(id)` ON DELETE CASCADE |
-| `role` | `VARCHAR(30)` | `NOT NULL` | - | Vai trò: `PROJECT_MANAGER`, `DEVELOPER`, `TESTER` |
-| `joined_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm gia nhập dự án |
+| Quan hệ/quy tắc | Schema Prisma khai báo | Kiểm tra nghiệp vụ hiện tại |
+| --- | --- | --- |
+| User–Project qua ProjectMember | N–N; mỗi membership có đúng một user/project; cặp duy nhất | Khi tạo project có membership PM cho owner; kiểm tra membership từng request. |
+| Requirement–RequirementVersion | 1–N; head/baseline mỗi requirement là 0..1 | Tạo v1 cùng requirement; mọi lần sửa thêm snapshot; head và baseline phải thuộc requirement gốc. Một requirement đã tạo hợp lệ có ≥1 snapshot. |
+| Requirement–TestCase | N–N qua RequirementTestCase, cặp duy nhất | Requirement phải có baseline; test/requirement cùng project và chưa DEPRECATED. reviewedVersionId phải là baseline của requirement đó. |
+| TestPlan–TestCase | N–N qua TestPlanCase | IDs cùng project, chưa lưu trữ khi thêm; nếu execution có plan thì test phải thuộc plan chưa ARCHIVED đó. |
+| TestExecution–RequirementVersion | N–N qua ExecutionRequirementVersion | Execution mới lưu ≥1 version từ toàn bộ link hoạt động đã review; snapshot, revision và tập version không sửa về sau. |
+| TestExecution–Defect | Một execution có 0..N defect; mỗi defect có 0..1 execution nguồn | EXECUTION bắt buộc nguồn FAILED ở service; CHECK SQL 002 bảo đảm EXECUTION có execution ID và MANUAL không có ID đó, FK ghép bảo vệ project của execution nguồn. |
+| Defect–RequirementVersion | N–N qua DefectRequirementVersion | EXECUTION sao tập version của nguồn; MANUAL chọn ≥1 approved baseline hiện hành. Tập này giữ nguyên sau khi requirement đổi. |
+| Defect–TestCase xác minh | Mỗi defect có 0..1 target test; mỗi test có thể xác minh nhiều defect | Pin revision và version IDs trong Defect. Target READY phủ đủ requirement nguồn, có link hợp lệ theo baseline hiện hành; retest kiểm tra cấu hình còn khớp. JSON version IDs không có FK. |
+| Defect–History–Execution | Defect 1–N history; mỗi history có 0..1 execution | Lần tạo có history NEW; mọi chuyển trạng thái lưu actor/note. Retest tạo execution mới và ghi lịch sử trong transaction, không thay testExecutionId nguồn trên Defect. |
 
-- **Ràng buộc duy nhất**: `UNIQUE (project_id, user_id)` (Mỗi user chỉ có 1 vai trò trong 1 dự án).
+Các FK tới project và hiện vật/version/lịch sử ghi rõ `onDelete: Restrict` trong schema. Đa số FK tới User, gồm Project.owner, dùng chính sách mặc định Prisma; riêng ProjectMember.user khai báo `onDelete: Restrict`. Không tự thêm Cascade. API lưu trữ hiện vật bằng status; không có xóa requirement/version/execution/defect. `DELETE /links/:id` xóa hàng RequirementTestCase hiện tại mà không xóa ExecutionRequirementVersion hoặc DefectRequirementVersion.
 
----
+Guard ở các dịch vụ hiện vật/thành viên chặn sửa khi project ARCHIVED. `ProjectsService.update` hiện là ngoại lệ quản trị: chỉ kiểm tra PM, chưa gọi `ensureEditable`, nên metadata/status của project lưu trữ vẫn có thể được sửa hoặc mở lại. `NotificationsService.read` cho thành viên cập nhật readAt của thông báo riêng cả khi project ARCHIVED. Project có cột revision không tự chứng minh API quản trị đã kiểm tra expectedRevision; chính sách cần nhóm xác nhận ở thiết kế chi tiết.
 
-### 2.4. Bảng `requirements` (Quản lý Yêu cầu Phần mềm)
+Chỉ số/ma trận là dữ liệu suy ra từ truy vấn, không có bảng TraceabilityMatrix/Dashboard; không có TraceabilityLink chứa cả requirement/test/defect, BROKEN, isDeleted, DefectComment hay SystemNotification trong schema hiện hành.
 
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh yêu cầu |
-| `req_code` | `VARCHAR(30)` | `NOT NULL` | - | Mã hiển thị, ví dụ: `REQ-001` (Duy nhất trong project) |
-| `project_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `projects(id)` ON DELETE CASCADE |
-| `title` | `VARCHAR(255)` | `NOT NULL` | - | Tiêu đề tóm tắt yêu cầu |
-| `description` | `TEXT` | `NOT NULL` | - | Chi tiết đặc tả & Acceptance Criteria |
-| `type` | `VARCHAR(30)` | `NOT NULL` | `'FUNCTIONAL'` | `FUNCTIONAL`, `NON_FUNCTIONAL`, `USER_STORY` |
-| `priority` | `VARCHAR(20)` | `NOT NULL` | `'MEDIUM'` | `HIGH`, `MEDIUM`, `LOW` |
-| `status` | `VARCHAR(30)` | `NOT NULL` | `'DRAFT'` | `DRAFT`, `UNDER_REVIEW`, `APPROVED`, `IN_DEVELOPMENT`, `VERIFIED`, `DEPRECATED` |
-| `current_version` | `VARCHAR(10)` | `NOT NULL` | `'v1.0'` | Phiên bản hiện hành |
-| `story_points` | `INTEGER` | `NULL` | `0` | Độ phức tạp theo Fibonacci |
-| `created_by_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `users(id)` |
-| `assigned_to_id` | `UUID` | `NULL, FK` | - | Khóa ngoại trỏ đến `users(id)` người phụ trách |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm tạo |
-| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật |
+## 5. Ví dụ khóa và lịch sử
 
-- **Ràng buộc duy nhất**: `UNIQUE (project_id, req_code)`.
-- **Chỉ mục**: `CREATE INDEX idx_requirements_project ON requirements(project_id, status);`
+**Các ID r1/r2/v12/v21/t1/e101 bên dưới là ký hiệu minh họa, không phải ID hoặc test result đã chạy.** Cùng bối cảnh project RQ trong hai tài liệu domain/truy vết.
 
----
+| Bảng | Dữ liệu minh họa và điều được bảo đảm |
+| --- | --- |
+| Requirement | r1 (RQ-REQ-001): currentVersionId=v13 (DRAFT), approvedVersionId=v12; r2 (RQ-REQ-002): currentVersionId=approvedVersionId=v21. |
+| RequirementVersion | (v12,r1,v2,sequence=2), (v13,r1,v3,sequence=3), (v21,r2,v1,sequence=1). UK `(requirementId,sequence)` chặn hai snapshot cùng thứ tự. |
+| RequirementTestCase | (r1,t1,reviewedVersionId=v12,VALID), (r2,t1,reviewedVersionId=v21,VALID). Hai yêu cầu cùng một test; không chèn lại cặp r1–t1. |
+| TestPlanCase | (p1,t1), (p2,t1). Một test nằm trong hai plan. |
+| TestExecution | e101: testCaseId=t1, testCaseRevision=1, snapshot test revision 1, PASSED. |
+| ExecutionRequirementVersion | PK (e101,v12) và (e101,v21). Chỉ lưu version IDs đúng lúc chạy, không chuyển v12 thành v13 khi baseline đổi. |
+| Defect / DefectRequirementVersion | RQ-BUG-001 nguồn e102 FAILED của TC-002; phiên bản nguồn là REQ-002 v1. Có thể chọn TC-002 hoặc test khác đủ điều kiện làm target retest, nhưng nguồn e102 giữ nguyên. |
 
-### 2.5. Bảng `requirement_versions` (Lịch sử Phiên bản Yêu cầu - Snapshots)
+## 6. Đối chiếu và điểm còn mở
 
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh snapshot |
-| `requirement_id` | `UUID` | `NOT NULL, FK` | - | Trỏ đến `requirements(id)` ON DELETE CASCADE |
-| `version_number` | `VARCHAR(10)` | `NOT NULL` | - | Phiên bản snapshot (Ví dụ: `v1.0`, `v1.1`) |
-| `title` | `VARCHAR(255)` | `NOT NULL` | - | Tiêu đề tại thời điểm snapshot |
-| `description` | `TEXT` | `NOT NULL` | - | Nội dung đặc tả tại thời điểm snapshot |
-| `type` | `VARCHAR(30)` | `NOT NULL` | - | Phân loại tại thời điểm đó |
-| `priority` | `VARCHAR(20)` | `NOT NULL` | - | Mức ưu tiên tại thời điểm đó |
-| `change_reason` | `TEXT` | `NULL` | - | Lý do sửa đổi yêu cầu |
-| `modified_by_id` | `UUID` | `NOT NULL, FK` | - | Người thực hiện sửa đổi trỏ đến `users(id)` |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm lưu snapshot |
+Đã đối chiếu tĩnh 15 model, tên bảng, scalar, các khóa ghép và quan hệ nullable với schema ngày 10/10/2026; xem xét RequirementsService, TestsService, execution.util, DefectsService và traceability.logic để giải thích các ràng buộc vượt FK. Không chạy migration hoặc test runtime trong lần rà soát tài liệu này.
 
-- **Ràng buộc duy nhất**: `UNIQUE (requirement_id, version_number)`.
-
----
-
-### 2.6. Bảng `test_plans` (Kế hoạch Kiểm thử)
-
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh kế hoạch kiểm thử |
-| `plan_code` | `VARCHAR(30)` | `NOT NULL` | - | Mã kế hoạch, ví dụ: `TP-001` |
-| `project_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `projects(id)` |
-| `title` | `VARCHAR(255)` | `NOT NULL` | - | Tên kế hoạch kiểm thử (Ví dụ: Sprint 1 Test Plan) |
-| `description` | `TEXT` | `NULL` | - | Mục tiêu, phạm vi và tiêu chí nghiệm thu đợt test |
-| `status` | `VARCHAR(20)` | `NOT NULL` | `'ACTIVE'` | `ACTIVE`, `COMPLETED`, `ARCHIVED` |
-| `start_date` | `DATE` | `NULL` | - | Ngày bắt đầu đợt kiểm thử |
-| `end_date` | `DATE` | `NULL` | - | Ngày kết thúc đợt kiểm thử |
-| `lead_tester_id` | `UUID` | `NOT NULL, FK` | - | Người chịu trách nhiệm chính trỏ đến `users(id)` |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm tạo |
-| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật |
-
----
-
-### 2.7. Bảng `test_cases` (Thư viện Ca Kiểm thử)
-
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh ca kiểm thử |
-| `test_code` | `VARCHAR(30)` | `NOT NULL` | - | Mã ca kiểm thử, ví dụ: `TC-001` |
-| `project_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `projects(id)` |
-| `test_plan_id` | `UUID` | `NULL, FK` | - | Khóa ngoại trỏ đến `test_plans(id)` ON DELETE SET NULL |
-| `title` | `VARCHAR(255)` | `NOT NULL` | - | Tiêu đề mục tiêu kiểm thử |
-| `preconditions` | `TEXT` | `NULL` | - | Tiền điều kiện để chạy test case |
-| `test_steps` | `JSONB` | `NOT NULL` | `'[]'::jsonb` | Mảng các bước kiểm thử tuần tự `[{step: 1, action: "...", data: "..."}]` |
-| `expected_result`| `TEXT` | `NOT NULL` | - | Kết quả mong đợi của hệ thống |
-| `priority` | `VARCHAR(20)` | `NOT NULL` | `'MEDIUM'` | `HIGH`, `MEDIUM`, `LOW` |
-| `status` | `VARCHAR(20)` | `NOT NULL` | `'READY'` | `DRAFT`, `READY`, `DEPRECATED` |
-| `needs_review` | `BOOLEAN` | `NOT NULL` | `false` | Cờ đánh dấu khi Requirement liên kết nâng version |
-| `author_id` | `UUID` | `NOT NULL, FK` | - | Người viết test case trỏ đến `users(id)` |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm tạo |
-| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật |
-
-- **Ràng buộc duy nhất**: `UNIQUE (project_id, test_code)`.
-
----
-
-### 2.8. Bảng `test_executions` (Lịch sử Thực thi Ca Kiểm thử)
-
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh lượt chạy kiểm thử |
-| `test_case_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `test_cases(id)` ON DELETE CASCADE |
-| `executed_by_id`| `UUID` | `NOT NULL, FK` | - | Người chạy test trỏ đến `users(id)` |
-| `status` | `VARCHAR(20)` | `NOT NULL` | - | `PASSED`, `FAILED`, `BLOCKED`, `SKIPPED` |
-| `actual_result` | `TEXT` | `NULL` | - | Kết quả thực tế quan sát được |
-| `execution_notes`| `TEXT` | `NULL` | - | Ghi chú thêm của Tester |
-| `duration_ms` | `INTEGER` | `NULL` | `0` | Thời gian thực thi (mili-giây) |
-| `executed_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm thực hiện test |
-
----
-
-### 2.9. Bảng `defects` (Theo dõi Lỗi Phần mềm - Bug Tracking)
-
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh lỗi |
-| `defect_code` | `VARCHAR(30)` | `NOT NULL` | - | Mã lỗi, ví dụ: `BUG-001` |
-| `project_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `projects(id)` |
-| `test_execution_id` | `UUID` | `NULL, FK` | - | Khóa ngoại trỏ đến `test_executions(id)` sinh ra lỗi này |
-| `title` | `VARCHAR(255)` | `NOT NULL` | - | Tóm tắt hiện tượng lỗi |
-| `description` | `TEXT` | `NOT NULL` | - | Mô tả chi tiết môi trường và lỗi |
-| `steps_to_reproduce` | `TEXT` | `NOT NULL` | - | Các bước để tái hiện lỗi |
-| `severity` | `VARCHAR(20)` | `NOT NULL` | `'MAJOR'` | `BLOCKER`, `CRITICAL`, `MAJOR`, `MINOR`, `TRIVIAL` |
-| `priority` | `VARCHAR(20)` | `NOT NULL` | `'MEDIUM'` | `HIGH`, `MEDIUM`, `LOW` |
-| `status` | `VARCHAR(20)` | `NOT NULL` | `'NEW'` | `NEW`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, `RETEST`, `CLOSED`, `REOPENED`, `REJECTED` |
-| `reporter_id` | `UUID` | `NOT NULL, FK` | - | Người báo lỗi trỏ đến `users(id)` |
-| `assignee_id` | `UUID` | `NULL, FK` | - | Lập trình viên xử lý trỏ đến `users(id)` |
-| `resolution_notes` | `TEXT` | `NULL` | - | Giải trình cách khắc phục lỗi |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm tạo |
-| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật |
-| `closed_at` | `TIMESTAMPTZ` | `NULL` | - | Thời điểm xác nhận đóng lỗi |
-
-- **Ràng buộc duy nhất**: `UNIQUE (project_id, defect_code)`.
-
----
-
-### 2.10. Bảng `traceability_links` (Ma trận Truy vết Hai chiều)
-
-| Tên Cột | Kiểu Dữ Liệu | Ràng Buộc | Giá Trị Mặc Định | Ý Nghĩa / Ghi Chú |
-| :--- | :--- | :--- | :--- | :--- |
-| `id` | `UUID` | `PRIMARY KEY` | `gen_random_uuid()` | Định danh mối liên kết |
-| `project_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `projects(id)` |
-| `requirement_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `requirements(id)` ON DELETE CASCADE |
-| `test_case_id` | `UUID` | `NOT NULL, FK` | - | Khóa ngoại trỏ đến `test_cases(id)` ON DELETE CASCADE |
-| `defect_id` | `UUID` | `NULL, FK` | - | Khóa ngoại trỏ đến `defects(id)` ON DELETE SET NULL (nếu test case fail) |
-| `link_type` | `VARCHAR(30)` | `NOT NULL` | `'COVERS'` | Loại liên kết (`COVERS`, `VERIFIES`, `DEFECT_OF`) |
-| `status` | `VARCHAR(20)` | `NOT NULL` | `'VALID'` | `VALID`, `NEEDS_REVIEW`, `BROKEN` |
-| `created_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm tạo liên kết |
-| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` | `CURRENT_TIMESTAMP` | Thời điểm cập nhật |
-
-- **Ràng buộc duy nhất**: `UNIQUE (requirement_id, test_case_id, defect_id)`.
-- **Chỉ mục tối ưu**:
-  - `CREATE INDEX idx_trace_req ON traceability_links(requirement_id);`
-  - `CREATE INDEX idx_trace_tc ON traceability_links(test_case_id);`
-  - `CREATE INDEX idx_trace_bug ON traceability_links(defect_id);`
+Quốc Hướng và Đức Huy cần xác nhận: bổ sung FK cho reviewedById/các JSON target có cần thiết ở thiết kế chi tiết; các tham chiếu còn ngoài phạm vi FK ghép SQL 002 sẽ được kiểm soát ở CSDL hay tiếp tục trong transaction. Các constraint về project/ownership đã liệt kê ở mục 3 không còn là đề xuất chưa tồn tại. Chênh lệch retest chọn target trước lần RESOLVED gần nhất được nêu ở [domain](DOMAIN_MODEL.md#7-điểm-cần-hai-thành-viên-xác-nhận), cần chốt quy tắc và xác minh ở Sprint 3/5; ERD không giả định đã có verificationSelectedAt.

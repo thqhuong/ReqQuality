@@ -1,0 +1,79 @@
+node : FAIL src/test/workspace.test.tsx
+At line:2 char:317
++ ... ($false))); node node_modules/jest/bin/jest.js --runInBand --runTests ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAIL src/test/workspace.test.tsx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+  Requirement workspace
+    × clearing the developer sends explicit null rather than omitting the assignment (304 ms)
+    ○ skipped list filters update server queries and retain list context through detail navigation
+    ○ skipped PM creates a draft with numeric points and a developer assignment
+    ○ skipped failed draft edit keeps input and sends the revision captured when opening
+    ○ skipped submits draft, approves only after confirmation, and archives with revision
+    ○ skipped baseline approval supports cancellation before any mutation
+    ○ skipped Tester compares immutable versions, reviews suspect links and unlinks
+    ○ skipped Tester links a case to a baseline requirement
+    ○ skipped archived project has no approval or editable requirement actions
+  Test planning and immutable executions
+    ○ skipped Tester creates a plan with dates and selected case membership
+    ○ skipped editing and archiving a plan uses its revision
+    ○ skipped case creation parses ordered steps and associates selected plans
+    ○ skipped editing case preserves steps and sends expected revision
+    ○ skipped prevents execution for DRAFT case state
+    ○ skipped prevents execution for SUSPECT case state
+    ○ skipped prevents execution for UNLINKED case state
+    ○ skipped execution submits frozen baseline IDs and revision, then offers defect creation
+    ○ skipped case review and archive commands have required baseline or revision
+    ○ skipped execution history renders immutable evidence and supports query filters
+  Defect lifecycle and role controls
+    ○ skipped manual defect explicitly targets baseline versions
+    ○ skipped execution-sourced defect pre-fills immutable reproduction evidence
+    ○ skipped PM assigns only developers and can reject a new defect with a reason
+    ○ skipped PM cannot assign or reject a RESOLVED defect
+    ○ skipped PM cannot assign or reject a RETEST defect
+    ○ skipped PM cannot assign or reject a CLOSED defect
+    ○ skipped PM cannot assign or reject a REJECTED defect
+    ○ skipped only the assigned developer can start work
+    ○ skipped unassigned developer sees no write action
+    ○ skipped assigned developer resolves with repair evidence
+    ○ skipped Tester selects a valid verification target before retest
+    ○ skipped fresh retest submits observed result instead of directly closing a defect
+    ○ skipped mine and status filters request the current user
+  Evidence views and workspace navigation
+    ○ skipped matrix combines coverage, search and open-defect filters
+    ○ skipped dashboard presents metrics and navigable attention items
+    ○ skipped empty dashboard does not invent ratios or repair time
+    ○ skipped notifications use backend entity names and persist read commands
+    ○ skipped report downloads server CSV and prints only after data is loaded
+    ○ skipped report export errors remain actionable
+    ○ skipped project picker resets context and mobile navigation closes on route selection
+
+  ● Requirement workspace › clearing the developer sends explicit null rather than omitting the assignment
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 0
+
+      Object {
+    -   "assignedToId": null,
+        "changeReason": "Remove assignment",
+        "expectedRevision": 4,
+      }
+
+      431 |     change(/Lý do thay đổi/, "Remove assignment", form);
+      432 |     save(dialog, "Lưu bản nháp");
+    > 433 |     expect((await sent("requirements/r1", "PATCH")).body).toMatchObject({
+          |                                                           ^
+      434 |       assignedToId: null, expectedRevision: 4, changeReason: "Remove assignment",
+      435 |     });
+      436 |     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+
+      at Object.<anonymous> (src/test/workspace.test.tsx:433:59)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 38 skipped, 39 total
+Snapshots:   0 total
+Time:        2.022 s, estimated 16 s
+Ran all test suites within paths "src/test/workspace.test.tsx".

@@ -1,0 +1,76 @@
+
+> reqquality-backend@1.0.0 test:cov
+> jest --runInBand --coverage
+
+npm.cmd : PASS test/domain-edge.integration.spec.ts (8.301 s)
+At line:2 char:112
++ ... ma=public'; npm.cmd run test:cov > ../../tmp/sprint4-20261108/backend ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS test/domai...ec.ts (8.301 s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+PASS test/app.integration.spec.ts
+PASS test/sprint4.integration.spec.ts
+PASS src/modules/domain/domain.spec.ts
+PASS test/export-filter.spec.ts
+PASS test/project-access.spec.ts
+-----------------------------|---------|----------|---------|---------|-------------------------------------
+File                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-----------------------------|---------|----------|---------|---------|-------------------------------------
+All files                    |   97.58 |    90.59 |   98.71 |   98.34 |
+ src                         |   96.55 |      100 |     100 |   95.65 |
+  app.module.ts              |     100 |      100 |     100 |     100 |
+  health.controller.ts       |    92.3 |      100 |     100 |   88.88 | 15
+ src/common                  |   87.03 |    61.11 |     100 |     100 |
+  access.module.ts           |     100 |      100 |     100 |     100 |
+  access.service.ts          |     100 |      100 |     100 |     100 |
+  api-exception.filter.ts    |   77.41 |    41.66 |     100 |     100 | 18,21-25
+  auth.types.ts              |     100 |      100 |     100 |     100 |
+ src/common/decorators       |      80 |      100 |       0 |     100 |
+  roles.decorator.ts         |      80 |      100 |       0 |     100 |
+ src/common/guards           |     100 |      100 |     100 |     100 |
+  roles.guard.ts             |     100 |      100 |     100 |     100 |
+ src/modules/auth            |   99.03 |    96.55 |     100 |     100 |
+  auth.controller.ts         |     100 |      100 |     100 |     100 |
+  auth.module.ts             |   92.85 |    66.66 |     100 |     100 | 12
+  auth.service.ts            |     100 |      100 |     100 |     100 |
+  jwt-auth.guard.ts          |     100 |      100 |     100 |     100 |
+  login-throttle.guard.ts    |     100 |      100 |     100 |     100 |
+  public.decorator.ts        |     100 |      100 |     100 |     100 |
+ src/modules/defects         |   93.79 |    78.68 |     100 |   93.47 |
+  defects.controller.ts      |     100 |      100 |     100 |     100 |
+  defects.module.ts          |     100 |      100 |     100 |     100 |
+  defects.service.ts         |   92.03 |    78.68 |     100 |   91.81 | 122,156,161,240,259,264,327,335,379
+ src/modules/domain          |   98.21 |      100 |     100 |   98.03 |
+  domain.util.ts             |   98.21 |      100 |     100 |   98.03 | 53
+ src/modules/exports         |     100 |      100 |     100 |     100 |
+  exports.module.ts          |     100 |      100 |     100 |     100 |
+ src/modules/metrics         |     100 |      100 |     100 |     100 |
+  metrics.module.ts          |     100 |      100 |     100 |     100 |
+ src/modules/notifications   |     100 |      100 |     100 |     100 |
+  notifications.module.ts    |     100 |      100 |     100 |     100 |
+ src/modules/projects        |   97.67 |    76.92 |      90 |   98.61 |
+  projects.controller.ts     |   91.66 |      100 |   77.77 |   94.73 | 40
+  projects.module.ts         |     100 |      100 |     100 |     100 |
+  projects.service.ts        |     100 |    76.92 |     100 |     100 | 15-19,49-50,62-71
+ src/modules/requirements    |   97.93 |    85.71 |     100 |    97.8 |
+  requirements.controller.ts |     100 |      100 |     100 |     100 |
+  requirements.module.ts     |     100 |      100 |     100 |     100 |
+  requirements.service.ts    |   97.01 |    85.71 |     100 |   96.92 | 226,239
+ src/modules/tests           |   99.54 |    94.59 |     100 |   99.52 |
+  execution.util.ts          |     100 |      100 |     100 |     100 |
+  tests.controller.ts        |     100 |      100 |     100 |     100 |
+  tests.module.ts            |     100 |      100 |     100 |     100 |
+  tests.service.ts           |    99.3 |    93.84 |     100 |   99.28 | 419
+ src/modules/traceability    |     100 |      100 |     100 |     100 |
+  traceability.controller.ts |     100 |      100 |     100 |     100 |
+  traceability.logic.ts      |     100 |      100 |     100 |     100 |
+  traceability.module.ts     |     100 |      100 |     100 |     100 |
+  traceability.service.ts    |     100 |      100 |     100 |     100 |
+-----------------------------|---------|----------|---------|---------|-------------------------------------
+
+Test Suites: 6 passed, 6 total
+Tests:       109 passed, 109 total
+Snapshots:   0 total
+Time:        16.87 s, estimated 18 s
+Ran all test suites.

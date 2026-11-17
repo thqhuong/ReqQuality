@@ -1,0 +1,67 @@
+name: reqquality
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: reqquality
+      POSTGRES_USER: reqquality
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-reqquality_local_only}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reqquality -d reqquality"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://reqquality:${POSTGRES_PASSWORD:-reqquality_local_only}@postgres:5432/reqquality?schema=public
+      JWT_SECRET: ${JWT_SECRET:-local-demo-secret-change-before-public-deploy-2026}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+    ports:
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  seed:
+    profiles: ["tools"]
+    build:
+      context: ./backend
+      target: development
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://reqquality:${POSTGRES_PASSWORD:-reqquality_local_only}@postgres:5432/reqquality?schema=public
+    command: ["npm", "run", "prisma:seed"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

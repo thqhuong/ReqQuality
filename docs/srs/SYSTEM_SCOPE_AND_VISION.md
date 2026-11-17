@@ -1,105 +1,117 @@
-# TẦM NHÌN, MỤC TIÊU & XÁC ĐỊNH PHẠM VI HỆ THỐNG (SYSTEM VISION, OBJECTIVES & SCOPE DEFINITION)
+# Tầm nhìn và phạm vi hệ thống ReqQuality
 
-> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM  
-> **Đề tài (STT 119)**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm  
-> **Tên hệ thống**: **ReqQuality** (Software Requirement & Quality Management System)  
-> **Người thực hiện**: **Trần Hữu Quốc Hướng** (MSSV: `24520644` - Trưởng nhóm)  
-> **Sprint phụ trách**: Sprint 1 (07/09/2026 - 20/09/2026)  
-> **Mã tài liệu**: `DOC-SCOPE-01` | Phiên bản: `v1.0`
+> Mã tài liệu: DOC-SCOPE-01 · Phiên bản: 2.0 · Ngày rà soát: 10/10/2026.
+> Nhóm 05 — SE121 · Quốc Hướng (trưởng nhóm), Đức Huy.
+> **Trạng thái: Bản phân tích đã được AI rà soát, chờ hai thành viên xác nhận.**
 
----
+Phạm vi và lịch chính thức lấy từ [Noi Dung.md](../../Noi%20Dung.md), bản tóm tắt [đề cương Nhóm 05](../../charter/De%20Cuong%20DA1%20-%20Nhom05.docx). Bản này đồng bộ với [SRS bổ sung](IMPLEMENTATION_AMENDMENT.md), [mô hình](../architecture/IMPLEMENTATION_MODEL.md) và mã/schema hiện có; không thay thế phê duyệt của hai thành viên hoặc GVHD. Bản trước rà soát giữ tại [archive](../archive/sprint2-pre-review-20261010/srs/SYSTEM_SCOPE_AND_VISION.md).
 
-## 1. Bài toán Thực tế & Bối cảnh (Problem Statement & Context)
+| Kiểm soát | Nội dung |
+| --- | --- |
+| Trưởng nhóm / phụ trách yêu cầu | Trần Hữu Quốc Hướng — 24520644 |
+| Phối hợp dữ liệu/SQA | Nguyễn Lê Đức Huy — 24520680 |
+| Review của nhóm | Quốc Hướng: chờ xác nhận; Đức Huy: chờ xác nhận |
+| Kỳ phân tích | Sprint 2, 28/09–11/10/2026 |
+| Giới hạn bằng chứng | Rà soát tài liệu/mã tĩnh ngày 10/10; chưa chạy runtime/test/UAT, chưa xác nhận Figma trực tiếp hoặc deployment |
 
-### 1.1. Bối cảnh thực tế tại các nhóm phần mềm quy mô nhỏ
-Tại các dự án phần mềm quy mô vừa và nhỏ (đặc biệt là các dự án nhóm đại học, startup hoặc nhóm Agile 3-10 người):
-- **Hiện vật bị phân mảnh (Artifact Fragmentation)**:
-  - Yêu cầu khách hàng và phân tích chức năng lưu trong Google Docs hoặc Microsoft Word.
-  - Backlog và công việc hàng ngày quản lý trên Trello, Notion hoặc Jira một cách rời rạc.
-  - Kế hoạch kiểm thử và ca kiểm thử (Test Cases) lưu trong các bảng tính Google Sheets/Excel.
-  - Báo cáo lỗi (Defects/Bugs) được trao đổi qua tin nhắn (Slack/Zalo/Discord) hoặc mở Issue trên GitHub không liên kết ngược lại với yêu cầu ban đầu.
-- **Hệ quả nghiêm trọng**:
-  1. **Thiếu khả năng truy vết (Lack of Traceability)**: Khi khách hàng yêu cầu thay đổi một tính năng, nhóm phát triển không biết chính xác có bao nhiêu Test Case bị lỗi thời, và những Defect nào đang tồn tại thuộc về tính năng đó.
-  2. **Yêu cầu bị bỏ sót (Orphan Requirements)**: Rất nhiều tính năng được đặc tả nhưng hoàn toàn không có Test Case nào kiểm tra, dẫn tới việc phát hiện lỗi trễ ở môi trường Production.
-  3. **Lãng phí nguồn lực kiểm thử**: Tester kiểm thử lại các kịch bản không còn phù hợp với phiên bản yêu cầu mới.
+## 1. Bài toán và tầm nhìn
 
-### 1.2. Phát biểu bài toán (Formal Problem Statement)
-> *"Các nhóm phát triển phần mềm quy mô nhỏ đang thiếu một giải pháp thống nhất, trực quan và chi phí thấp để quản lý đồng bộ từ Yêu cầu phần mềm (Requirements) đến Kế hoạch & Ca kiểm thử (Test Cases) và Theo dõi Lỗi (Defects), dẫn đến việc mất kiểm soát thay đổi, giảm sút chất lượng sản phẩm và khó khăn trong việc đánh giá mức độ sẵn sàng phát hành của phần mềm."*
+Trong nhóm phát triển phần mềm nhỏ, yêu cầu, ca kiểm thử và lỗi thường nằm ở nhiều công cụ/tài liệu. Khi yêu cầu thay đổi, nhóm khó nhận biết ca kiểm thử nào cần rà soát và bằng chứng/lỗi nào liên quan tới phiên bản cũ.
 
----
-
-## 2. Tầm nhìn Sản phẩm (Product Vision)
-
-Dự án **ReqQuality** hướng tới xây dựng một nền tảng Web quản trị hiện vật Kỹ thuật Phần mềm tập trung, đóng vai trò là "Single Source of Truth" cho toàn bộ chu trình đảm bảo chất lượng phần mềm từ yêu cầu đến lỗi:
-
-$$\text{Tập trung hóa Yêu cầu} \longrightarrow \text{Chuẩn hóa Kiểm thử} \longrightarrow \text{Minh bạch hóa Lỗi} \longrightarrow \text{Khép kín Chuỗi Truy vết}$$
-
----
-
-## 3. Mục tiêu Cốt lõi của Dự án (Core Objectives)
-
-Tuân thủ nguyên tắc SMART (Specific, Measurable, Achievable, Relevant, Time-bound):
-
-1. **Quản lý Tập trung Dự án & Phân quyền (RBAC)**:
-   - Hỗ trợ tạo và quản lý dự án, mời thành viên tham gia với 3 vai trò độc lập: **Project Manager (PM)**, **Developer (Dev)**, và **Tester**.
-2. **Quản trị Yêu cầu & Kiểm soát Phiên bản**:
-   - Số hóa việc tạo, phân loại (FR, NFR, User Story), ước lượng Story Points, sắp xếp mức độ ưu tiên (MoSCoW).
-   - Duy trì lịch sử phiên bản (`v1.0`, `v1.1`,...) và snapshot nội dung mỗi khi có sửa đổi được phê duyệt.
-3. **Quản trị Kiểm thử Toàn diện (Test Management)**:
-   - Cho phép thiết lập Test Plan, quản lý thư viện Test Case (tiền điều kiện, các bước thực hiện, kết quả mong đợi).
-   - Thực thi kiểm thử (Test Execution) và ghi nhận trạng thái: Passed, Failed, Blocked, Skipped.
-4. **Vòng đời Theo dõi Lỗi (Defect Tracking Lifecycle)**:
-   - Cho phép ghi nhận Bug trực tiếp từ Test Execution bị thất bại, tự động gán liên kết truy vết.
-   - Quản lý trạng thái lỗi qua máy trạng thái chuẩn (New $\rightarrow$ Assigned $\rightarrow$ Open $\rightarrow$ Resolved $\rightarrow$ Closed).
-5. **Ma trận Truy vết Hai chiều (Bidirectional Traceability Matrix)**:
-   - Cung cấp giao diện ma trận trực quan liên kết: $\text{Requirement} \longleftrightarrow \text{Test Case} \longleftrightarrow \text{Bug}$.
-   - Tự động phát hiện và cảnh báo các "Yêu cầu mồ côi" (Requirement chưa có Test Case) và "Test Case lỗi thời" (Stale Test Case khi Requirement nâng phiên bản).
-6. **Dashboard Tiến độ & Chỉ số Chất lượng**:
-   - Trực quan hóa tỷ lệ hoàn thành yêu cầu, tỷ lệ Test Case thành công (Pass Rate), mật độ lỗi (Defect Density), và xuất báo cáo tiến độ định kỳ.
-
----
-
-## 4. Phân định Phạm vi Dự án (Scope Definition)
-
-Dựa trên đề cương chính thức đã phê duyệt ([`charter/De Cuong DA1 - Nhom05.docx`](file:///d:/Hoc/HK5/SE121%20-%20Đồ%20án%201/charter/De%20Cuong%20DA1%20-%20Nhom05.docx)), ranh giới phạm vi của Đồ án 1 được quy định rõ ràng:
-
-### 4.1. Trong phạm vi Đồ án 1 (In-Scope)
-- **Ứng dụng Web nội bộ**: Triển khai trên nền tảng Web với kiến trúc client-server (React + TypeScript frontend, NestJS REST API backend, PostgreSQL database).
-- **Phân quyền 3 vai trò dự án**:
-  - `Project Manager`: Quản trị dự án, quản trị thành viên, phê duyệt yêu cầu, xem dashboard toàn diện, xuất báo cáo.
-  - `Developer`: Xem danh sách yêu cầu được giao, cập nhật tiến độ, tiếp nhận và xử lý lỗi được gán.
-  - `Tester`: Lập kế hoạch kiểm thử, thiết kế ca kiểm thử, thực thi test case, ghi nhận bug, theo dõi và đóng bug sau khi retest.
-- **Luồng nghiệp vụ lõi (Core Workflow)**:
-  - Vận hành mượt mà chuỗi truy vết từ lúc tạo Requirement $\rightarrow$ Tạo Test Case tương ứng $\rightarrow$ Chạy Test Case $\rightarrow$ Tạo Bug khi fail $\rightarrow$ Fix Bug $\rightarrow$ Retest & Pass $\rightarrow$ Đóng Bug.
-- **Môi trường triển khai demo**:
-  - Frontend: Vercel.
-  - Backend: Render.
-  - Database: Supabase (PostgreSQL).
-  - Phương án dự phòng: Chạy Docker Container / Localhost khi báo cáo nghiệm thu.
-
-### 4.2. Ngoài phạm vi Đồ án 1 (Out-of-Scope / Dành cho Đồ án 2)
-Để đảm bảo tính khả thi, chiều sâu học thuật về Domain Model và sự tập trung cao độ vào nghiệp vụ cốt lõi trong thời gian từ 07/09/2026 đến 26/12/2026, các hạng mục sau **nghiêm cấm đưa vào phạm vi Đồ án 1**:
-- ❌ **Tích hợp sâu mã nguồn**: Không tích hợp GitHub/GitLab webhook, không theo dõi Commit hash hay Pull Request (sẽ làm trong Đồ án 2: Chuỗi truy vết $\text{Req} \rightarrow \text{Commit} \rightarrow \text{Test} \rightarrow \text{Bug}$).
-- ❌ **Hệ thống CI/CD & Phân tích tĩnh**: Không tự động hóa pipeline GitHub Actions, SonarQube, Code Coverage hay Quality Gate.
-- ❌ **Tính năng Trí tuệ Nhân tạo / RAG / LLM**: Tuân thủ tuyệt đối chỉ dẫn trong đề cương, không phát triển tính năng AI/LLM tự sinh test case hoặc phân tích tự động trong Đồ án 1.
-- ❌ **Ứng dụng di động (Mobile App)**: Không phát triển ứng dụng React Native / Flutter.
-- ❌ **Kiến trúc Microservices phức tạp**: Hệ thống Đồ án 1 áp dụng kiến trúc Modular Monolith với NestJS để tối ưu thời gian phát triển và tính ổn định khi demo.
-
----
-
-## 5. Chân dung Người dùng & Đối tượng Thụ hưởng (Stakeholder Personas)
+ReqQuality là ứng dụng web nội bộ giúp quản lý các hiện vật này trong một project và truy vết **Requirement → Test Case → Bug**. Trọng tâm Đồ án 1 là domain model và hiệu lực bằng chứng truy vết. Test Execution nằm giữa test case và lỗi để giữ kết quả thực tế, revision test và phiên bản yêu cầu tại lúc phát hiện.
 
 ```mermaid
-graph TD
-    subgraph Stakeholders ["Đối Tượng Người Dùng Hệ Thống ReqQuality"]
-        PM["1. Project Manager (Quốc Hướng)<br/>- Quản lý phạm vi & tiến độ<br/>- Kiểm soát yêu cầu & phiên bản<br/>- Theo dõi chỉ số chất lượng tổng thể"]
-        DEV["2. Developer (Đức Huy / Quốc Hướng)<br/>- Xem đặc tả yêu cầu & tiêu chí AC<br/>- Sửa chữa mã nguồn theo lỗi báo cáo<br/>- Cập nhật trạng thái sửa lỗi"]
-        TESTER["3. Tester / QA Engineer (Đức Huy)<br/>- Thiết kế ca kiểm thử bao phủ yêu cầu<br/>- Ghi nhận kết quả thực thi kiểm thử<br/>- Mở và quản lý vòng đời lỗi"]
-    end
+flowchart LR
+    REQ["Requirement + approved baseline"] --> LINK["RequirementTestCase"]
+    LINK --> TC["Test Case + revision"]
+    TC --> EXEC["Test Execution + snapshot + tập version"]
+    EXEC --> BUG["Defect từ FAILED"]
+    MANUAL["Lỗi phát hiện thủ công"] --> BUG2["Defect + phiên bản yêu cầu"]
+    BUG2 --> VERSION["RequirementVersion lúc phát hiện"]
 ```
 
-| Tiêu chí | Project Manager (PM) | Developer (Dev) | Tester (QA) |
-| :--- | :--- | :--- | :--- |
-| **Nhu cầu chính** | Nắm bắt tiến độ dự án, kiểm soát biến động yêu cầu, báo cáo chất lượng cho ban lãnh đạo. | Hiểu rõ tiêu chí nghiệm thu (Acceptance Criteria), biết chính xác lỗi nào cần sửa và thuộc tính năng nào. | Thiết kế kịch bản test nhanh chóng, biết rõ yêu cầu nào chưa có test case, quản lý tình trạng xử lý lỗi. |
-| **Thách thức lớn nhất** | Mất dấu yêu cầu khi tài liệu thay đổi; không biết tỷ lệ bao phủ test của toàn bộ dự án. | Yêu cầu mô tả chung chung, tái hiện lỗi khó khăn vì thiếu thông tin bước thực hiện và môi trường. | Khó theo dõi lại lỗi cũ sau khi yêu cầu được cập nhật phiên bản mới. |
-| **Kỳ vọng vào ReqQuality** | Dashboard trực quan, ma trận truy vết tức thời, xuất báo cáo PDF tiến độ định kỳ chuẩn xác. | Giao diện tinh gọn, thông tin lỗi rõ ràng (Steps to reproduce, Expected vs Actual result). | Quy trình tạo Test Case gắn chặt với Requirement, tạo Bug chỉ bằng 1 cú nhấp chuột từ Test Run thất bại. |
+Không dùng sự tồn tại link để suy ra test đã chạy hoặc requirement đã đạt. Không dùng PASS của phiên bản cũ xác minh baseline mới.
+
+## 2. Mục tiêu và người dùng
+
+| Vai trò theo project | Nhu cầu | Trách nhiệm chính |
+| --- | --- | --- |
+| PM | Kiểm soát phạm vi, baseline, thành viên, tiến độ | Quản trị project/member; quản lý yêu cầu/duyệt; phân công/reject lỗi; tổng hợp báo cáo |
+| Developer | Hiểu đúng yêu cầu và tái hiện lỗi | Tạo/sửa working head DRAFT, gửi duyệt; xử lý lỗi được giao đến RESOLVED |
+| Tester | Biết nội dung cần kiểm tra và giữ bằng chứng đúng version | Plan/case/link/review, execution, tạo lỗi, retest đóng/mở lại |
+
+Một người có thể giữ vai trò khác nhau ở các project. JWT nhận diện, ProjectMember quyết định quyền. Người dùng xác thực có thể tạo project mới và trở thành PM trong project đó. Role switcher/prototype không thay thế RBAC ở API.
+
+Mục tiêu sản phẩm là luồng quản lý yêu cầu, lập/thực thi kiểm thử và ghi lỗi chạy với dữ liệu mẫu, ba vai trò đúng quyền; có dashboard, thông báo, xuất báo cáo và hướng dẫn chạy. Đạt mục tiêu phải có bằng chứng thao tác/kiểm thử, không chỉ bản đặc tả.
+
+## 3. Trong phạm vi Đồ án 1
+
+| Cụm chức năng | Nội dung đã mô tả trong phân tích | Story |
+| --- | --- | --- |
+| Project/member | Đăng ký/đăng nhập, project, membership, danh tính và chuyển project; thêm tài khoản đã đăng ký bằng email | US-01–US-04 |
+| Yêu cầu/backlog | FR/NFR/User Story, tìm/lọc, AC riêng, snapshot và baseline, lịch sử; backlog là tập USER_STORY | US-05–US-09 |
+| Kiểm thử | Test Plan, Test Case, nhiều–nhiều plan/case và requirement/case; rà soát theo baseline | US-10–US-13 |
+| Execution/lỗi | Bằng chứng bất biến, FAILED/thủ công, vòng đời lỗi, retest mới, source và history | US-14–US-18 |
+| Truy vết | Ma trận hai chiều, orphan, suspect, nguồn phát hiện và hiệu lực hiện hành/lịch sử | US-19–US-22 |
+| Chỉ số/báo cáo | Coverage/pass rate/phân bố lỗi; thông báo trong ứng dụng; CSV/HTML/in PDF hỗ trợ tổng hợp | US-23–US-25; thông báo US-16/US-21 |
+
+Các điều chỉnh cách diễn đạt bám hợp đồng hiện có: chưa gửi email mời; chưa refresh-token; version dùng v1/v2…; không cam kết có công cụ diff tự động hay Kanban; xuất dữ liệu/tổng hợp không đồng nghĩa tự tạo/nộp báo cáo học phần.
+
+### Luồng lõi và ràng buộc
+
+1. Tạo yêu cầu/snapshot DRAFT, gửi duyệt đúng revision và PM approve thành baseline.
+2. Tester tạo READY case, link một/nhiều baseline; case có thể nằm trong nhiều Test Plans.
+3. Tester ghi execution với snapshot/revision test và toàn bộ tập baseline. FAILED có thể tạo một/nhiều lỗi; có thể tạo MANUAL với baseline liên quan.
+4. PM giao lỗi; Developer được giao start/resolve; Tester xác nhận target và retest mới để CLOSED/REOPENED/RETEST.
+5. Lưu nháp/submit không đổi baseline. Approval mới đổi baseline và đánh link suspect; review từng link không tạo PASS; PASS không tự review. Sửa test, archive yêu cầu/test hoặc thay tập liên kết cũng có thể làm execution cũ không còn hiện hành mà không có approval mới.
+6. Archive/deprecate giữ lịch sử. Các mutation requirement, plan/case/link/execution/defect và membership bị chặn khi project ARCHIVED; PM quản trị metadata/trạng thái project và thành viên đánh dấu thông báo của mình đã đọc là ngoại lệ hiện có. Chính sách PM mở lại project cần nhóm xác nhận.
+7. VERIFIED của ma trận là kết quả tổng hợp, phân biệt Requirement.status. Enum IN_DEVELOPMENT/VERIFIED hiện chưa có luồng API thao tác tiến độ riêng.
+
+Quy tắc retest mục tiêu yêu cầu chọn/xác nhận target sau lần RESOLVED gần nhất. Mã tĩnh chưa cưỡng chế thứ tự thời gian này; hạn chế ở [US-17 và mục 5](USER_STORIES_DETAILED.md), không ghi là đã nghiệm thu.
+
+## 4. Ngoài phạm vi Đồ án 1
+
+- AI/LLM/RAG, chatbot, tự sinh test bằng AI hoặc phân tích mã nguồn bằng AI.
+- GitHub/GitLab integration, webhook, commit/pull-request/release traceability.
+- Tính năng quản lý CI/CD, code coverage/static analysis/Quality Gate cho dự án khách hàng.
+- Mobile app, microservices, observability phức tạp và production quy mô lớn.
+
+Bộ prompt được lưu như tài liệu quá trình làm đồ án; không biến thành tính năng AI của ReqQuality. Jest/React Testing Library/integration tests và đo coverage mã ứng dụng là hoạt động phát triển/kiểm thử của nhóm, không phải tính năng DevQualityOps trong sản phẩm Đồ án 1.
+
+## 5. Kiến trúc đã chốt
+
+```mermaid
+flowchart TD
+    WEB["React + TypeScript — Vercel"] --> API["NestJS REST API — Render"]
+    API --> DB["PostgreSQL + Prisma — Supabase"]
+    LOCAL["Docker / local — phương án demo dự phòng"] -.-> WEB
+    LOCAL -.-> API
+    LOCAL -.-> DB
+```
+
+Web Client → REST API → Application Services → PostgreSQL; JWT + RBAC theo project. Không dùng Google Cloud Run. Cấu hình/hướng dẫn hoặc tên nền tảng không phải bằng chứng đã deploy; kết quả runtime phải ghi ngày/môi trường riêng.
+
+## 6. Yêu cầu chất lượng và cách kiểm chứng
+
+| Nhóm | Yêu cầu/tiêu chí phân tích | Kiểm chứng cần có |
+| --- | --- | --- |
+| Toàn vẹn và truy vết | Giữ snapshot/lịch sử; không dùng PASS stale; không nhân coverage vì nhiều lỗi | Review domain/ERD và test tình huống nhiều link, baseline đổi, archive |
+| Phân quyền | Vai trò theo membership; ID tham chiếu cùng project; Developer không approve/close | Tình huống API vượt quyền, đổi ID project; luồng ba vai trò |
+| Tính khả dụng | UI tiếng Việt; loading/error/empty/read-only; giữ form khi lỗi; keyboard/focus | Kiểm tra thao tác và responsive, không dùng build thay cho UI test |
+| Chỉ số | Coverage liên kết/baseline riêng; pass rate theo cấu hình hiện hành; null khi mẫu số 0 | Đối chiếu dữ liệu mẫu và định nghĩa SQA |
+| Khả năng chạy demo | Hướng dẫn local; Vercel/Render/Supabase; Docker/local dự phòng | Thử từ môi trường sạch, health và luồng chính; ghi riêng mức kiểm chứng |
+| Hiệu năng và dễ làm quen | Mục tiêu tham khảo trong nghiên cứu cũ chưa phải ngưỡng đã được nhóm xác nhận | Chốt tải/dữ liệu/môi trường và cách đo trước khi ghi kết quả đạt |
+
+ISO/IEC 25010 dùng làm tài liệu nghiên cứu/định hướng tiêu chí chất lượng; không ghi ứng dụng có chứng nhận hoặc điểm ISO tổng hợp. Các giá trị 200 ms/500 ms/15 phút trong bản nghiên cứu cũ chưa có bằng chứng đo trong đợt rà soát này.
+
+## 7. Đầu ra Sprint 2 và điều kiện chốt
+
+| Phụ trách | Đầu ra | Điều kiện xác nhận |
+| --- | --- | --- |
+| Quốc Hướng — trưởng nhóm | Backlog, User Story/AC, Use Case/actor, domain Project/Requirement/Version | Đối chiếu phạm vi và review chéo với Đức Huy |
+| Đức Huy | ERD, Test Plan/Case/Execution/Defect, traceability và hiệu lực bằng chứng | Đối chiếu SRS/domain và review chéo với Quốc Hướng |
+| Cả hai | Bảng quyết định/hạn chế, kế hoạch Sprint 3, báo cáo ngày 11/10 | Xác nhận nội dung thực tế, ngày kết quả và minh chứng; xuất Nhom05_20261011.pdf |
+
+Sprint 3, 12/10–25/10: Quốc Hướng thiết kế frontend/project/member/backlog/UI PM; Đức Huy thiết kế backend/database/JWT/membership/API nền tảng. Lịch chính thức giữ 07/09–26/12/2026; Sprint 1 chỉ tìm hiểu; Sprint 8 ngắn 21/12–26/12. Bản prototype/mã chuẩn bị trước được dùng đối chiếu, không tự tính như công việc hai tuần vừa qua.
+
+Các câu hỏi nghiệp vụ còn cần nhóm xác nhận được giữ tại [User Stories, mục 5](USER_STORIES_DETAILED.md) và [Use Case UC-01](USE_CASE_SPECIFICATIONS.md). Bản rà soát ngày 10/10 chuẩn bị đầu ra để nhóm review; chưa tự ghi “hai thành viên đã nghiệm thu”.

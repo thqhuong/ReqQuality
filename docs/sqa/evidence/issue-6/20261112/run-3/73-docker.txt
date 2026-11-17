@@ -1,0 +1,19 @@
+$ docker compose --project-name reqquality-verify-1794452919323-5d5d064f --env-file /home/runner/work/ReqQuality/ReqQuality/.local/docker-runtime/reqquality-verify-1794452919323-5d5d064f/compose.env --file /home/runner/work/ReqQuality/ReqQuality/project/docker-compose.yml --profile tools down --volumes --remove-orphans --timeout 20
+ Container reqquality-verify-1794452919323-5d5d064f-frontend-1  Stopping
+ Container reqquality-verify-1794452919323-5d5d064f-frontend-1  Stopped
+ Container reqquality-verify-1794452919323-5d5d064f-frontend-1  Removing
+ Container reqquality-verify-1794452919323-5d5d064f-frontend-1  Removed
+ Container reqquality-verify-1794452919323-5d5d064f-backend-1  Stopping
+ Container reqquality-verify-1794452919323-5d5d064f-backend-1  Stopped
+ Container reqquality-verify-1794452919323-5d5d064f-backend-1  Removing
+ Container reqquality-verify-1794452919323-5d5d064f-backend-1  Removed
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Stopping
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Stopped
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Removing
+ Container reqquality-verify-1794452919323-5d5d064f-postgres-1  Removed
+ Volume reqquality-verify-1794452919323-5d5d064f_postgres_data  Removing
+ Network reqquality-verify-1794452919323-5d5d064f_default  Removing
+ Network reqquality-verify-1794452919323-5d5d064f_default  Removed
+ Volume reqquality-verify-1794452919323-5d5d064f_postgres_data  Removed
+
+exit=0

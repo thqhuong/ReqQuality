@@ -1,0 +1,9 @@
+$ docker compose --project-name reqquality-verify-1794452919323-5d5d064f --env-file /home/runner/work/ReqQuality/ReqQuality/.local/docker-runtime/reqquality-verify-1794452919323-5d5d064f/compose.env --file /home/runner/work/ReqQuality/ReqQuality/project/docker-compose.yml --profile tools run --rm --no-deps seed
+
+> reqquality-backend@1.0.0 prisma:seed
+> ts-node prisma/seed.ts
+
+ECOMM sample already exists; existing data preserved.
+Safe seed complete. Re-running preserves all existing records and passwords.
+
+exit=0

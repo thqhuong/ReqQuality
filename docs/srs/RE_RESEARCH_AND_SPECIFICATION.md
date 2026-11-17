@@ -1,9 +1,11 @@
 # NGHIÊN CỨU KỸ NGHỆ YÊU CẦU & QUY CHUẨN ĐẶC TẢ YÊU CẦU PHẦN MỀM (REQUIREMENTS ENGINEERING SPECIFICATION)
 
+> **Nguồn nghiên cứu/thiết kế ban đầu — phân loại ngày 14/10/2026:** Giữ lý thuyết và ví dụ để đối chiếu. Những đề xuất major/minor, TraceabilityLink, đánh suspect khi lưu nháp, snapshot khi duyệt và ngưỡng hiệu năng bên dưới đã được thay hoặc cần xác nhận riêng. Quy tắc hiện hành theo [phụ lục SRS](IMPLEMENTATION_AMENDMENT.md), [User Story v2](USER_STORIES_DETAILED.md) và [mô hình triển khai](../architecture/IMPLEMENTATION_MODEL.md): mỗi lần lưu tạo snapshot v1/v2…, baseline cũ giữ hiệu lực đến khi duyệt mới. Tài liệu nghiên cứu không xác nhận triển khai, kết quả đo hoặc nghiệm thu.
+
 > **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM  
 > **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)  
 > **Người thực hiện**: **Trần Hữu Quốc Hướng** (MSSV: `24520644` - Trưởng nhóm)  
-> **Sprint phụ trách**: Sprint 1 (07/09/2026 - 20/09/2026)  
+> **Sprint theo lịch hiện hành**: Sprint 1 (14/09/2026 - 27/09/2026); bản đầu ghi 07/09–20/09 theo lịch cũ đã được hiệu chỉnh ngày 27/09.
 > **Mã tài liệu**: `DOC-RE-01` | Phiên bản: `v1.0`
 
 ---

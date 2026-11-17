@@ -1,6 +1,8 @@
-# **Đồ án 1** 
+# **Đồ án 1**
 
 ## Tóm tắt đề cương chính thức Nhóm 05
+
+> **Bản hiện hành rà soát khi chuẩn bị xuất bản ngày 11/10/2026:** Phạm vi theo đề cương; lịch dưới đây giữ hiệu chỉnh đã ghi nhận ngày 27/09. DOCX đề cương cũ chưa phản ánh toàn bộ ngày hiệu chỉnh. Các mốc và bảng phân công là kế hoạch; trạng thái hoàn thành/nộp báo cáo xem [hướng dẫn báo cáo](./reports/README.md), không suy từ việc tồn tại mã nguồn hoặc tài liệu.
 
 > **Nguồn tham chiếu:** [`charter/De Cuong DA1 - Nhom05.docx`](./charter/De%20Cuong%20DA1%20-%20Nhom05.docx). Phần này là bản tóm tắt nhanh dành cho agent khi lập kế hoạch, phân tích hoặc triển khai. Khi cần chi tiết trình bày, dùng DOCX; khi cần xác định phạm vi và lịch, ưu tiên nội dung dưới đây.
 
@@ -10,6 +12,7 @@
 - **Nhóm:** Nhóm 05 - Trần Hữu Quốc Hướng (24520644) và Nguyễn Lê Đức Huy (24520680).
 - **GVHD:** ThS. Võ Tuấn Kiệt.
 - **Thời gian thực hiện:** 07/09/2026 đến 26/12/2026.
+- **Hạn cuối riêng:** 26/12/2026 (Thứ Bảy), được người dùng xác nhận ngày 14/10; giữ ngoại lệ này trong lịch báo cáo định kỳ Chủ nhật.
 - **Trọng tâm Đồ án 1:** thiết kế domain model và truy vết `Requirement → Test Case → Bug` cho nhóm phát triển phần mềm quy mô nhỏ.
 
 ### Vấn đề, mục tiêu và phạm vi
@@ -26,6 +29,8 @@ Yêu cầu, kiểm thử và lỗi thường bị phân mảnh trong nhiều cô
 **Trong phạm vi:** ứng dụng web nội bộ cho ba vai trò Project Manager, Developer và Tester. Luồng chính phải chạy được từ quản lý yêu cầu, lập/thực thi kiểm thử đến ghi nhận lỗi.
 
 **Ngoài phạm vi Đồ án 1:** GitHub/GitLab, commit/pull request traceability, CI/CD, code coverage, static analysis, Quality Gate, mobile, microservices, triển khai production quy mô lớn và phân tích mã nguồn.
+
+Các mục coverage, CI/CD và Quality Gate nói trên là tính năng của sản phẩm. Kiểm thử và đo coverage mã nguồn ReqQuality để kiểm chứng chất lượng đồ án vẫn thuộc hoạt động phát triển của nhóm.
 
 **Không đưa vào đề cương hoặc phạm vi hiện tại:** RAG và các tính năng AI. Không tự thêm AI/LLM vào backlog Đồ án 1 nếu chưa có quyết định mới của nhóm/GVHD.
 
@@ -56,102 +61,110 @@ PostgreSQL (Supabase)
 
 ### Lịch 8 sprint và phân công
 
+> **Hiệu chỉnh timeline ngày 27/09/2026:** Sprint 1 diễn ra từ 14/09 đến 27/09 và chỉ ghi nhận giai đoạn tìm hiểu, định hướng đề tài. Giai đoạn 07/09-13/09 dành cho chuẩn bị và xin duyệt đề cương. Sprint 2 bắt đầu ngày 28/09; Sprint 8 là giai đoạn nghiệm thu ngắn từ 21/12 đến 26/12. Mốc kết thúc học phần không đổi.
+
+> Nội dung công việc của từng sprint giữ nguyên theo bảng “Kế hoạch thực hiện” trong đề cương. Chỉ các mốc ngày được hiệu chỉnh theo yêu cầu mới; không chuyển đầu ra của Sprint 2 về Sprint 1.
+
 | Sprint | Thời gian | Trần Hữu Quốc Hướng | Nguyễn Lê Đức Huy |
 | --- | --- | --- | --- |
-| 1 | 07/09 - 20/09 | Nghiên cứu Requirements Engineering; xác định bài toán, mục tiêu, phạm vi; soạn đề cương và backlog sơ bộ. | Nghiên cứu SQA, ISO/IEC 25010, Test Plan/Test Case/Defect; đề xuất tiêu chí chất lượng. |
-| 2 | 21/09 - 04/10 | Xây dựng User Story, Use Case và domain model cho Project, Requirement, Version. | Xây dựng ERD, luồng Test Plan/Test Case/Test Execution/Defect; rà soát truy vết. |
-| 3 | 05/10 - 18/10 | Thiết kế frontend, quản lý project/thành viên/backlog; giao diện Project Manager. | Thiết kế backend/database, JWT/RBAC và API nền tảng cho project/thành viên. |
-| 4 | 19/10 - 01/11 | Phát triển FR/NFR, User Story, Requirement Versioning và liên kết Requirement - Test Case. | Phát triển Test Plan/Test Case; chuẩn bị dữ liệu, kịch bản và quy tắc kiểm thử. |
-| 5 | 02/11 - 15/11 | Phát triển Test Plan, Test Case và Test Execution; rà soát liên kết Requirement - Test Case. | Phát triển Defect/Bug Tracking và liên kết Test Case - Bug; chuẩn bị dữ liệu kiểm thử. |
-| 6 | 16/11 - 29/11 | Hoàn thành tích hợp luồng lõi trước 21/11; dashboard, thông báo, export báo cáo và bộ prompt trước 24/11. | Kiểm thử tích hợp luồng lõi, tổng hợp chỉ số chất lượng và chuẩn bị bản thảo báo cáo. |
-| 7 | 30/11 - 13/12 | Hoàn thiện bản thảo báo cáo trước 01/12; triển khai demo, chuẩn bị slide và video trước 08/12. | Kiểm thử tích hợp, xử lý lỗi và chuẩn bị kịch bản UAT/demo. |
-| 8 | 14/12 - 26/12 | Tự rà soát phạm vi/traceability, hoàn thiện báo cáo cuối kỳ và dùng thời gian dự phòng. | Kiểm thử hệ thống cuối, xử lý defect còn lại và đối chiếu checklist nghiệm thu. |
+| 1 | 14/09 - 27/09 | Nghiên cứu Requirements Engineering; xác định bài toán, mục tiêu, phạm vi; soạn đề cương và backlog sơ bộ. | Nghiên cứu SQA, ISO/IEC 25010, Test Plan/Test Case/Defect; đề xuất tiêu chí chất lượng. |
+| 2 | 28/09 - 11/10 | Xây dựng User Story, Use Case và domain model cho Project, Requirement, Version. | Xây dựng ERD, luồng Test Plan/Test Case/Test Execution/Defect; rà soát truy vết. |
+| 3 | 12/10 - 25/10 | Thiết kế frontend, quản lý project/thành viên/backlog; giao diện Project Manager. | Thiết kế backend/database, JWT/RBAC và API nền tảng cho project/thành viên. |
+| 4 | 26/10 - 08/11 | Phát triển FR/NFR, User Story, Requirement Versioning và liên kết Requirement - Test Case. | Phát triển Test Plan/Test Case; chuẩn bị dữ liệu, kịch bản và quy tắc kiểm thử. |
+| 5 | 09/11 - 22/11 | Phát triển Test Plan, Test Case và Test Execution; rà soát liên kết Requirement - Test Case. | Phát triển Defect/Bug Tracking và liên kết Test Case - Bug; chuẩn bị dữ liệu kiểm thử. |
+| 6 | 23/11 - 06/12 | Hoàn thiện tích hợp luồng lõi, bộ prompt trước 24/11, dashboard, thông báo, export và bản thảo trước 01/12. | Kiểm thử tích hợp, tổng hợp chỉ số chất lượng và chuẩn bị nội dung báo cáo. |
+| 7 | 07/12 - 20/12 | Triển khai demo trước 08/12; hoàn thiện slide, video và tài liệu hướng dẫn. | UAT, xử lý lỗi và chuẩn bị kịch bản demo/dự phòng local. |
+| 8 | 21/12 - 26/12 | Tự rà soát phạm vi/traceability, hoàn thiện báo cáo cuối kỳ và đóng gói sản phẩm. | Kiểm thử hệ thống cuối, xử lý defect còn lại và đối chiếu checklist nghiệm thu. |
 
 ### Hướng phát triển Đồ án 2
 
 Mở rộng thành nền tảng DevQualityOps: GitHub/GitLab, commit/pull request/release traceability, CI/CD, coverage, static analysis, Quality Gate, test automation, audit log, observability và kiến trúc microservices. Chuỗi truy vết dự kiến: `Requirement → Commit → Test → Bug`.
 
-**Tên:** Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm. 
+## Nội dung đề tài gốc để đối chiếu
 
-Các chức năng chính: 
+Phần bên dưới giữ nội dung Đồ án 1 và hướng mở rộng Đồ án 2 của nguồn gốc. Khi lập kế hoạch hiện hành, dùng phần tóm tắt phía trên; chức năng Đồ án 2 chưa thuộc phạm vi sản phẩm Đồ án 1.
 
-- Quản lý project và thành viên. 
+**Tên:** Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm.
 
-- Product Backlog/User Story. 
+Các chức năng chính:
 
-- Functional/Non-functional requirements. 
+- Quản lý project và thành viên.
 
-- Version requirement. 
+- Product Backlog/User Story.
 
-- Test Plan. 
+- Functional/Non-functional requirements.
 
-- Test Case. 
+- Version requirement.
 
-- Defect/Bug Tracking. 
+- Test Plan.
 
-- Liên kết: 
+- Test Case.
 
-`o` Requirement → Test Case. 
+- Defect/Bug Tracking.
 
-- Test Case → Bug. 
+- Liên kết:
 
-- Dashboard tiến độ. 
+`o` Requirement → Test Case.
 
-- Phân quyền Project Manager / Developer / Tester. 
+- Test Case → Bug.
 
-- Thông báo. 
+- Dashboard tiến độ.
 
-- Export báo cáo. 
+- Phân quyền Project Manager / Developer / Tester.
 
-Kiến trúc đề nghị: 
+- Thông báo.
 
-Web Client → REST API → Application Services → PostgreSQL 
+- Export báo cáo.
 
-Điểm quan trọng ở ĐA1 là sinh viên phải thiết kế tốt **domain model và traceability** . 
+Kiến trúc đề nghị:
 
-# **Mở rộng thành Đồ án 2** 
+Web Client → REST API → Application Services → PostgreSQL
 
-**Tên:** Nền tảng DevQualityOps hỗ trợ đảm bảo chất lượng dự án phần mềm. 
+Điểm quan trọng ở ĐA1 là sinh viên phải thiết kế tốt **domain model và traceability** .
 
-Bổ sung: 
+# **Mở rộng thành Đồ án 2**
 
-- Tích hợp GitHub/GitLab. 
+**Tên:** Nền tảng DevQualityOps hỗ trợ đảm bảo chất lượng dự án phần mềm.
 
-- Theo dõi commit, pull request. 
+Bổ sung:
 
-- Tích hợp CI/CD. 
+- Tích hợp GitHub/GitLab.
 
-- Code coverage. 
+- Theo dõi commit, pull request.
 
-- Static code analysis. 
+- Tích hợp CI/CD.
 
-- Quality Gate. 
+- Code coverage.
 
-- Requirement → Commit → Test → Bug traceability. 
+- Static code analysis.
 
-- Release management. 
+- Quality Gate.
 
-- Test automation. 
+- Requirement → Commit → Test → Bug traceability.
 
-- Dashboard: 
+- Release management.
 
-   - defect density, 
+- Test automation.
 
-   - test coverage, 
+- Dashboard:
 
-   - lead time, 
+   - defect density,
 
-`o` deployment frequency. 
+   - test coverage,
 
-- Audit log. 
+   - lead time,
 
-- Notification service. 
+`o` deployment frequency.
 
-- Docker deployment. 
+- Audit log.
 
-- Observability. 
+- Notification service.
 
-Có thể nâng kiến trúc thành microservices: 
+- Docker deployment.
+
+- Observability.
+
+Có thể nâng kiến trúc thành microservices:
 
 ```
 Web
@@ -161,15 +174,15 @@ API Gateway
  ├── Project Service
 ```
 
-- `├── Requirement Service` 
+- `├── Requirement Service`
 
-- `├── Testing Service` 
+- `├── Testing Service`
 
-- `├── Defect Service` 
+- `├── Defect Service`
 
-- `├── Integration Service` 
+- `├── Integration Service`
 
-- `└── Notification Service │` 
+- `└── Notification Service │`
 
 ```
        Message Broker

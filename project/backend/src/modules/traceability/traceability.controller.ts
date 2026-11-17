@@ -1,22 +1,9 @@
-import { Controller, Get, Post, Param, Body } from '@nestjs/common';
-import { TraceabilityService } from './traceability.service';
-
-@Controller('traceability')
+import { Controller, Get, Param, Req, ParseUUIDPipe } from "@nestjs/common";
+import { TraceabilityService } from "./traceability.service";
+@Controller("projects/:projectId/traceability")
 export class TraceabilityController {
-  constructor(private readonly traceabilityService: TraceabilityService) {}
-
-  @Get('project/:projectId')
-  async getMatrix(@Param('projectId') projectId: string) {
-    return this.traceabilityService.getTraceabilityMatrix(projectId);
-  }
-
-  @Get('project/:projectId/orphans')
-  async getOrphans(@Param('projectId') projectId: string) {
-    return this.traceabilityService.getOrphanRequirements(projectId);
-  }
-
-  @Post('impact-analysis')
-  async runImpact(@Body() body: { requirementId: string; newVersion: string }) {
-    return this.traceabilityService.runImpactAnalysis(body.requirementId, body.newVersion);
+  constructor(private service: TraceabilityService) {}
+  @Get() matrix(@Param("projectId", ParseUUIDPipe) p: string, @Req() r: any) {
+    return this.service.getTraceabilityMatrix(p, r.user.id);
   }
 }

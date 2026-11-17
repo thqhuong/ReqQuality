@@ -1,0 +1,159 @@
+{
+  "verified_at": "2026-10-11T14:49:41.938309+07:00",
+  "tested_revision": "2b5f7e998e6889986c33cce01a089fffc2617924",
+  "tested_project_tree": "91a0ef44ae50d5c5de81f2f3d2b420c610b06588",
+  "code_and_config_files_unchanged_from_workspace": 120,
+  "original_workspace_bytes_unchanged": true,
+  "backend": {
+    "label": "final-backend",
+    "timestamp": "2026-10-11T14:46:22.722184+07:00",
+    "mode": "backend",
+    "tests_passed": 100,
+    "suites_passed": 5,
+    "skipped": 0,
+    "coverage": {
+      "lines": 98.1,
+      "branches": 90.34,
+      "statements": 97.37,
+      "functions": 98.25
+    },
+    "integration_cases": 22
+  },
+  "frontend": {
+    "label": "final-frontend",
+    "timestamp": "2026-10-11T14:43:37.496635+07:00",
+    "mode": "frontend",
+    "tests_passed": 103,
+    "suites_passed": 5,
+    "skipped": 0,
+    "coverage": {
+      "lines": 94.74,
+      "branches": 88.03,
+      "statements": 94.19,
+      "functions": 89.93
+    },
+    "integration_cases": null
+  },
+  "e2e": {
+    "timestamp": "2026-10-11T14:47:01.468947+07:00",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "duration_ms": 25330.639,
+    "files": [
+      "demo.spec.ts",
+      "workflow.spec.ts"
+    ],
+    "browser": "Chromium",
+    "server_host": "127.0.0.1",
+    "ports": {
+      "api": 4000,
+      "vite": 5173
+    },
+    "pageerror_assertions": "Both specs assert no pageerror."
+  },
+  "seed_idempotency": {
+    "database": "reqquality_publish_20261011_e2e_test",
+    "status": "PASS",
+    "seed_runs": 2,
+    "snapshots_equal": true,
+    "all_public_tables_compared": true,
+    "comparison_includes_ids_fields_histories_password_hashes": true,
+    "password_hash_values_redacted": true,
+    "counts": {
+      "_prisma_migrations": 2,
+      "defect_requirement_versions": 4,
+      "defect_status_history": 12,
+      "defects": 4,
+      "execution_requirement_versions": 14,
+      "notifications": 1,
+      "project_members": 4,
+      "projects": 2,
+      "requirement_test_cases": 13,
+      "requirement_versions": 7,
+      "requirements": 6,
+      "test_cases": 12,
+      "test_executions": 13,
+      "test_plan_cases": 12,
+      "test_plans": 1,
+      "users": 3
+    }
+  },
+  "publication_checks": {
+    "tracked_files": 206,
+    "active_relative_links_checked": 173,
+    "historical_markdown_preserved": 11,
+    "archive_files_hash_verified": 40,
+    "submitted_and_new_report_bytes_unchanged": true,
+    "report_template_structure_equal": true,
+    "secret_hits": [],
+    "errors": []
+  },
+  "docker_compose": "PASS",
+  "docker_runtime": "NOT RUN: Docker Desktop Linux Engine pipe unavailable",
+  "production_dependency_audit": {
+    "backend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 0,
+      "critical": 0,
+      "total": 4
+    },
+    "frontend": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "scope": "Technical publication checks, not faculty approval, UAT, cloud deployment or report submission.",
+  "intermediate_commit_checks": [
+    {
+      "commit": "d4973ae6eb9a0a7b83f6f03b215e43d1831eb38c",
+      "tested_staged_tree": "6de4ad5ba6f9a9a7b3a5c4ec3260e457ec72e01e",
+      "result": {
+        "label": "commit3-backend",
+        "timestamp": "2026-10-11T14:38:41.867507+07:00",
+        "mode": "backend",
+        "tests_passed": 100,
+        "suites_passed": 5,
+        "skipped": 0,
+        "coverage": {
+          "lines": 98.1,
+          "branches": 90.34,
+          "statements": 97.37,
+          "functions": 98.25
+        },
+        "integration_cases": 22
+      }
+    },
+    {
+      "commit": "3a24a798726f676748f5d9bfd22f224606b28560",
+      "tested_staged_tree": "8554fc0814f35954f21454a8e1fd5a2c6ad177a0",
+      "result": {
+        "label": "commit4-frontend",
+        "timestamp": "2026-10-11T14:41:11.881426+07:00",
+        "mode": "frontend",
+        "tests_passed": 103,
+        "suites_passed": 5,
+        "skipped": 0,
+        "coverage": {
+          "lines": 94.74,
+          "branches": 88.03,
+          "statements": 94.19,
+          "functions": 89.93
+        },
+        "integration_cases": null
+      }
+    }
+  ],
+  "independent_ai_review": {
+    "revision": "2b5f7e998e6889986c33cce01a089fffc2617924",
+    "result": "No P1/P2 findings",
+    "scope": "Source classification, preserved bytes, report structure, code/config parity, links and commit dates."
+  }
+}

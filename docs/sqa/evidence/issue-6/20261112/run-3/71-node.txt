@@ -1,0 +1,50 @@
+$ /opt/hostedtoolcache/node/22.23.4/x64/bin/node /home/runner/work/ReqQuality/ReqQuality/project/frontend/node_modules/@playwright/test/cli.js test
+
+Running 3 tests using 1 worker
+
+  ✘  1 e2e/demo.spec.ts:3:1 › demo navigation, keyboard dialogs and filtered CSV use persisted records (1.5m)
+  ✓  2 e2e/docker-runtime.spec.ts:3:1 › direct project deep links and refresh preserve login (2.4s)
+  ✓  3 e2e/workflow.spec.ts:16:1 › three project roles complete a persisted requirement, failure, fix and fresh retest (22.5s)
+
+
+  1) e2e/demo.spec.ts:3:1 › demo navigation, keyboard dialogs and filtered CSV use persisted records 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test timeout of 90000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Mở menu', exact: true })
+
+
+      82 |   await expect(page.getByRole("navigation")).not.toBeVisible();
+      83 |   const menu = page.getByRole("button", { name: "Mở menu", exact: true });
+    > 84 |   await menu.click();
+         |              ^
+      85 |   await expect(
+      86 |     page.getByRole("button", { name: "Đóng menu", exact: true }),
+      87 |   ).toHaveAttribute("aria-expanded", "true");
+        at /home/runner/work/ReqQuality/ReqQuality/project/frontend/e2e/demo.spec.ts:84:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/demo-demo-navigation-keybo-ccddc-d-CSV-use-persisted-records/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/demo-demo-navigation-keybo-ccddc-d-CSV-use-persisted-records/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/demo-demo-navigation-keybo-ccddc-d-CSV-use-persisted-records/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/demo-demo-navigation-keybo-ccddc-d-CSV-use-persisted-records/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/demo.spec.ts:3:1 › demo navigation, keyboard dialogs and filtered CSV use persisted records 
+  2 passed (2.0m)
+(node:11055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11787) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+exit=1

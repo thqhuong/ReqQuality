@@ -1,9 +1,13 @@
 # ĐẢM BẢO CHẤT LƯỢNG PHẦN MỀM (SQA) & MÔ HÌNH CHẤT LƯỢNG ISO/IEC 25010
 
-> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM  
-> **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)  
-> **Người thực hiện**: **Nguyễn Lê Đức Huy** (MSSV: `24520680` - Đồng phát triển)  
-> **Sprint phụ trách**: Sprint 1 (07/09/2026 - 20/09/2026)  
+> **Cập nhật 22/09/2026:** Phần nghiên cứu dưới đây tham chiếu **ISO/IEC 25010:2011**, không phải điểm/chứng nhận ISO của ứng dụng. Dashboard hiện hành chỉ trình bày [chỉ số kiểm thử và tiến độ](IMPLEMENTATION_ACCEPTANCE.md), không tổng hợp điểm ISO tùy ý. Các mục tiêu trong tài liệu chưa tự chứng minh đã được đo hoặc nghiệm thu.
+
+> **Phân loại ngày 14/10/2026:** Đây là nguồn nghiên cứu ban đầu. Các ngưỡng KPI/SLA và câu “nhóm thống nhất” bên dưới phản ánh đề xuất của bản cũ, chưa có xác nhận riêng của hai thành viên; dùng [quy trình kiểm thử v2](TEST_PROCESS_AND_DEFECT_LIFECYCLE.md) và [tiêu chí/bằng chứng triển khai](IMPLEMENTATION_ACCEPTANCE.md) để đối chiếu quy tắc hiện hành.
+
+> **Môn học**: Đồ án 1 (SE121) - Khoa Kỹ thuật Phần mềm, UIT - VNUHCM
+> **Đề tài**: Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)
+> **Người thực hiện**: **Nguyễn Lê Đức Huy** (MSSV: `24520680` - Đồng phát triển)
+> **Sprint theo lịch hiện hành**: Sprint 1 (14/09/2026 - 27/09/2026); bản đầu ghi 07/09–20/09 theo lịch cũ đã được hiệu chỉnh ngày 27/09.
 > **Mã tài liệu**: `DOC-SQA-01` | Phiên bản: `v1.0`
 
 ---
@@ -21,7 +25,7 @@ graph TD
         SQA["Software Quality Assurance (SQA)<br/>- Định nghĩa quy trình, tiêu chuẩn chất lượng<br/>- Kiểm soát & cải tiến liên tục quy trình SDLC"]
         SQC["Software Quality Control (SQC)<br/>- Đo lường & đánh giá chất lượng hiện vật<br/>- Review tài liệu, kiểm tra tính hợp lệ"]
         TESTING["Testing (Kiểm thử phần mềm)<br/>- Thực thi mã nguồn với ca kiểm thử<br/>- Phát hiện và ghi nhận lỗi (Defects)"]
-        
+
         SQA --> SQC
         SQC --> TESTING
     end
@@ -31,7 +35,7 @@ graph TD
 
 ## 2. Mô hình Chất lượng Sản phẩm Phần mềm ISO/IEC 25010
 
-Tiêu chuẩn quốc tế **ISO/IEC 25010:2011 (hệ thống tiêu chuẩn SQuaRE - Systems and software Quality Requirements and Evaluation)** định nghĩa mô hình chất lượng sản phẩm phần mềm bao gồm **8 đặc tính lớn (Characteristics)** và **31 đặc tính con (Sub-characteristics)**. 
+Tiêu chuẩn quốc tế **ISO/IEC 25010:2011 (hệ thống tiêu chuẩn SQuaRE - Systems and software Quality Requirements and Evaluation)** định nghĩa mô hình chất lượng sản phẩm phần mềm bao gồm **8 đặc tính lớn (Characteristics)** và **31 đặc tính con (Sub-characteristics)**.
 
 Nhóm thực hiện đã nghiên cứu và ánh xạ cụ thể từng đặc tính vào bài toán hệ thống **ReqQuality**:
 
