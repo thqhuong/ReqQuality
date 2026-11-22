@@ -263,7 +263,7 @@ integration('Domain edge workflows against isolated PostgreSQL projects', () => 
     await call('dev', 'post', `${base}/defects/${defect.id}/start`, { expectedRevision: defect.revision }, 403);
     await call('tester', 'post', `${base}/defects/${defect.id}/retest`, { expectedRevision: defect.revision, status: 'PASSED', actualResult: 'No resolution' }, 409);
     const unsupported = await testCase(base);
-    await call('tester', 'post', `${base}/defects/${defect.id}/verification`, { expectedRevision: defect.revision, testCaseId: unsupported.id, note: 'Unlinked test' }, 400);
+    await call('tester', 'post', `${base}/defects/${defect.id}/verification`, { expectedRevision: defect.revision, testCaseId: unsupported.id, note: 'Pre-resolve verification blocked' }, 409);
     defect = await call('pm', 'post', `${base}/defects/${defect.id}/reject`, { expectedRevision: defect.revision, reason: 'Duplicate finding' }, 201);
     await call('pm', 'post', `${base}/defects/${defect.id}/reject`, { expectedRevision: defect.revision, reason: 'Again' }, 409);
     expect((await call('pm', 'get', base + '/metrics')).defectDensity).toBe(0);
