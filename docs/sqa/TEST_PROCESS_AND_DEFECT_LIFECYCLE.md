@@ -215,7 +215,7 @@ Khi chạy thật ở giai đoạn kiểm thử, ghi ngày, phiên bản mã ngu
 | Vấn đề | Trạng thái đối chiếu và quyết định còn thiếu |
 | --- | --- |
 | PM phân công lại từ IN_PROGRESS/REOPENED về ASSIGNED | Source cho phép và sơ đồ v2 thể hiện; hai thành viên cần xác nhận đây là chính sách mong muốn |
-| Thời điểm chọn verification target | Source cho phép chọn trước RESOLVED, kiểm tra lại revision/tập baseline lúc retest; API mô tả target sau lần RESOLVED gần nhất. Chưa thấy điều kiện kiểm tra thời điểm chọn trong service. Cần thống nhất phải chọn lại sau mỗi lần resolve hay được giữ target khi cấu hình không đổi |
+| Thời điểm chọn verification target | Đã cập nhật triển khai ngày 22/11/2026 theo issue #9 ([ISSUE_9_RETEST_TARGET.md](ISSUE_9_RETEST_TARGET.md)): chỉ cho chọn/xác nhận target khi lỗi ở `RESOLVED`/`RETEST`, vô hiệu hóa target cũ khi `REOPENED`/`RESOLVED` và trả HTTP 409 nếu retest dùng target trước lần `RESOLVED` gần nhất. Đang chờ hai thành viên review chéo và xác nhận chính sách tại #3 |
 | Lỗi đang mở khi requirement gốc bị DEPRECATED | Điều kiện case xác minh yêu cầu phủ toàn bộ requirement gốc trong khi execution chỉ dùng link đang hoạt động. Cần thống nhất cách xử lý trước archive và kịch bản retest tương ứng |
 | Entry/exit criteria và ưu tiên sửa lỗi | Ngưỡng pass/execution, điều kiện nghiệm thu từng đợt và SLA chưa được hai thành viên xác nhận; không tự áp ngưỡng từ bản v1 |
 | Xác nhận tài liệu Sprint 2 | Đức Huy review nghiệp vụ SQA; Quốc Hướng review version/quyền/truy vết. Chỉ ghi đã duyệt sau khi có xác nhận thực tế |

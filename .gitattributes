@@ -11,6 +11,7 @@ project/frontend/legacy-prototype/** -text
 docs/archive/** whitespace=-blank-at-eol
 reports/archive/** whitespace=-blank-at-eol
 project/frontend/legacy-prototype/** whitespace=-blank-at-eol
-# Preserve tool-generated spacing in issue 5 and issue 6 verification logs.
+# Preserve tool-generated spacing in verification logs.
 docs/sqa/evidence/issue-5/**/*.log -whitespace
 docs/sqa/evidence/issue-6/**/*.txt -whitespace
+docs/sqa/evidence/issue-9/**/*.txt -whitespace
