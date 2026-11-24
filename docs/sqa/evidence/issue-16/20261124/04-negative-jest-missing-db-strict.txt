@@ -1,0 +1,80 @@
+$ npm test -- --no-color
+[exit=1]
+
+
+> reqquality-backend@1.0.0 test
+> jest --runInBand --no-color
+
+
+PASS src/modules/domain/domain.spec.ts (7.12 s)
+PASS test/export-filter.spec.ts
+PASS test/project-access.spec.ts
+FAIL test/sprint4.integration.spec.ts
+  ● Test suite failed to run
+
+    TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.
+
+       6 |     process.env.REQUIRE_INTEGRATION_DB === 'true'
+       7 |   ) {
+    >  8 |     throw new Error(
+         |           ^
+       9 |       'TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.',
+      10 |     );
+      11 |   }
+
+      at resolveIntegrationSuite (test/integration-db.ts:8:11)
+      at Object.<anonymous> (test/sprint4.integration.spec.ts:11:44)
+
+FAIL test/foundation.integration.spec.ts
+  ● Test suite failed to run
+
+    TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.
+
+       6 |     process.env.REQUIRE_INTEGRATION_DB === 'true'
+       7 |   ) {
+    >  8 |     throw new Error(
+         |           ^
+       9 |       'TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.',
+      10 |     );
+      11 |   }
+
+      at resolveIntegrationSuite (test/integration-db.ts:8:11)
+      at Object.<anonymous> (test/foundation.integration.spec.ts:12:44)
+
+FAIL test/domain-edge.integration.spec.ts
+  ● Test suite failed to run
+
+    TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.
+
+       6 |     process.env.REQUIRE_INTEGRATION_DB === 'true'
+       7 |   ) {
+    >  8 |     throw new Error(
+         |           ^
+       9 |       'TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.',
+      10 |     );
+      11 |   }
+
+      at resolveIntegrationSuite (test/integration-db.ts:8:11)
+      at Object.<anonymous> (test/domain-edge.integration.spec.ts:11:44)
+
+FAIL test/app.integration.spec.ts
+  ● Test suite failed to run
+
+    TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.
+
+       6 |     process.env.REQUIRE_INTEGRATION_DB === 'true'
+       7 |   ) {
+    >  8 |     throw new Error(
+         |           ^
+       9 |       'TEST_DATABASE_URL is required when CI=true or REQUIRE_INTEGRATION_DB=true; refusing to silently skip PostgreSQL integration suites.',
+      10 |     );
+      11 |   }
+
+      at resolveIntegrationSuite (test/integration-db.ts:8:11)
+      at Object.<anonymous> (test/app.integration.spec.ts:11:44)
+
+Test Suites: 4 failed, 3 passed, 7 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        17.899 s
+Ran all test suites.

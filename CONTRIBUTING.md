@@ -54,18 +54,28 @@ We strictly follow the [Conventional Commits 1.0.0](https://www.conventionalcomm
 Before submitting a Pull Request, verify all checks locally:
 
 ```bash
-# 1. Backend verification
+# 1. Backend verification (isolated *_test PostgreSQL database)
 cd project/backend
 npm ci
+npx prisma validate
 npm run prisma:generate
+export TEST_DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/reqquality_local_test?schema=public"
+export DATABASE_URL="$TEST_DATABASE_URL"
+export REQUIRE_INTEGRATION_DB="true"
+node scripts/ci-db-preflight.cjs --pre-migrate
+npm run prisma:migrate
+node scripts/ci-db-preflight.cjs --post-migrate
 npm run build
-npm test
+npm run test:cov
+
+# Local unit-only shortcut (without PostgreSQL; does not satisfy CI gate)
+npm run test:unit
 
 # 2. Frontend verification
 cd ../frontend
 npm ci
 npm run build
-npm test
+npm run test:coverage
 ```
 
 ---
