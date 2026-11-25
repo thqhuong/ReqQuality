@@ -30,10 +30,13 @@ import {
   PageHead,
   Pagination,
   Panel,
+  ProgressSummary,
+  QuickFilterBar,
   SearchBox,
   Select,
   Values,
   enumOptions,
+  useToast,
 } from "./ui";
 
 export const executionFields: FormField[] = [
@@ -363,6 +366,7 @@ export function PlansPage() {
 export function PlanDetail() {
   const project = useProject();
   const { id } = useParams();
+  const notify = useToast();
   const result = useDetail<Plan>("test-plans", id);
   const [editing, setEditing] = useState(false);
   const archive = useAction(() =>
@@ -378,6 +382,18 @@ export function PlanDetail() {
     project.role === "TESTER" &&
     project.status !== "ARCHIVED" &&
     plan.status !== "ARCHIVED";
+  const planCases = plan.testCases || [];
+  const readyCases = planCases.filter(
+    ({ testCase: tc }) => tc.status === "READY",
+  ).length;
+  const readyRate = planCases.length
+    ? (readyCases / planCases.length) * 100
+    : null;
+  const planHint = !planCases.length
+    ? "Chưa có ca kiểm thử nào được gán vào kế hoạch."
+    : readyCases === planCases.length
+      ? "Tất cả ca kiểm thử trong kế hoạch đã ở trạng thái Sẵn sàng."
+      : `${planCases.length - readyCases} ca kiểm thử chưa ở trạng thái Sẵn sàng.`;
   return (
     <>
       <Link className="back-link" to=".." relative="path">
@@ -396,7 +412,9 @@ export function PlanDetail() {
                 disabled={archive.isPending}
                 onClick={() => {
                   if (window.confirm("Lưu trữ kế hoạch kiểm thử này?"))
-                    archive.mutate();
+                    archive.mutate(undefined, {
+                      onSuccess: () => notify("Đã lưu trữ kế hoạch kiểm thử."),
+                    });
                 }}
               >
                 Lưu trữ
@@ -423,10 +441,10 @@ export function PlanDetail() {
             ))}
           </Panel>
           <Panel title="Ca kiểm thử trong kế hoạch">
-            {!plan.testCases?.length ? (
+            {!planCases.length ? (
               <Empty title="Chưa thêm ca kiểm thử" />
             ) : (
-              plan.testCases.map(({ testCase: tc }) => (
+              planCases.map(({ testCase: tc }) => (
                 <div className="linked-row" key={tc.id}>
                   <div>
                     <Link
@@ -443,20 +461,36 @@ export function PlanDetail() {
             )}
           </Panel>
         </div>
-        <Panel title="Thông tin">
-          <Badge value={plan.status} />
-          <dl className="meta-list">
-            <dt>Môi trường</dt>
-            <dd>{plan.environment || "Chưa đặt"}</dd>
-            <dt>Bắt đầu</dt>
-            <dd>{plan.startDate?.slice(0, 10) || "—"}</dd>
-            <dt>Kết thúc</dt>
-            <dd>{plan.endDate?.slice(0, 10) || "—"}</dd>
-          </dl>
-          <Link to={`/projects/${project.id}/executions?testPlanId=${plan.id}`}>
-            Xem các lượt thực thi →
-          </Link>
-        </Panel>
+        <aside className="stack detail-aside-sticky">
+          <Panel title="Thông tin">
+            <Badge value={plan.status} />
+            <dl className="meta-list">
+              <dt>Môi trường</dt>
+              <dd>{plan.environment || "Chưa đặt"}</dd>
+              <dt>Bắt đầu</dt>
+              <dd>{plan.startDate?.slice(0, 10) || "—"}</dd>
+              <dt>Kết thúc</dt>
+              <dd>{plan.endDate?.slice(0, 10) || "—"}</dd>
+            </dl>
+            <ProgressSummary
+              label="Mức độ sẵn sàng"
+              value={readyRate}
+              detail={
+                planCases.length
+                  ? `${readyCases}/${planCases.length} sẵn sàng`
+                  : undefined
+              }
+              hint={planHint}
+              tone={readyCases === planCases.length ? "emerald" : "blue"}
+            />
+            <Link
+              className="button secondary full-width"
+              to={`/projects/${project.id}/executions?testPlanId=${plan.id}`}
+            >
+              Xem các lượt thực thi →
+            </Link>
+          </Panel>
+        </aside>
       </div>
       {editing && <PlanEditor plan={plan} onClose={() => setEditing(false)} />}
     </>
@@ -488,6 +522,15 @@ export function CasesPage() {
     next.delete("page");
     return next;
   });
+  const applyQuick = (updates: Record<string, string>) =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      Object.entries(updates).forEach(([k, v]) =>
+        v ? next.set(k, v) : next.delete(k),
+      );
+      next.delete("page");
+      return next;
+    });
   const result = useResource<TestCase>("test-cases", {
     ...filters,
     page: Number(params.get("page") || 1),
@@ -507,6 +550,57 @@ export function CasesPage() {
             </Button>
           )
         }
+      />
+      <QuickFilterBar
+        label="Lọc nhanh ca kiểm thử"
+        items={[
+          {
+            key: "ALL",
+            label: "Tất cả",
+            active: !filters.status && !filters.needsReview,
+            onClick: () => applyQuick({ status: "", needsReview: "" }),
+          },
+          {
+            key: "READY",
+            label: "Sẵn sàng",
+            active: filters.status === "READY" && !filters.needsReview,
+            onClick: () =>
+              applyQuick({
+                status: filters.status === "READY" ? "" : "READY",
+                needsReview: "",
+              }),
+          },
+          {
+            key: "NEEDS_REVIEW",
+            label: "Cần rà soát",
+            active: filters.needsReview === "true",
+            onClick: () =>
+              applyQuick({
+                status: "",
+                needsReview: filters.needsReview === "true" ? "" : "true",
+              }),
+          },
+          {
+            key: "DRAFT",
+            label: "Bản nháp",
+            active: filters.status === "DRAFT" && !filters.needsReview,
+            onClick: () =>
+              applyQuick({
+                status: filters.status === "DRAFT" ? "" : "DRAFT",
+                needsReview: "",
+              }),
+          },
+          {
+            key: "DEPRECATED",
+            label: "Ngừng sử dụng",
+            active: filters.status === "DEPRECATED" && !filters.needsReview,
+            onClick: () =>
+              applyQuick({
+                status: filters.status === "DEPRECATED" ? "" : "DEPRECATED",
+                needsReview: "",
+              }),
+          },
+        ]}
       />
       <div className="toolbar">
         <SearchBox
@@ -623,6 +717,7 @@ export function CaseDetail() {
   const project = useProject();
   const location = useLocation();
   const navigate = useNavigate();
+  const notify = useToast();
   const result = useDetail<TestCase>("test-cases", id);
   const reqs = useOptions<Requirement>("requirements");
   const history = useResource<Execution>("executions", {
@@ -721,7 +816,7 @@ export function CaseDetail() {
             )}
           </Panel>
         </div>
-        <aside className="stack">
+        <aside className="stack detail-aside-sticky">
           <Panel title="Thông tin">
             <dl className="meta-list">
               <dt>Trạng thái</dt>
@@ -787,13 +882,19 @@ export function CaseDetail() {
                     <Button
                       disabled={action.isPending}
                       onClick={() =>
-                        action.mutate({
-                          path: `links/${link.id}/review`,
-                          body: {
-                            requirementVersionId:
-                              link.requirement?.approvedVersionId,
+                        action.mutate(
+                          {
+                            path: `links/${link.id}/review`,
+                            body: {
+                              requirementVersionId:
+                                link.requirement?.approvedVersionId,
+                            },
                           },
-                        })
+                          {
+                            onSuccess: () =>
+                              notify("Đã xác nhận rà soát baseline."),
+                          },
+                        )
                       }
                     >
                       Xác nhận rà soát baseline
@@ -809,10 +910,15 @@ export function CaseDetail() {
               disabled={action.isPending}
               onClick={() => {
                 if (window.confirm("Ngừng sử dụng ca kiểm thử này?"))
-                  action.mutate({
-                    path: `test-cases/${id}/archive`,
-                    body: { expectedRevision: tc.revision },
-                  });
+                  action.mutate(
+                    {
+                      path: `test-cases/${id}/archive`,
+                      body: { expectedRevision: tc.revision },
+                    },
+                    {
+                      onSuccess: () => notify("Đã ngừng sử dụng ca kiểm thử."),
+                    },
+                  );
               }}
             >
               Ngừng sử dụng
@@ -843,6 +949,30 @@ export function CaseDetail() {
           initial={{ testPlanId: params.get("plan") || "" }}
           onClose={() => setRunning(null)}
           submitLabel="Ghi nhận kết quả"
+          successMessage="Đã ghi nhận lượt thực thi kiểm thử."
+          splitContent={
+            <>
+              <Notice>
+                Kết quả lưu thành lượt chạy riêng, giữ nguyên nội dung ca kiểm
+                thử và baseline tại thời điểm thực thi.
+              </Notice>
+              <h3>{running.title}</h3>
+              <ol className="test-steps">
+                {running.testSteps.map((step, index) => (
+                  <li key={index}>
+                    <span>{index + 1}</span>
+                    <div>
+                      <p>{step.action}</p>
+                      {step.expectedResult && (
+                        <small>Kỳ vọng: {step.expectedResult}</small>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="prose criteria">Kỳ vọng: {running.expectedResult}</p>
+            </>
+          }
           onSubmit={async (v) => {
             const execution = (await action.mutateAsync({
               path: "executions",
@@ -867,27 +997,7 @@ export function CaseDetail() {
               `/projects/${project.id}/executions/${execution.id}${execution.status === "FAILED" ? "?offerDefect=1" : ""}`,
             );
           }}
-        >
-          <Notice>
-            Kết quả lưu thành lượt chạy riêng, giữ nguyên nội dung ca kiểm thử
-            và baseline tại thời điểm thực thi.
-          </Notice>
-          <h3>{running.title}</h3>
-          <ol className="test-steps">
-            {running.testSteps.map((step, index) => (
-              <li key={index}>
-                <span>{index + 1}</span>
-                <div>
-                  <p>{step.action}</p>
-                  {step.expectedResult && (
-                    <small>Kỳ vọng: {step.expectedResult}</small>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="prose criteria">Kỳ vọng: {running.expectedResult}</p>
-        </FormDialog>
+        />
       )}
       {linking && (
         <FormDialog
@@ -907,6 +1017,7 @@ export function CaseDetail() {
             },
           ]}
           onClose={() => setLinking(false)}
+          successMessage="Đã liên kết yêu cầu với ca kiểm thử."
           onSubmit={(v) =>
             action.mutateAsync({
               path: "links",

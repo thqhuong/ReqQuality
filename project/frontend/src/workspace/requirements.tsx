@@ -35,9 +35,12 @@ import {
   PageHead,
   Pagination,
   Panel,
+  ProgressSummary,
+  QuickFilterBar,
   SearchBox,
   Select,
   enumOptions,
+  useToast,
 } from "./ui";
 
 const snapshotFields = [
@@ -136,6 +139,9 @@ function RequirementEditor({
       }
       onClose={onClose}
       submitLabel="Lưu bản nháp"
+      successMessage={
+        requirement ? "Đã lưu phiên bản nháp mới." : "Đã tạo yêu cầu mới."
+      }
       onSubmit={(v) =>
         action.mutateAsync({
           ...v,
@@ -202,6 +208,23 @@ export function RequirementsPage() {
             )}
           </>
         }
+      />
+      <QuickFilterBar
+        label="Lọc nhanh trạng thái yêu cầu"
+        items={[
+          {
+            key: "ALL",
+            label: "Tất cả",
+            active: !filters.status,
+            onClick: () => change("status", ""),
+          },
+          ...requirementStatuses.map((status) => ({
+            key: status,
+            label: label(status),
+            active: filters.status === status,
+            onClick: () => change("status", filters.status === status ? "" : status),
+          })),
+        ]}
       />
       <div className="toolbar">
         <SearchBox
@@ -320,6 +343,7 @@ export function RequirementDetail() {
   const { id } = useParams();
   const project = useProject();
   const location = useLocation();
+  const notify = useToast();
   const result = useDetail<Requirement>("requirements", id);
   const versions = useQuery({
     queryKey: ["project", project.id, "requirements", id, "versions"],
@@ -358,6 +382,16 @@ export function RequirementDetail() {
     snapshots[1];
   const right = snapshots.find((v) => v.id === rightId) || snapshots[0];
   const links = req.testCaseLinks || req.links || [];
+  const validLinks = links.filter((l) => l.status === "VALID").length;
+  const suspectLinks = links.length - validLinks;
+  const readinessRate = links.length ? (validLinks / links.length) * 100 : null;
+  const readinessHint = !req.approvedVersionId
+    ? "Phê duyệt baseline trước khi liên kết ca kiểm thử."
+    : !links.length
+      ? "Chưa có ca kiểm thử liên kết cho baseline này."
+      : suspectLinks > 0
+        ? `${suspectLinks} liên kết cần rà soát theo baseline mới.`
+        : "Toàn bộ liên kết hiện tại khớp baseline đã duyệt.";
   return (
     <>
       <Link
@@ -381,10 +415,13 @@ export function RequirementDetail() {
                 kind="primary"
                 disabled={action.isPending}
                 onClick={() =>
-                  action.mutate({
-                    path: `requirements/${id}/submit`,
-                    body: { expectedRevision: req.revision },
-                  })
+                  action.mutate(
+                    {
+                      path: `requirements/${id}/submit`,
+                      body: { expectedRevision: req.revision },
+                    },
+                    { onSuccess: () => notify("Đã gửi yêu cầu chờ phê duyệt.") },
+                  )
                 }
               >
                 Gửi duyệt
@@ -402,10 +439,13 @@ export function RequirementDetail() {
                         "Phê duyệt baseline mới? Các ca kiểm thử liên quan sẽ cần rà soát.",
                       )
                     )
-                      action.mutate({
-                        path: `requirements/${id}/approve`,
-                        body: { expectedRevision: req.revision },
-                      });
+                      action.mutate(
+                        {
+                          path: `requirements/${id}/approve`,
+                          body: { expectedRevision: req.revision },
+                        },
+                        { onSuccess: () => notify("Đã phê duyệt baseline mới.") },
+                      );
                   }}
                 >
                   <Check size={16} />
@@ -476,12 +516,18 @@ export function RequirementDetail() {
                       <Button
                         disabled={action.isPending}
                         onClick={() =>
-                          action.mutate({
-                            path: `links/${link.id}/review`,
-                            body: {
-                              requirementVersionId: req.approvedVersionId,
+                          action.mutate(
+                            {
+                              path: `links/${link.id}/review`,
+                              body: {
+                                requirementVersionId: req.approvedVersionId,
+                              },
                             },
-                          })
+                            {
+                              onSuccess: () =>
+                                notify("Đã xác nhận rà soát liên kết."),
+                            },
+                          )
                         }
                       >
                         Xác nhận rà soát
@@ -498,10 +544,13 @@ export function RequirementDetail() {
                               "Gỡ liên kết hiện tại? Lịch sử thực thi vẫn được giữ lại.",
                             )
                           )
-                            action.mutate({
-                              path: `links/${link.id}`,
-                              method: "DELETE",
-                            });
+                            action.mutate(
+                              {
+                                path: `links/${link.id}`,
+                                method: "DELETE",
+                              },
+                              { onSuccess: () => notify("Đã gỡ liên kết.") },
+                            );
                         }}
                       >
                         Gỡ
@@ -553,7 +602,7 @@ export function RequirementDetail() {
             ))}
           </Panel>
         </div>
-        <aside className="stack">
+        <aside className="stack detail-aside-sticky">
           <Panel title="Thuộc tính">
             <dl className="meta-list">
               <dt>Trạng thái</dt>
@@ -572,6 +621,17 @@ export function RequirementDetail() {
               <dd>{req.storyPoints || 0}</dd>
             </dl>
           </Panel>
+          <Panel title="Sẵn sàng kiểm chứng">
+            <ProgressSummary
+              label="Liên kết hợp lệ"
+              value={readinessRate}
+              detail={
+                links.length ? `${validLinks}/${links.length} hợp lệ` : undefined
+              }
+              hint={readinessHint}
+              tone={suspectLinks > 0 ? "amber" : "emerald"}
+            />
+          </Panel>
           <Panel title="Thay đổi có kiểm soát">
             <p className="muted text-small">
               Mỗi lần lưu tạo một snapshot mới. Test chỉ xác minh baseline đã
@@ -587,10 +647,15 @@ export function RequirementDetail() {
                       "Ngừng sử dụng yêu cầu này? Lịch sử sẽ được giữ lại.",
                     )
                   )
-                    action.mutate({
-                      path: `requirements/${id}/archive`,
-                      body: { expectedRevision: req.revision },
-                    });
+                    action.mutate(
+                      {
+                        path: `requirements/${id}/archive`,
+                        body: { expectedRevision: req.revision },
+                      },
+                      {
+                        onSuccess: () => notify("Đã ngừng sử dụng yêu cầu."),
+                      },
+                    );
                 }}
               >
                 Ngừng sử dụng
@@ -623,6 +688,7 @@ export function RequirementDetail() {
             },
           ]}
           onClose={() => setLinking(false)}
+          successMessage="Đã liên kết ca kiểm thử với baseline."
           onSubmit={(v) =>
             action.mutateAsync({
               path: "links",

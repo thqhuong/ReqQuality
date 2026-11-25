@@ -31,10 +31,12 @@ import {
   PageHead,
   Pagination,
   Panel,
+  QuickFilterBar,
   SearchBox,
   Select,
   Values,
   enumOptions,
+  useToast,
 } from "./ui";
 import { executionFields } from "./testing";
 import { ExportButton } from "./export";
@@ -139,6 +141,7 @@ function CreateDefect({
         else onClose();
       }}
       submitLabel="Tạo lỗi"
+      successMessage="Đã ghi nhận lỗi mới."
       onSubmit={async (v) => {
         const created = (await mutation.mutateAsync(v)) as Defect;
         createdId.current = created.id;
@@ -203,6 +206,27 @@ export function DefectsPage() {
             )}
           </>
         }
+      />
+      <QuickFilterBar
+        label="Lọc nhanh trạng thái lỗi"
+        items={[
+          ["", "Tất cả"],
+          ["NEW", "Mới"],
+          ["IN_PROGRESS", "Đang xử lý"],
+          ["RESOLVED", "Đã sửa"],
+          ["RETEST", "Chờ kiểm tra"],
+          ["REOPENED", "Mở lại"],
+          ["CLOSED", "Đã đóng"],
+        ].map(([status, title]) => {
+          const current = params.get("status") || "";
+          return {
+            key: status || "ALL",
+            label: title,
+            active: current === status,
+            onClick: () =>
+              change("status", status && current === status ? "" : status),
+          };
+        })}
       />
       <div className="toolbar">
         <SearchBox
@@ -293,6 +317,7 @@ export function DefectDetail() {
   const { id } = useParams();
   const project = useProject();
   const { user } = useAuth();
+  const notify = useToast();
   const result = useDetail<Defect>("defects", id);
   const members = useOptions<Member>("members");
   const cases = useOptions<TestCase>("test-cases");
@@ -410,7 +435,12 @@ export function DefectDetail() {
               <Button
                 kind="primary"
                 disabled={action.isPending}
-                onClick={() => action.mutate({ command: "start" })}
+                onClick={() =>
+                  action.mutate(
+                    { command: "start" },
+                    { onSuccess: () => notify("Đã chuyển lỗi sang Đang xử lý.") },
+                  )
+                }
               >
                 Bắt đầu xử lý
               </Button>
@@ -496,7 +526,7 @@ export function DefectDetail() {
             )}
           </Panel>
         </div>
-        <aside className="stack">
+        <aside className="stack detail-aside-sticky">
           <Panel title="Thuộc tính">
             <dl className="meta-list">
               <dt>Trạng thái</dt>
@@ -562,6 +592,42 @@ export function DefectDetail() {
           }
           fields={fields[form]}
           onClose={() => setForm(null)}
+          successMessage={
+            {
+              assign: "Đã phân công xử lý lỗi.",
+              resolve: "Đã cập nhật trạng thái Đã sửa.",
+              reject: "Đã từ chối lỗi.",
+              verification: "Đã cập nhật mục tiêu xác minh.",
+              retest: "Đã ghi nhận kết quả kiểm tra lại.",
+            }[form]
+          }
+          splitContent={
+            form === "retest" ? (
+              <>
+                <Notice>
+                  Đọc và thực hiện kịch bản dưới đây trước khi ghi nhận kết quả.
+                  Kết quả được dùng để quyết định đóng hoặc mở lại lỗi.
+                </Notice>
+                <h3>{target?.title}</h3>
+                <ol className="test-steps">
+                  {target?.testSteps.map((s, index) => (
+                    <li key={index}>
+                      <span>{index + 1}</span>
+                      <div>
+                        <p>{s.action}</p>
+                        {s.expectedResult && (
+                          <small>Kỳ vọng: {s.expectedResult}</small>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="prose criteria">
+                  Kỳ vọng: {target?.expectedResult}
+                </p>
+              </>
+            ) : undefined
+          }
           onSubmit={(v) =>
             action.mutateAsync({
               command: form,
@@ -576,31 +642,6 @@ export function DefectDetail() {
               kết đã rà soát. Mục tiêu được chốt theo revision và baseline hiện
               hành.
             </Notice>
-          )}
-          {form === "retest" && (
-            <>
-              <Notice>
-                Đọc và thực hiện kịch bản dưới đây trước khi ghi nhận kết quả.
-                Kết quả được dùng để quyết định đóng hoặc mở lại lỗi.
-              </Notice>
-              <h3>{target?.title}</h3>
-              <ol className="test-steps">
-                {target?.testSteps.map((s, index) => (
-                  <li key={index}>
-                    <span>{index + 1}</span>
-                    <div>
-                      <p>{s.action}</p>
-                      {s.expectedResult && (
-                        <small>Kỳ vọng: {s.expectedResult}</small>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="prose criteria">
-                Kỳ vọng: {target?.expectedResult}
-              </p>
-            </>
           )}
         </FormDialog>
       )}

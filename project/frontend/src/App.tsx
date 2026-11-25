@@ -38,7 +38,13 @@ import { api, items } from "./lib/api";
 import { fetchAllPages } from "./lib/hooks";
 import { AuthProvider, ProjectContext, useAuth } from "./lib/session";
 import { Project, label } from "./lib/domain";
-import { Button, ErrorBox, Loading, ThemeToggle } from "./workspace/ui";
+import {
+  Button,
+  ErrorBox,
+  Loading,
+  ThemeToggle,
+  ToastProvider,
+} from "./workspace/ui";
 import {
   AuthPage,
   ProjectsPage,
@@ -274,39 +280,41 @@ export default function App() {
     <QueryClientProvider client={client}>
       <BrowserRouter>
         <AuthProvider>
-          <a className="skip-link" href="#main-content">
-            Đến nội dung chính
-          </a>
-          <Routes>
-            <Route path="/login" element={<AuthPage />} />
-            <Route path="/register" element={<AuthPage register />} />
-            <Route element={<Protected />}>
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/:projectId" element={<ProjectShell />}>
-                <Route index element={<Navigate to="overview" replace />} />
-                <Route path="overview" element={<DashboardPage />} />
-                <Route path="requirements" element={<RequirementsPage />} />
-                <Route
-                  path="requirements/:id"
-                  element={<RequirementDetail />}
-                />
-                <Route path="test-plans" element={<PlansPage />} />
-                <Route path="test-plans/:id" element={<PlanDetail />} />
-                <Route path="test-cases" element={<CasesPage />} />
-                <Route path="test-cases/:id" element={<CaseDetail />} />
-                <Route path="executions" element={<ExecutionsPage />} />
-                <Route path="executions/:id" element={<ExecutionDetail />} />
-                <Route path="defects" element={<DefectsPage />} />
-                <Route path="defects/:id" element={<DefectDetail />} />
-                <Route path="traceability" element={<TraceabilityPage />} />
-                <Route path="members" element={<MembersPage />} />
-                <Route path="settings" element={<SettingsPage />} />
-                <Route path="notifications" element={<NotificationsPage />} />
-                <Route path="reports" element={<ReportsPage />} />
+          <ToastProvider>
+            <a className="skip-link" href="#main-content">
+              Đến nội dung chính
+            </a>
+            <Routes>
+              <Route path="/login" element={<AuthPage />} />
+              <Route path="/register" element={<AuthPage register />} />
+              <Route element={<Protected />}>
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/projects/:projectId" element={<ProjectShell />}>
+                  <Route index element={<Navigate to="overview" replace />} />
+                  <Route path="overview" element={<DashboardPage />} />
+                  <Route path="requirements" element={<RequirementsPage />} />
+                  <Route
+                    path="requirements/:id"
+                    element={<RequirementDetail />}
+                  />
+                  <Route path="test-plans" element={<PlansPage />} />
+                  <Route path="test-plans/:id" element={<PlanDetail />} />
+                  <Route path="test-cases" element={<CasesPage />} />
+                  <Route path="test-cases/:id" element={<CaseDetail />} />
+                  <Route path="executions" element={<ExecutionsPage />} />
+                  <Route path="executions/:id" element={<ExecutionDetail />} />
+                  <Route path="defects" element={<DefectsPage />} />
+                  <Route path="defects/:id" element={<DefectDetail />} />
+                  <Route path="traceability" element={<TraceabilityPage />} />
+                  <Route path="members" element={<MembersPage />} />
+                  <Route path="settings" element={<SettingsPage />} />
+                  <Route path="notifications" element={<NotificationsPage />} />
+                  <Route path="reports" element={<ReportsPage />} />
+                </Route>
               </Route>
-            </Route>
-            <Route path="*" element={<Navigate to="/projects" replace />} />
-          </Routes>
+              <Route path="*" element={<Navigate to="/projects" replace />} />
+            </Routes>
+          </ToastProvider>
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>
