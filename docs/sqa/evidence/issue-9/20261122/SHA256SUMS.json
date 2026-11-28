@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-11-22T14:09:27.977Z",
+  "algorithm": "sha256",
+  "files": {
+    "00-retest-target-red.txt": "6581057e2113f85630353176202ca37d58c5d7d3b8fb62da2489a7a8f1b1bcbe",
+    "01-prisma-validate.txt": "5d5e594f08ad511809ae2713d7b532a7f179fff67b4cb4bfc6e56ad742dd4d7e",
+    "02-migrate-deploy.txt": "82f168bfc560b81963c67902febe5b5f0cba70c78c3898298d5504a3c58df386",
+    "03-migrate-status.txt": "862d4b2f488263467d250d56d1af7e3bec2c43cfe9752ce174537ad9a6c58c58",
+    "04-backend-build.txt": "7b6c3c82fefbce5056375254f68bef90f5d05c730eede8877a63a0522fe9270a",
+    "05-backend-test-cov.txt": "7cb40d4dafe3f948aaa7072004aee615e7794008ec17882e806923d681da7fd0",
+    "06-frontend-build.txt": "c16c77d5a965a2cce2b4e36f7f749ca4005a19f714a6ecaeea535228dc8df6ea",
+    "07-frontend-test-cov.txt": "f41d4279907f13cf225bd989d3636e7ac53513426b9acb3f65155ee418b7eb82",
+    "08-verification-summary.json": "0edcc3dcd849e82c67fcf225aff70902769958f0dfdfff7fe7e77cf920874e11"
+  }
+}

@@ -15,6 +15,7 @@
     "prisma:push": "prisma db push",
     "prisma:seed": "ts-node prisma/seed.ts",
     "test": "jest --runInBand",
+    "test:unit": "jest --runInBand --testPathIgnorePatterns=\\.integration\\.spec\\.ts$",
     "test:watch": "jest --watch",
     "test:cov": "jest --runInBand --coverage",
     "prisma:migrate": "prisma migrate deploy"

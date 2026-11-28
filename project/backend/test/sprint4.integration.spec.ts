@@ -5,9 +5,10 @@ import { Test } from '@nestjs/testing';
 import request = require('supertest');
 import { AppModule } from '../src/app.module';
 import { ApiExceptionFilter } from '../src/common/api-exception.filter';
+import { resolveIntegrationSuite } from './integration-db';
 
 const databaseUrl = process.env.TEST_DATABASE_URL;
-const integration = databaseUrl ? describe : describe.skip;
+const integration = resolveIntegrationSuite();
 jest.setTimeout(30_000);
 
 integration('Sprint 4 archive-safe plan and case membership', () => {

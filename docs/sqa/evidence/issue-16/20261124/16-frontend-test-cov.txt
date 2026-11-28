@@ -1,0 +1,103 @@
+$ npm run test:coverage -- --no-color --json --outputFile=coverage/jest-results.json
+[exit=0]
+
+
+> reqquality-frontend@1.0.0 test:coverage
+> jest --runInBand --coverage --no-color --json --outputFile=coverage/jest-results.json
+
+
+PASS src/test/workspace.test.tsx (24.991 s)
+  ● Console
+
+    console.error
+      The current testing environment is not configured to support act(...)
+
+      864 |               },
+      865 |             })) as Execution;
+    > 866 |             navigate(
+          |             ^
+      867 |               `/projects/${project.id}/executions/${execution.id}${execution.status === "FAILED" ? "?offerDefect=1" : ""}`,
+      868 |             );
+      869 |           }}
+
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom-client.development.js:17819:17)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20463:7)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at node_modules/react-router/dist/development/chunk-HQO5H5CC.js:293:37
+      at Object.startTransition (node_modules/react/cjs/react.development.js:554:27)
+      at node_modules/react-router/dist/development/chunk-HQO5H5CC.js:293:15
+      at push (node_modules/react-router/dist/development/chunk-GR4NQCSD.js:319:7)
+      at node_modules/react-router/dist/development/chunk-GR4NQCSD.js:7286:63
+      at navigate (src/workspace/testing.tsx:866:13)
+      at onSubmit (src/workspace/ui.tsx:406:13)
+
+    console.error
+      The current testing environment is not configured to support act(...)
+
+      842 |           ]}
+      843 |           initial={{ testPlanId: params.get("plan") || "" }}
+    > 844 |           onClose={() => setRunning(null)}
+          |                          ^
+      845 |           submitLabel="Ghi nhận kết quả"
+      846 |           onSubmit={async (v) => {
+      847 |             const execution = (await action.mutateAsync({
+
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom-client.development.js:17819:17)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20463:7)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setRunning (src/workspace/testing.tsx:844:26)
+      at onClose (src/workspace/ui.tsx:407:13)
+
+    console.error
+      The current testing environment is not configured to support act(...)
+
+      409 |             setError(e);
+      410 |           } finally {
+    > 411 |             setBusy(false);
+          |             ^
+      412 |           }
+      413 |         }}
+      414 |       >
+
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom-client.development.js:17819:17)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20463:7)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at setBusy (src/workspace/ui.tsx:411:13)
+
+    console.error
+      The current testing environment is not configured to support act(...)
+
+      at isConcurrentActEnvironment (node_modules/react-dom/cjs/react-dom-client.development.js:17819:17)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20463:7)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8629:11
+      at node_modules/@tanstack/query-core/src/notifyManager.ts:83:11
+      at notifyFn (node_modules/@tanstack/query-core/src/notifyManager.ts:25:5)
+      at node_modules/@tanstack/query-core/src/notifyManager.ts:48:13
+          at Array.forEach (<anonymous>)
+      at node_modules/@tanstack/query-core/src/notifyManager.ts:47:25
+      at batchNotifyFn (node_modules/@tanstack/query-core/src/notifyManager.ts:28:5)
+      at node_modules/@tanstack/query-core/src/notifyManager.ts:46:9
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:520:19)
+
+PASS src/test/testing-workspace.test.tsx (9.769 s)
+PASS src/test/sprint4.test.tsx (5.38 s)
+PASS src/test/projects.test.tsx (6.105 s)
+PASS src/test/ui.test.tsx
+PASS src/test/sprint4-membership.test.tsx
+PASS src/test/api.test.ts
+PASS src/test/session.test.tsx
+
+Test Suites: 8 passed, 8 total
+Tests:       140 passed, 140 total
+Snapshots:   0 total
+Time:        57.504 s
+Ran all test suites.
+Test results written to: coverage\jest-results.json

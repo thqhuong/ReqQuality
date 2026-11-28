@@ -5,9 +5,10 @@ import request = require('supertest');
 import { AppModule } from '../src/app.module';
 import { ApiExceptionFilter } from '../src/common/api-exception.filter';
 import { PrismaService } from '../src/prisma/prisma.service';
+import { resolveIntegrationSuite } from './integration-db';
 
 const databaseUrl = process.env.TEST_DATABASE_URL;
-const integration = databaseUrl ? describe : describe.skip;
+const integration = resolveIntegrationSuite();
 
 integration('Project-scoped workflow with PostgreSQL', () => {
   let app: INestApplication;
@@ -203,6 +204,8 @@ integration('Project-scoped workflow with PostgreSQL', () => {
     expect(defect.status).toBe('REOPENED');
     defect = await transition('dev', defect, 'start');
     defect = await transition('dev', defect, 'resolve', { resolutionNotes: 'Fixed final amount' });
+    await call('tester', 'post', path(`/defects/${defect.id}/retest`), { expectedRevision: defect.revision, status: 'PASSED', actualResult: 'Stale target must be reconfirmed' }, 409);
+    defect = await transition('tester', defect, 'verification', { testCaseId: testCase.id, note: 'Reconfirmed target after round 2 fix' });
     defect = await transition('tester', defect, 'retest', { status: 'PASSED', actualResult: 'Correct final amount' });
     expect(defect.status).toBe('CLOSED');
     expect(defect.testExecutionId).toBe(origin.id);

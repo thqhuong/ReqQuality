@@ -1,0 +1,199 @@
+{
+  "database": "reqquality_issue16_20261124_mwu46xlt_test",
+  "backend": {
+    "suite": "backend",
+    "status": "PASS",
+    "verifiedAt": "2026-11-24T03:09:49.957Z",
+    "nodeVersion": "v24.22.1",
+    "totals": {
+      "suites": 7,
+      "passedSuites": 7,
+      "failedSuites": 0,
+      "skippedSuites": 0,
+      "tests": 125,
+      "passedTests": 125,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "requiredIntegrationSuites": [
+      "test/app.integration.spec.ts",
+      "test/domain-edge.integration.spec.ts",
+      "test/foundation.integration.spec.ts",
+      "test/sprint4.integration.spec.ts"
+    ],
+    "suites": [
+      {
+        "name": "src/modules/domain/domain.spec.ts",
+        "status": "passed",
+        "passed": 29,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/export-filter.spec.ts",
+        "status": "passed",
+        "passed": 1,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/project-access.spec.ts",
+        "status": "passed",
+        "passed": 48,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/sprint4.integration.spec.ts",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/foundation.integration.spec.ts",
+        "status": "passed",
+        "passed": 16,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/domain-edge.integration.spec.ts",
+        "status": "passed",
+        "passed": 11,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/app.integration.spec.ts",
+        "status": "passed",
+        "passed": 13,
+        "failed": 0,
+        "pending": 0
+      }
+    ],
+    "coverageThresholdPct": 70,
+    "coverage": {
+      "statements": {
+        "covered": 1014,
+        "total": 1037,
+        "pct": 97.78
+      },
+      "branches": {
+        "covered": 367,
+        "total": 404,
+        "pct": 90.84
+      },
+      "functions": {
+        "covered": 232,
+        "total": 233,
+        "pct": 99.57
+      },
+      "lines": {
+        "covered": 893,
+        "total": 907,
+        "pct": 98.45
+      }
+    },
+    "errors": []
+  },
+  "frontend": {
+    "suite": "frontend",
+    "status": "PASS",
+    "verifiedAt": "2026-11-24T03:11:05.144Z",
+    "nodeVersion": "v24.22.1",
+    "totals": {
+      "suites": 8,
+      "passedSuites": 8,
+      "failedSuites": 0,
+      "skippedSuites": 0,
+      "tests": 140,
+      "passedTests": 140,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "requiredIntegrationSuites": [],
+    "suites": [
+      {
+        "name": "src/test/workspace.test.tsx",
+        "status": "passed",
+        "passed": 42,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/testing-workspace.test.tsx",
+        "status": "passed",
+        "passed": 27,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/sprint4.test.tsx",
+        "status": "passed",
+        "passed": 23,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/projects.test.tsx",
+        "status": "passed",
+        "passed": 15,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/ui.test.tsx",
+        "status": "passed",
+        "passed": 9,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/sprint4-membership.test.tsx",
+        "status": "passed",
+        "passed": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/api.test.ts",
+        "status": "passed",
+        "passed": 15,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/session.test.tsx",
+        "status": "passed",
+        "passed": 5,
+        "failed": 0,
+        "pending": 0
+      }
+    ],
+    "coverageThresholdPct": 70,
+    "coverage": {
+      "statements": {
+        "covered": 880,
+        "total": 935,
+        "pct": 94.11
+      },
+      "branches": {
+        "covered": 794,
+        "total": 895,
+        "pct": 88.71
+      },
+      "functions": {
+        "covered": 319,
+        "total": 350,
+        "pct": 91.14
+      },
+      "lines": {
+        "covered": 832,
+        "total": 877,
+        "pct": 94.86
+      }
+    },
+    "errors": []
+  }
+}
