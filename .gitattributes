@@ -15,3 +15,4 @@ project/frontend/legacy-prototype/** whitespace=-blank-at-eol
 docs/sqa/evidence/issue-5/**/*.log -whitespace
 docs/sqa/evidence/issue-6/**/*.txt -whitespace
 docs/sqa/evidence/issue-9/**/*.txt -whitespace
+docs/sqa/evidence/issue-16/**/*.txt -whitespace

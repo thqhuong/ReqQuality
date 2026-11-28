@@ -1,0 +1,25 @@
+$ node ../scripts/verify-ci-results.cjs --suite backend --jest-json coverage/jest-results.json --coverage-summary coverage/coverage-summary.json --require-integration-dir test --min-coverage 70 --summary-json coverage/ci-summary.json
+[exit=0]
+
+### CI Verification Summary — backend (PASS)
+
+- **Suites:** 7/7 passed (failed: 0, skipped: 0)
+- **Tests:** 125/125 passed (failed: 0, skipped: 0)
+- **Required Integration Suites (4):** `test/app.integration.spec.ts`, `test/domain-edge.integration.spec.ts`, `test/foundation.integration.spec.ts`, `test/sprint4.integration.spec.ts`
+
+| Coverage Metric | Covered / Total | Percentage | Threshold |
+| --- | ---: | ---: | ---: |
+| statements | 1014/1037 | **97.78%** | >= 70% |
+| branches | 367/404 | **90.84%** | >= 70% |
+| functions | 232/233 | **99.57%** | >= 70% |
+| lines | 893/907 | **98.45%** | >= 70% |
+
+| Test Suite | Status | Passed | Failed | Skipped |
+| --- | :---: | ---: | ---: | ---: |
+| `src/modules/domain/domain.spec.ts` | PASSED | 29 | 0 | 0 |
+| `test/export-filter.spec.ts` | PASSED | 1 | 0 | 0 |
+| `test/project-access.spec.ts` | PASSED | 48 | 0 | 0 |
+| `test/sprint4.integration.spec.ts` | PASSED | 7 | 0 | 0 |
+| `test/foundation.integration.spec.ts` | PASSED | 16 | 0 | 0 |
+| `test/domain-edge.integration.spec.ts` | PASSED | 11 | 0 | 0 |
+| `test/app.integration.spec.ts` | PASSED | 13 | 0 | 0 |
