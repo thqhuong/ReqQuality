@@ -3,6 +3,10 @@
 > **Tài liệu ngữ cảnh và chỉ dẫn dành cho AI Agents (Context & Agent Instructions)**
 > *Được cập nhật tự động để bất kỳ AI Agent nào khi làm việc trong thư mục này đều nắm bắt chính xác tiến độ, vai trò và yêu cầu kỹ thuật của Đồ án 1.*
 
+> **Cập nhật 29/11/2026 (Sprint 6):** Đã rà soát chéo và hợp nhất lên `develop` các PR **#50** (cổng CI PostgreSQL + coverage #16), **#38** (ràng buộc retest target sau `RESOLVED` #9) và **#51** (cải tiến UI/UX `QuickFilterBar`, `ProgressSummary`, `ToastProvider`, split dialog). Hoàn thiện tài liệu chốt quyết định nghiệp vụ (#3), bộ Prompt Engineering đầy đủ Sprint 1–6 (#39) và bản thảo Báo cáo Đồ án 1 (#42) phối hợp ghép cùng phần CSDL/SQA của Đức Huy (#43) trước mốc **01/12/2026**; báo cáo tiến độ Đợt 6 nộp ngày **06/12/2026**.
+
+> **Cập nhật 22/11/2026:** Báo cáo tiến độ Sprint 5 (09/11–22/11) `reports/Nhom05_20261122.md/.docx/.pdf` đã được chuẩn bị theo mẫu chuẩn và sẵn sàng nộp trước 23:59 hôm nay. Người dùng xác nhận ngày 22/11 đã nộp Đợt 3 (`25/10`) và Đợt 4 (`08/11`). Sprint 6 bắt đầu ngày 23/11 (hoàn thiện bộ Prompt Engineering trước 24/11, bản thảo báo cáo trước 01/12, báo cáo tiến độ Đợt 6 vào 06/12). Các trạng thái có ngày bên dưới là lịch sử.
+
 > **Cập nhật 08/11/2026:** Hôm nay chốt Sprint 4 (26/10–08/11), hạn báo cáo 23:59 Asia/Saigon. Quốc Hướng đã hoàn thiện phần triển khai và kiểm chứng cục bộ; đọc [bàn giao Sprint 4](./docs/sprints/SPRINT4_HANDOFF_20261108.md) khi tiếp tục #11/#13/#14/#18. Báo cáo `reports/Nhom05_20261108.*` được chuẩn bị, chưa có bằng chứng nộp hoặc review Đức Huy. Sprint 5 bắt đầu 09/11, báo cáo tiếp theo 22/11; bộ prompt hoàn thiện trước 24/11. Các trạng thái có ngày bên dưới là lịch sử.
 
 > **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ `reports/Nhom05_20261011.*` đang lưu; giữ nguyên các bản này. Ngày 14/10 là ngày xác nhận, không phải ngày thực nộp và không xác nhận nghiệm thu kỹ thuật. Phạm vi theo [Noi Dung.md](./Noi%20Dung.md); hình thức theo DOCX submitted lần 1; trạng thái và lịch nộp theo [reports/README.md](./reports/README.md).
