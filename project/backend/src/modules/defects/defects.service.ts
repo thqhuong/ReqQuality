@@ -230,6 +230,7 @@ export class DefectsService {
       assertRevision(defect, dto.expectedRevision);
       let next: DefectStatus;
       let note: string;
+      let historyCreatedAt: Date | undefined;
       const data: Prisma.DefectUpdateInput = { revision: { increment: 1 } };
       if (action === "assign") {
         if (
@@ -266,9 +267,15 @@ export class DefectsService {
             );
           next = "RESOLVED";
           note = dto.resolutionNotes!;
+          const resolvedAt = new Date();
           data.resolutionNotes = note;
-          data.resolvedAt = new Date();
+          data.resolvedAt = resolvedAt;
           data.closedAt = null;
+          data.verificationTestCase = { disconnect: true };
+          data.verificationTestCaseRevision = null;
+          data.verificationVersionIds = [];
+          data.verificationNote = null;
+          historyCreatedAt = resolvedAt;
         }
       }
       data.status = next;
@@ -282,6 +289,7 @@ export class DefectsService {
               toStatus: next,
               actorId: userId,
               note,
+              ...(historyCreatedAt ? { createdAt: historyCreatedAt } : {}),
             },
           },
         },
@@ -325,6 +333,10 @@ export class DefectsService {
       assertRevision(defect, dto.expectedRevision);
       if (["CLOSED", "REJECTED"].includes(defect.status))
         throw new ConflictException("Lỗi đã kết thúc.");
+      if (!["RESOLVED", "RETEST"].includes(defect.status) || !defect.resolvedAt)
+        throw new ConflictException(
+          "Chỉ chọn hoặc xác nhận mục tiêu xác minh sau khi lỗi đã được sửa xong.",
+        );
       const context = await executableCase(tx, projectId, dto.testCaseId);
       const requiredIds = unique(
         defect.requirementVersions.map(
@@ -335,6 +347,9 @@ export class DefectsService {
         throw new BadRequestException(
           "Ca xác minh phải bao phủ tất cả yêu cầu gốc của lỗi.",
         );
+      const confirmedAt = new Date(
+        Math.max(Date.now(), defect.resolvedAt.getTime()),
+      );
       return tx.defect.update({
         where: { id },
         data: {
@@ -355,6 +370,7 @@ export class DefectsService {
                 context.tc.revision +
                 ". " +
                 dto.note,
+              createdAt: confirmedAt,
             },
           },
         },
@@ -367,7 +383,10 @@ export class DefectsService {
     await this.access.ensureEditable(projectId);
     return transaction(this.prisma, async (tx) => {
       const defect = requireRecord(
-        await tx.defect.findFirst({ where: { id, projectId } }),
+        await tx.defect.findFirst({
+          where: { id, projectId },
+          include: { history: { orderBy: { createdAt: "asc" } } },
+        }),
         "Lỗi",
       );
       assertRevision(defect, dto.expectedRevision);
@@ -376,8 +395,31 @@ export class DefectsService {
           "Chỉ retest lỗi đã được Developer sửa xong.",
         );
       if (!defect.verificationTestCaseId)
-        throw new BadRequestException(
-          "Tester cần chọn và xác nhận ca kiểm thử xác minh.",
+        throw new ConflictException(
+          "Cần chọn và xác nhận mục tiêu xác minh sau lần RESOLVED gần nhất trước khi kiểm tra lại.",
+        );
+      const latestResolved = [...defect.history]
+        .reverse()
+        .find((h) => h.toStatus === "RESOLVED" && h.fromStatus !== "RESOLVED");
+      const latestVerification = [...defect.history]
+        .reverse()
+        .find(
+          (h) =>
+            h.fromStatus === h.toStatus &&
+            !h.testExecutionId &&
+            h.note?.startsWith("Verification target: "),
+        );
+      if (
+        latestVerification &&
+        (!["RESOLVED", "RETEST"].includes(
+          latestVerification.fromStatus || "",
+        ) ||
+          latestVerification.createdAt < defect.resolvedAt ||
+          (latestResolved &&
+            latestVerification.createdAt < latestResolved.createdAt))
+      )
+        throw new ConflictException(
+          "Mục tiêu xác minh được chọn trước lần RESOLVED gần nhất. Hãy xác nhận lại verification target.",
         );
       const context = await executableCase(
         tx,
@@ -409,6 +451,14 @@ export class DefectsService {
         data: {
           status: next,
           closedAt: next === "CLOSED" ? new Date() : null,
+          ...(next === "REOPENED"
+            ? {
+                verificationTestCase: { disconnect: true },
+                verificationTestCaseRevision: null,
+                verificationVersionIds: [],
+                verificationNote: null,
+              }
+            : {}),
           revision: { increment: 1 },
           history: {
             create: {

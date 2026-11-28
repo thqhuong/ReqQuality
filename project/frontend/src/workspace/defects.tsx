@@ -539,7 +539,8 @@ export function DefectDetail() {
               </>
             ) : (
               <p className="muted">
-                Tester chọn ca kiểm thử phù hợp sau khi lỗi được sửa.
+                Tester cần chọn và xác nhận lại ca kiểm thử phù hợp sau mỗi lần
+                lỗi được đánh dấu đã sửa.
               </p>
             )}
             <p className="text-small muted">
@@ -573,8 +574,8 @@ export function DefectDetail() {
           {form === "verification" && (
             <Notice>
               Chỉ hiển thị ca Sẵn sàng bao phủ toàn bộ yêu cầu nguồn với liên
-              kết đã rà soát. Mục tiêu được chốt theo revision và baseline hiện
-              hành.
+              kết đã rà soát. Mục tiêu được chốt theo revision, baseline hiện
+              hành và cần xác nhận lại sau mỗi lần sửa lại lỗi.
             </Notice>
           )}
           {form === "retest" && (

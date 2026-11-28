@@ -902,6 +902,17 @@ describe("Defect lifecycle and role controls", () => {
       expectedRevision: 7,
     });
   });
+  test("Tester cannot choose verification target or retest before RESOLVED", async () => {
+    state.defects[0].status = "REOPENED";
+    await open("defects/d1");
+    await screen.findByText(/xác nhận lại ca kiểm thử phù hợp sau mỗi lần lỗi được đánh dấu đã sửa/i);
+    expect(
+      screen.queryByRole("button", { name: "Chọn mục tiêu xác minh" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Kiểm tra lại" }),
+    ).not.toBeInTheDocument();
+  });
   test("Tester selects a valid verification target before retest", async () => {
     state.defects[0].status = "RESOLVED";
     state.cases.push({
