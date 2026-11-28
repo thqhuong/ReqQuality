@@ -1,0 +1,15 @@
+$ node scripts/ci-db-preflight.cjs --post-migrate
+[exit=0]
+
+{
+  "mode": "post-migrate",
+  "status": "PASS",
+  "host": "localhost",
+  "port": "5433",
+  "database": "reqquality_issue16_20261124_mwu46xlt_test",
+  "postgresql": "15.19",
+  "migrations": [
+    "202609220001_core",
+    "202609220002_integrity"
+  ]
+}
