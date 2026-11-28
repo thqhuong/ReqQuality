@@ -25,6 +25,7 @@ import {
   PageHead,
   Pagination,
   Panel,
+  ProgressSummary,
   SearchBox,
 } from "./ui";
 
@@ -108,24 +109,32 @@ export function MetricCards({ data }: { data: Metrics }) {
           value: percentage(data.coverageRate),
           meta: `${data.coveredRequirements}/${data.totalRequirements} yêu cầu có test liên kết`,
           to: `${prefix}/traceability`,
+          progress: data.coverageRate,
+          tone: "blue" as const,
         },
         {
           title: "Tỷ lệ kiểm thử đạt",
           value: percentage(data.passRate),
           meta: `${data.passedTestCases} đạt · ${data.failedTestCases} lỗi · ${data.blockedTestCases} bị chặn`,
           to: `${prefix}/test-cases`,
+          progress: data.passRate,
+          tone: "emerald" as const,
         },
         {
           title: "Lỗi đang xử lý",
           value: data.openDefects,
           meta: `${data.totalDefects} lỗi được ghi nhận`,
           to: `${prefix}/defects`,
+          progress: null,
+          tone: "rose" as const,
         },
         {
           title: "Liên kết cần rà soát",
           value: data.suspectLinks,
           meta: "Sau thay đổi baseline yêu cầu",
           to: `${prefix}/traceability?filter=NEEDS_REVIEW`,
+          progress: null,
+          tone: "amber" as const,
         },
       ].map((metric, index) => (
         <Link
@@ -139,6 +148,16 @@ export function MetricCards({ data }: { data: Metrics }) {
           </span>
           <strong>{metric.value}</strong>
           <span className="muted text-small">{metric.meta}</span>
+          {metric.progress != null && (
+            <div className="metric-bar" aria-hidden="true">
+              <span
+                className={`metric-bar-fill tone-${metric.tone}`}
+                style={{
+                  width: `${Math.max(0, Math.min(100, metric.progress))}%`,
+                }}
+              />
+            </div>
+          )}
         </Link>
       ))}
     </div>
@@ -407,7 +426,32 @@ export function TraceabilityPage() {
   });
   const filter = params.get("filter") || "ALL";
   const search = params.get("search") || "";
-  const rows = (result.data?.rows || []).filter(
+  const allRows = result.data?.rows || [];
+  const counts: Record<string, number> = {
+    ALL: allRows.length,
+    ORPHAN: allRows.filter((r) => r.coverageStatus === "ORPHAN").length,
+    NEEDS_REVIEW: allRows.filter((r) => r.coverageStatus === "NEEDS_REVIEW")
+      .length,
+    OPEN_DEFECTS: allRows.filter((r) =>
+      r.defects.some((d) => !["CLOSED", "REJECTED"].includes(d.status)),
+    ).length,
+  };
+  const verifiedCount = allRows.filter(
+    (r) => r.coverageStatus === "VERIFIED",
+  ).length;
+  const verifiedRate = allRows.length
+    ? (verifiedCount / allRows.length) * 100
+    : null;
+  const summaryHint = !allRows.length
+    ? "Chưa có yêu cầu trong ma trận truy vết."
+    : counts.NEEDS_REVIEW > 0
+      ? `${counts.NEEDS_REVIEW} yêu cầu có liên kết cần rà soát sau thay đổi baseline.`
+      : counts.ORPHAN > 0
+        ? `${counts.ORPHAN} yêu cầu chưa có ca kiểm thử liên kết.`
+        : counts.OPEN_DEFECTS > 0
+          ? `${counts.OPEN_DEFECTS} yêu cầu còn lỗi đang mở cần xác minh.`
+          : "Toàn bộ yêu cầu hiện hành đã có đầy đủ truy vết kiểm thử.";
+  const rows = allRows.filter(
     (row) =>
       (filter === "ALL" || filter === "OPEN_DEFECTS"
         ? filter === "ALL" ||
@@ -430,6 +474,25 @@ export function TraceabilityPage() {
           />
         }
       />
+      {result.data && (
+        <div className="summary-strip">
+          <ProgressSummary
+            label="Tiến độ xác minh yêu cầu"
+            value={verifiedRate}
+            detail={
+              allRows.length
+                ? `${verifiedCount}/${allRows.length} đã xác minh`
+                : "Chưa có dữ liệu"
+            }
+            hint={summaryHint}
+            tone={
+              counts.NEEDS_REVIEW > 0 || counts.ORPHAN > 0
+                ? "amber"
+                : "emerald"
+            }
+          />
+        </div>
+      )}
       <div className="toolbar">
         <SearchBox
           value={search}
@@ -441,7 +504,7 @@ export function TraceabilityPage() {
           }
         />
         <span className="muted text-small">
-          {rows.length}/{result.data?.rows.length || 0} yêu cầu
+          {rows.length}/{allRows.length} yêu cầu
         </span>
       </div>
       <div className="tabs">
@@ -461,7 +524,12 @@ export function TraceabilityPage() {
               })
             }
           >
-            {title}
+            <span>{title}</span>
+            {result.data && (
+              <span className="tab-count" aria-hidden="true">
+                {counts[value]}
+              </span>
+            )}
           </button>
         ))}
       </div>

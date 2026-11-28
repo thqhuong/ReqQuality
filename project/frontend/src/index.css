@@ -9,6 +9,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
   /* Typography - 100% Native Vietnamese Support */
   --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-heading: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -41,9 +42,9 @@
   --purple: #8b5cf6;
 
   /* Elevation & Shadows */
-  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --shadow-xs: 0 1px 2px 0 rgba(15, 23, 42, 0.03);
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 2px 6px -2px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.03);
   --shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(37, 99, 235, 0.12);
   --shadow-floating: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
   --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.8);
@@ -72,6 +73,7 @@
 
 html.dark,
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-main: #07090e;
   --bg-surface: #0f1523;
   --bg-surface-elevated: #161e31;
@@ -541,8 +543,10 @@ html.dark .sidebar {
 
 .project-picker select {
   appearance: none;
+  -webkit-appearance: none;
   border: 0;
-  background: none;
+  background: transparent;
+  background-image: none;
   padding: 0;
   min-height: 20px;
   font-size: 11.5px;
@@ -1393,7 +1397,15 @@ html.dark .badge-project_manager {
 }
 
 .dialog.wide {
-  max-width: 800px;
+  max-width: 900px;
+}
+
+.dialog > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .dialog-head {
@@ -1402,6 +1414,7 @@ html.dark .badge-project_manager {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-shrink: 0;
 }
 
 .dialog-head h2 {
@@ -1412,15 +1425,19 @@ html.dark .badge-project_manager {
 .dialog-body {
   padding: 24px;
   overflow-y: auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .dialog-footer {
-  padding: 18px 24px;
+  padding: 16px 24px;
   border-top: 1px solid var(--border-hairline);
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
   gap: 12px;
   background: var(--bg-subtle);
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -1888,6 +1905,9 @@ html.dark .badge-project_manager {
 }
 
 .tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   border: 0;
   border-bottom: 2px solid transparent;
   padding: 0 4px 14px;
@@ -1907,6 +1927,23 @@ html.dark .badge-project_manager {
   border-color: var(--blue);
   color: var(--blue);
   font-weight: 650;
+}
+
+.tab-count {
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  color: var(--muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.tabs button.active .tab-count {
+  background: var(--blue-subtle);
+  color: var(--blue);
+  border-color: rgba(37, 99, 235, 0.25);
 }
 
 /* ==========================================================================
@@ -2209,5 +2246,298 @@ html.dark .error-box {
   }
   .detail-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Quick-Filter Chips, Progress Summary, Sticky Aside, Split Dialog & Toasts
+   ========================================================================== */
+
+.quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -4px;
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 13px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--border-focus);
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.quick-chip.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.quick-chip-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  color: var(--muted);
+}
+
+.quick-chip.active .quick-chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.summary-strip {
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.progress-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.summary-strip .progress-summary {
+  margin-top: 0;
+}
+
+.progress-summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progress-summary-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.progress-summary-value {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+  height: 6px;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 240ms var(--ease-out);
+}
+
+.progress-fill.tone-blue,
+.metric-bar-fill.tone-blue {
+  background: var(--blue);
+}
+
+.progress-fill.tone-emerald,
+.metric-bar-fill.tone-emerald {
+  background: var(--emerald);
+}
+
+.progress-fill.tone-amber,
+.metric-bar-fill.tone-amber {
+  background: var(--amber);
+}
+
+.progress-fill.tone-rose,
+.metric-bar-fill.tone-rose {
+  background: var(--rose);
+}
+
+.progress-summary-hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.metric-bar {
+  height: 4px;
+  width: 100%;
+  border-radius: 9999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.metric-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 240ms var(--ease-out);
+}
+
+.detail-aside-sticky {
+  position: sticky;
+  top: 84px;
+  align-self: start;
+}
+
+.button.full-width {
+  width: 100%;
+  margin-top: 16px;
+  justify-content: center;
+}
+
+.dialog-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.dialog-split-ref {
+  padding-right: 20px;
+  border-right: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.dialog-split-ref h3 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 14px 0 8px;
+  color: var(--text-main);
+}
+
+.dialog-split-form {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toast-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-floating);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 550;
+  animation: scaleUp 160ms var(--ease-spring);
+}
+
+.toast-success .toast-icon {
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+
+.toast-info .toast-icon {
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.toast-warning .toast-icon {
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.toast-message {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.toast-close {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.toast-close:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+  .detail-aside-sticky {
+    position: static;
+  }
+  .dialog-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .dialog-split-ref {
+    padding-right: 0;
+    padding-bottom: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .toast-stack {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
