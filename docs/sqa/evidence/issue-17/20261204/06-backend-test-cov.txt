@@ -1,0 +1,21 @@
+
+> reqquality-backend@1.0.0 test:cov
+> jest --runInBand --coverage --no-color --json --outputFile=coverage/jest-results.json
+
+
+PASS test/issue17-req-tc.integration.spec.ts (12.666 s)
+PASS test/retest-target.integration.spec.ts
+PASS test/app.integration.spec.ts (7.877 s)
+PASS test/foundation.integration.spec.ts (5.65 s)
+PASS test/domain-edge.integration.spec.ts
+PASS test/sprint4.integration.spec.ts
+PASS src/modules/domain/domain.spec.ts
+PASS test/project-access.spec.ts
+PASS test/export-filter.spec.ts
+
+Test Suites: 9 passed, 9 total
+Tests:       135 passed, 135 total
+Snapshots:   0 total
+Time:        39.111 s, estimated 92 s
+Ran all test suites.
+Test results written to: coverage\jest-results.json

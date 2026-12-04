@@ -1,0 +1,219 @@
+{
+  "verifiedAt": "2026-12-04T02:03:56.878Z",
+  "database": "reqquality_issue17_20261204_mx8c6w4k_test",
+  "nodeVersion": "v24.22.1",
+  "gitBranch": "test/issue-17-req-tc-verification",
+  "baseCommit": "118d18d426579ae12bb12e115ef3ba10e9425561",
+  "backend": {
+    "suite": "backend",
+    "status": "PASS",
+    "verifiedAt": "2026-12-04T02:01:30.303Z",
+    "nodeVersion": "v24.22.1",
+    "totals": {
+      "suites": 9,
+      "passedSuites": 9,
+      "failedSuites": 0,
+      "skippedSuites": 0,
+      "tests": 135,
+      "passedTests": 135,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "requiredIntegrationSuites": [
+      "test/app.integration.spec.ts",
+      "test/domain-edge.integration.spec.ts",
+      "test/foundation.integration.spec.ts",
+      "test/issue17-req-tc.integration.spec.ts",
+      "test/retest-target.integration.spec.ts",
+      "test/sprint4.integration.spec.ts"
+    ],
+    "suites": [
+      {
+        "name": "test/issue17-req-tc.integration.spec.ts",
+        "status": "passed",
+        "passed": 6,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/retest-target.integration.spec.ts",
+        "status": "passed",
+        "passed": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/app.integration.spec.ts",
+        "status": "passed",
+        "passed": 13,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/foundation.integration.spec.ts",
+        "status": "passed",
+        "passed": 16,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/domain-edge.integration.spec.ts",
+        "status": "passed",
+        "passed": 11,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/sprint4.integration.spec.ts",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/modules/domain/domain.spec.ts",
+        "status": "passed",
+        "passed": 29,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/project-access.spec.ts",
+        "status": "passed",
+        "passed": 48,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/export-filter.spec.ts",
+        "status": "passed",
+        "passed": 1,
+        "failed": 0,
+        "pending": 0
+      }
+    ],
+    "coverageThresholdPct": 70,
+    "coverage": {
+      "statements": {
+        "covered": 1033,
+        "total": 1052,
+        "pct": 98.19
+      },
+      "branches": {
+        "covered": 391,
+        "total": 424,
+        "pct": 92.21
+      },
+      "functions": {
+        "covered": 234,
+        "total": 235,
+        "pct": 99.57
+      },
+      "lines": {
+        "covered": 912,
+        "total": 922,
+        "pct": 98.91
+      }
+    },
+    "errors": []
+  },
+  "frontend": {
+    "suite": "frontend",
+    "status": "PASS",
+    "verifiedAt": "2026-12-04T02:03:56.844Z",
+    "nodeVersion": "v24.22.1",
+    "totals": {
+      "suites": 8,
+      "passedSuites": 8,
+      "failedSuites": 0,
+      "skippedSuites": 0,
+      "tests": 145,
+      "passedTests": 145,
+      "failedTests": 0,
+      "skippedTests": 0
+    },
+    "requiredIntegrationSuites": [],
+    "suites": [
+      {
+        "name": "src/test/workspace.test.tsx",
+        "status": "passed",
+        "passed": 43,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/testing-workspace.test.tsx",
+        "status": "passed",
+        "passed": 27,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/sprint4.test.tsx",
+        "status": "passed",
+        "passed": 23,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/ui.test.tsx",
+        "status": "passed",
+        "passed": 13,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/projects.test.tsx",
+        "status": "passed",
+        "passed": 15,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/sprint4-membership.test.tsx",
+        "status": "passed",
+        "passed": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/api.test.ts",
+        "status": "passed",
+        "passed": 15,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/session.test.tsx",
+        "status": "passed",
+        "passed": 5,
+        "failed": 0,
+        "pending": 0
+      }
+    ],
+    "coverageThresholdPct": 70,
+    "coverage": {
+      "statements": {
+        "covered": 958,
+        "total": 1027,
+        "pct": 93.28
+      },
+      "branches": {
+        "covered": 877,
+        "total": 1005,
+        "pct": 87.26
+      },
+      "functions": {
+        "covered": 354,
+        "total": 396,
+        "pct": 89.39
+      },
+      "lines": {
+        "covered": 902,
+        "total": 961,
+        "pct": 93.86
+      }
+    },
+    "errors": []
+  }
+}

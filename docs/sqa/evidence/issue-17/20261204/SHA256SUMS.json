@@ -1,0 +1,17 @@
+{
+  "generatedAt": "2026-12-04T02:03:56.899Z",
+  "algorithm": "sha256",
+  "files": {
+    "01-prisma-validate.txt": "6856b9fc3ca8b01571d67ce05365f87440d107dd278678fe1303235b1a285492",
+    "02-migrate-deploy.txt": "bf1a77892d3d2ae6a932bcc2d41fb855748f000f41a398b18e8157e89e056e5f",
+    "03-migrate-status.txt": "6461496b9269fb3b55b904f0adffa068e17e4d5cf14807c2d670187c92daf032",
+    "04-db-preflight-post.txt": "6929c7ed80b9f959ffa699854d77b056614a6442ab30d0059eda0f103e05aee0",
+    "05-backend-build.txt": "52f9dab7dc2d0d3ac06452b822403c4fd881e258e91dcbb4d9791159b780c093",
+    "06-backend-test-cov.txt": "e511027db118d430891707927c55aa03692dcf55185c9a991c3a859a49e6e99c",
+    "07-backend-ci-gate.txt": "b60a4d73611d50c82ea35cee757f8239c68189e2389ae2a1b2170557bf31ed14",
+    "08-frontend-build.txt": "99c497bd2c9a15c5d3c423f8100b9d7b20d7c6d020e7586d7f85b0aa3a5bed53",
+    "09-frontend-test-cov.txt": "b30798d5d0b364d8054ff7c487bcb59b1b73be947495d356ed85c0a2ab7421ce",
+    "10-frontend-ci-gate.txt": "b9a8794b3509328e3d7f604c839ebcbd729c907f35ae034380cf36b85d18c43d",
+    "11-verification-summary.json": "3cad9af551f7f30f1dfff782c2d13abcb9b1b2cae1ad8537c92cb24e236bfb8b"
+  }
+}
