@@ -1,16 +1,16 @@
-# BÁO CÁO ĐỒ ÁN 1 (BẢN THẢO — ISSUE #42)
+# BÁO CÁO ĐỒ ÁN 1 (BẢN THẢO HỢP NHẤT — ISSUE #42 & #43)
 
 **Đề tài (STT 119):** Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (**ReqQuality**)
 
 | Thông tin kiểm soát tài liệu | Chi tiết |
 | --- | --- |
 | **Document ID** | `DOC-REPORT-DA1-DRAFT` |
-| **Phiên bản** | `1.0` (Bản thảo trước mốc `01/12/2026` — phần phụ trách Quốc Hướng `#42`) |
+| **Phiên bản** | `1.1` (Bản thảo hợp nhất `#42` & `#43` ngày `04/12/2026` — chờ ghép số liệu `#17`/`#41` và demo Sprint 7) |
 | **Môn học** | Đồ án 1 (`SE121`) — Khoa Kỹ thuật Phần mềm, ĐH Công nghệ Thông tin (UIT – VNUHCM) |
 | **Nhóm thực hiện** | **Nhóm 05**: Trần Hữu Quốc Hướng (`24520644` — Trưởng nhóm) & Nguyễn Lê Đức Huy (`24520680` — Đồng phát triển) |
 | **Giảng viên hướng dẫn** | ThS. Võ Tuấn Kiệt (`kietvt@uit.edu.vn`) |
 | **Thời gian thực hiện** | `07/09/2026 – 26/12/2026` (8 Sprint) |
-| **Tình trạng ghép phần** | Đã hoàn thiện Chương 1–4, 5.1, 6; chờ ghép chi tiết CSDL vật lý & kết quả SQA tổng hợp từ Issue `#43` (Nguyễn Lê Đức Huy) và số liệu demo cloud Sprint 7 |
+| **Tình trạng ghép phần** | Đã hoàn thiện phần `#42` (Chương 1–4.3, 5.1, 6 — Quốc Hướng), review chéo `#42` và ghép đầy đủ phần `#43` (Mục 4.4–4.5, 5.2–5.4 — Đức Huy); chờ cập nhật kết quả `#17`/`#41` cuối Sprint 6 và số liệu deploy/UAT Sprint 7 |
 
 ---
 
@@ -69,7 +69,7 @@ Theo đề cương chính thức [Noi Dung.md](../../Noi%20Dung.md), phạm vi h
 ## Chương 2: Cơ sở lý thuyết và Công nghệ
 
 ### 2.1. Kỹ nghệ Yêu cầu (Requirements Engineering) và Quản lý Phiên bản
-Dựa trên khảo sát đối chiếu chuẩn IEEE 830-1998 và **ISO/IEC/IEEE 29148:2018** (`docs/srs/RE_RESEARCH_AND_SPECIFICATION.md`), hệ thống áp dụng nguyên tắc đặc tả yêu cầu **nguyên tử** (mỗi yêu cầu có mã định danh ổn định trong dự án, tách biệt mô tả và tiêu chí chấp nhận `acceptanceCriteria`). Để kiểm soát thay đổi mà không gián đoạn hoạt động kiểm thử hiện tại, mô hình tách bạch **Working Head** (`currentVersionId`) và **Approved Baseline** (`approvedVersionId`): mọi chỉnh sửa nháp tạo snapshot `v1, v2, v3...` mới mà không làm mất hiệu lực của baseline đang được kiểm thử cho đến khi PM phê duyệt chính thức.
+Dựa trên khảo sát đối chiếu chuẩn IEEE 830-1998 và **ISO/IEC/IEEE 29148:2018** ([RE_RESEARCH_AND_SPECIFICATION.md](../srs/RE_RESEARCH_AND_SPECIFICATION.md)), hệ thống áp dụng nguyên tắc đặc tả yêu cầu **nguyên tử** (mỗi yêu cầu có mã định danh ổn định trong dự án, tách biệt mô tả và tiêu chí chấp nhận `acceptanceCriteria`). Để kiểm soát thay đổi mà không gián đoạn hoạt động kiểm thử hiện tại, mô hình tách bạch **Working Head** (`currentVersionId`) và **Approved Baseline** (`approvedVersionId`): mọi chỉnh sửa nháp tạo snapshot `v1, v2, v3...` mới mà không làm mất hiệu lực của baseline đang được kiểm thử cho đến khi PM phê duyệt chính thức.
 
 ### 2.2. Truy vết hai chiều (Bidirectional Traceability) và Đánh giá Tác động
 - **Truy vết xuôi (`Requirement → Test Case → Execution → Defect`):** Cho phép kiểm tra mức độ bao phủ yêu cầu và trạng thái kiểm chứng hiện hành.
@@ -77,7 +77,7 @@ Dựa trên khảo sát đối chiếu chuẩn IEEE 830-1998 và **ISO/IEC/IEEE 
 - **Cơ chế Impact Analysis:** Khi PM duyệt một baseline mới (`approvedVersionId` thay đổi), hệ thống đánh dấu các liên kết `RequirementTestCase` đang trỏ phiên bản cũ sang trạng thái `NEEDS_REVIEW`, đồng thời gửi thông báo cho Tester mà không xóa bằng chứng lịch sử.
 
 ### 2.3. Khung tiêu chí chất lượng ISO/IEC 25010:2011 trong phạm vi SQA
-Nhóm nghiên cứu 8 đặc tính của **ISO/IEC 25010:2011** (Functional Suitability, Performance Efficiency, Compatibility, Usability, Reliability, Security, Maintainability, Portability) để làm khung định hướng thiết kế bảo mật, khả năng sử dụng và kiểm thử tự động (`docs/sqa/SQA_ISO25010_QUALITY_MODEL.md`). Dashboard của hệ thống tuân thủ nguyên tắc **chỉ hiển thị các chỉ số kiểm thử và tiến độ thực đo** (Coverage liên kết, Coverage baseline, Pass rate, Số lỗi mở, Defect density), không tự suy diễn thành "điểm ISO" hay chứng nhận ISO.
+Nhóm nghiên cứu 8 đặc tính của **ISO/IEC 25010:2011** (Functional Suitability, Performance Efficiency, Compatibility, Usability, Reliability, Security, Maintainability, Portability) để làm khung định hướng thiết kế bảo mật, khả năng sử dụng và kiểm thử tự động ([SQA_ISO25010_QUALITY_MODEL.md](../sqa/SQA_ISO25010_QUALITY_MODEL.md)). Dashboard của hệ thống tuân thủ nguyên tắc **chỉ hiển thị các chỉ số kiểm thử và tiến độ thực đo** (Coverage liên kết, Coverage baseline, Pass rate, Số lỗi mở, Defect density), không tự suy diễn thành "điểm ISO" hay chứng nhận ISO.
 
 ### 2.4. Ngăn xếp công nghệ đã chốt (Tech Stack)
 Toàn bộ phiên bản công nghệ được khóa chính xác (`save-exact=true`, `.nvmrc`, `engines.node: 22.x`) tại [TECH_STACK.md](../architecture/TECH_STACK.md):
@@ -142,7 +142,7 @@ flowchart LR
 Để thống nhất tuyệt đối giữa tài liệu đặc tả và hành vi hệ thống khi nghiệm thu, nhóm đã chốt 4 chính sách nghiệp vụ tại [BUSINESS_DECISIONS_ISSUE_3.md](../srs/BUSINESS_DECISIONS_ISSUE_3.md):
 1. **PM tự phê duyệt baseline (`US-07`):** Chấp nhận trong quy mô nhóm nhỏ Đồ án 1 nhằm tránh bế tắc dự án chỉ có 1 PM; tách người tạo/duyệt xếp vào hướng phát triển Đồ án 2.
 2. **Ngoại lệ trên dự án `ARCHIVED` (`US-02`):** Chặn toàn bộ thao tác ghi hiện vật và thành viên (`EnsureEditable`), chỉ giữ quyền PM khôi phục/cập nhật dự án và quyền thành viên đánh dấu đã đọc thông báo cá nhân.
-3. **Vòng đời tiến độ yêu cầu (`US-05..US-09`):** Duy trì 3 lớp trạng thái tách bạch (`ACTIVE/DEPRECATED`, `DRAFT/UNDER_REVIEW/APPROVED` và trạng thái suy dẫn ma trận `ORPHAN/NEEDS_REVIEW/IN_PROGRESS/AT_RISK/VERIFIED`), không cho phép gán tay `VERIFIED`.
+3. **Vòng đời tiến độ yêu cầu (`US-05..US-09`):** Duy trì 3 lớp trạng thái tách bạch: trạng thái hoạt động/lưu trữ của hiện vật (chưa `DEPRECATED` / `DEPRECATED` trong enum `RequirementStatus`), trạng thái phê duyệt snapshot (`DRAFT/UNDER_REVIEW/APPROVED` trong `ReviewStatus`) và trạng thái suy dẫn trên ma trận truy vết (`ORPHAN/NEEDS_REVIEW/IN_PROGRESS/AT_RISK/VERIFIED`), không cho phép gán tay `VERIFIED`.
 4. **Ràng buộc mục tiêu retest sau `RESOLVED` (`US-17`, Issue #9):** Bắt buộc chọn/xác nhận lại ca kiểm thử xác minh sau lần `RESOLVED` gần nhất; vô hiệu hóa target cũ khi `resolve` và khi `FAILED → REOPENED`.
 
 ---
@@ -245,8 +245,205 @@ Các chỉ số trên Dashboard (`MetricsModule`) được tính chặt chẽ, t
 - **Pass rate hiện hành:** `PASSED / (PASSED + FAILED + BLOCKED)` (chỉ tính từ `latestStatus` hợp lệ; `SKIPPED` thống kê riêng).
 - **Mật độ lỗi trên yêu cầu (`defectDensity`):** Số lỗi phân biệt không bị `REJECTED` / Số yêu cầu hoạt động.
 
-### 4.4. Thiết kế Cơ sở dữ liệu vật lý, ERD và Ràng buộc toàn vẹn *(Phần ghép Issue #43 — Đức Huy)*
-> *Ghi chú ghép tài liệu (trước `01/12/2026`):* Khi ghép bản hoàn chỉnh với Issue `#43` của Nguyễn Lê Đức Huy, mục này sẽ đưa trực tiếp sơ đồ ERD 15 bảng, từ điển dữ liệu và phân tích 12 ràng buộc SQL CHECK/FK từ [DATABASE_ERD.md](../architecture/DATABASE_ERD.md) và `202609220002_integrity/migration.sql`.
+### 4.4. Thiết kế Cơ sở dữ liệu vật lý, ERD và Ràng buộc toàn vẹn *(Issue #43)*
+
+Cơ sở dữ liệu PostgreSQL 15 được định nghĩa bằng Prisma tại [schema.prisma](../../project/backend/prisma/schema.prisma) và đối chiếu chi tiết tại [DATABASE_ERD.md](../architecture/DATABASE_ERD.md), gồm **15 model (15 bảng vật lý)** và **15 enum**. Trong đó, 12 bảng chính sử dụng khóa chính chuỗi UUID (`@id @default(uuid())`), 3 bảng nối (`test_plan_cases`, `execution_requirement_versions`, `defect_requirement_versions`) sử dụng khóa chính ghép (`@@id`), kết hợp ánh xạ `@@map` / `@map` theo quy ước `snake_case`.
+
+#### 4.4.1. Sơ đồ thực thể kết hợp (ERD — 15 bảng)
+
+```mermaid
+erDiagram
+    User {
+        string id PK
+        string email UK
+        boolean isActive
+    }
+    Project {
+        string id PK
+        string key UK
+        string ownerId FK
+        int revision
+    }
+    ProjectMember {
+        string id PK
+        string projectId FK
+        string userId FK
+        string role
+    }
+    Requirement {
+        string id PK
+        string projectId FK
+        string reqCode
+        string currentVersionId FK "nullable"
+        string approvedVersionId FK "nullable"
+        string createdById FK
+        string assignedToId FK "nullable"
+        int revision
+    }
+    RequirementVersion {
+        string id PK
+        string requirementId FK
+        int sequence
+        string versionNumber
+        string modifiedById FK
+        string approvedById FK "nullable"
+        string reviewStatus
+    }
+    TestPlan {
+        string id PK
+        string projectId FK
+        string planCode
+        string leadTesterId FK
+        int revision
+    }
+    TestCase {
+        string id PK
+        string projectId FK
+        string testCode
+        string authorId FK
+        int revision
+    }
+    TestPlanCase {
+        string testPlanId PK "FK to TestPlan"
+        string testCaseId PK "FK to TestCase"
+    }
+    RequirementTestCase {
+        string id PK
+        string projectId FK
+        string requirementId FK
+        string testCaseId FK
+        string reviewedVersionId FK
+        string status
+        string reviewedById "scalar"
+    }
+    TestExecution {
+        string id PK
+        string projectId FK
+        string testCaseId FK
+        string testPlanId FK "nullable"
+        string executedById FK
+        int testCaseRevision
+        json testCaseSnapshot
+        string status
+    }
+    ExecutionRequirementVersion {
+        string testExecutionId PK "FK to TestExecution"
+        string requirementVersionId PK "FK to RequirementVersion"
+    }
+    Defect {
+        string id PK
+        string projectId FK
+        string defectCode
+        string source
+        string testExecutionId FK "nullable"
+        string reporterId FK
+        string assigneeId FK "nullable"
+        string verificationTestCaseId FK "nullable"
+        int verificationTestCaseRevision "nullable"
+        json verificationVersionIds "scalar JSON"
+        int revision
+    }
+    DefectRequirementVersion {
+        string defectId PK "FK to Defect"
+        string requirementVersionId PK "FK to RequirementVersion"
+    }
+    DefectStatusHistory {
+        string id PK
+        string defectId FK
+        string actorId FK
+        string testExecutionId FK "nullable"
+        string fromStatus "nullable"
+        string toStatus
+    }
+    Notification {
+        string id PK
+        string projectId FK
+        string userId FK
+        string entityType
+        string entityId "polymorphic"
+        datetime readAt "nullable"
+    }
+    User ||--o{ Project : owner
+    User ||--o{ ProjectMember : member
+    Project ||--o{ ProjectMember : authorizes
+    Project ||--o{ Requirement : contains
+    User ||--o{ Requirement : creates
+    User o|--o{ Requirement : assigned_to
+    Requirement ||--o{ RequirementVersion : owns
+    RequirementVersion o|--o{ Requirement : current_head
+    RequirementVersion o|--o{ Requirement : approved_baseline
+    User ||--o{ RequirementVersion : modifies
+    User o|--o{ RequirementVersion : approves
+    Project ||--o{ TestPlan : contains
+    User ||--o{ TestPlan : lead_tester
+    Project ||--o{ TestCase : contains
+    User ||--o{ TestCase : authors
+    TestPlan ||--o{ TestPlanCase : includes
+    TestCase ||--o{ TestPlanCase : scheduled_in
+    Project ||--o{ RequirementTestCase : scopes
+    Requirement ||--o{ RequirementTestCase : links
+    TestCase ||--o{ RequirementTestCase : verifies
+    RequirementVersion ||--o{ RequirementTestCase : reviewed_against
+    Project ||--o{ TestExecution : contains
+    TestCase ||--o{ TestExecution : executes
+    TestPlan o|--o{ TestExecution : optional_plan
+    User ||--o{ TestExecution : performs
+    TestExecution ||--o{ ExecutionRequirementVersion : preserves
+    RequirementVersion ||--o{ ExecutionRequirementVersion : tested_version
+    Project ||--o{ Defect : tracks
+    TestExecution o|--o{ Defect : discovery_origin
+    User ||--o{ Defect : reports
+    User o|--o{ Defect : assigned_to
+    TestCase o|--o{ Defect : verification_target
+    Defect ||--o{ DefectRequirementVersion : source_versions
+    RequirementVersion ||--o{ DefectRequirementVersion : affected_version
+    Defect ||--o{ DefectStatusHistory : history
+    User ||--o{ DefectStatusHistory : actor
+    TestExecution o|--o{ DefectStatusHistory : retest_evidence
+    Project ||--o{ Notification : scopes
+    User ||--o{ Notification : receives
+```
+
+#### 4.4.2. Nhóm bảng vật lý, khóa duy nhất và chỉ mục
+
+| Nhóm nghiệp vụ | Model → Bảng vật lý | Khóa duy nhất (`UK` / `PK`) và Index trọng yếu |
+| --- | --- | --- |
+| **Định danh & Dự án** | `User → users`, `Project → projects`, `ProjectMember → project_members` | `users(email)`, `projects(key)`, `project_members(project_id, user_id)` |
+| **Yêu cầu & Phiên bản** | `Requirement → requirements`, `RequirementVersion → requirement_versions` | `requirements(project_id, req_code)`, `requirement_project_identity(id, project_id)`, index `(project_id, status)`; `requirement_versions(requirement_id, version_number)`, `(requirement_id, sequence)`, `version_requirement_identity(id, requirement_id)` |
+| **Kế hoạch & Ca kiểm thử** | `TestPlan → test_plans`, `TestCase → test_cases`, `TestPlanCase → test_plan_cases`, `RequirementTestCase → requirement_test_cases` | `test_plans(project_id, plan_code)`; `test_cases(project_id, test_code)`, `test_case_project_identity(id, project_id)`; PK ghép `(test_plan_id, test_case_id)`; `requirement_test_cases(requirement_id, test_case_id)`, index `(project_id, status)` |
+| **Thực thi & Bằng chứng** | `TestExecution → test_executions`, `ExecutionRequirementVersion → execution_requirement_versions` | `execution_project_identity(id, project_id)`, index `(project_id, executed_at)` và `(test_case_id, executed_at)`; PK ghép `(test_execution_id, requirement_version_id)` |
+| **Lỗi & Thông báo** | `Defect → defects`, `DefectRequirementVersion → defect_requirement_versions`, `DefectStatusHistory → defect_status_history`, `Notification → notifications` | `defects(project_id, defect_code)`, index `(project_id, status)`; PK ghép `(defect_id, requirement_version_id)`; index `defect_status_history(defect_id, created_at)`; index `notifications(project_id, user_id, read_at)` |
+
+#### 4.4.3. Ràng buộc toàn vẹn SQL bổ sung (Migration 002), Chính sách xóa và Giao dịch
+
+Ngoài các quan hệ chuẩn của Prisma, [migration 202609220002_integrity](../../project/backend/prisma/migrations/202609220002_integrity/migration.sql) bổ sung **12 ràng buộc SQL** trực tiếp ở tầng PostgreSQL để chống ghi lệch phạm vi dự án hoặc sai nguồn lỗi kể cả khi truy vấn SQL trực tiếp:
+
+| Nhóm ràng buộc | Tên constraint SQL | Cơ chế bảo vệ dữ liệu |
+| --- | --- | --- |
+| **CHECK nguồn lỗi (1)** | `defect_origin_consistent` | Bắt buộc lỗi `MANUAL` phải có `test_execution_id IS NULL` và lỗi `EXECUTION` phải có `test_execution_id IS NOT NULL` |
+| **UNIQUE định danh ghép (4)** | `requirement_project_identity`, `test_case_project_identity`, `execution_project_identity`, `version_requirement_identity` | Tạo khóa ứng viên `(id, project_id)` và `(id, requirement_id)` làm đích cho các FK ghép |
+| **FK ghép phạm vi dự án & ownership (7)** | `coverage_requirement_scope`, `coverage_case_scope`, `coverage_version_owner`, `execution_case_scope`, `defect_execution_scope`, `current_version_owner`, `approved_version_owner` | Chặn chèn liên kết `RequirementTestCase`, `TestExecution` hoặc `Defect` trỏ chéo sang thực thể của dự án khác; ép `current_version_id`, `approved_version_id` và `reviewed_version_id` phải thuộc đúng `Requirement` sở hữu |
+
+- **Chính sách xóa (`onDelete: Restrict`) và bảo toàn lịch sử:** Toàn bộ FK tới `Project`, hiện vật nghiệp vụ, phiên bản, lịch sử và `ProjectMember.user` đều đặt `onDelete: Restrict`, không dùng `Cascade` tự động. Các hiện vật nghiệp vụ không bị xóa vật lý mà lưu trữ qua trạng thái (`DEPRECATED`, `ARCHIVED`). Khi gỡ liên kết `RequirementTestCase`, dữ liệu lịch sử trong `ExecutionRequirementVersion` và `DefectRequirementVersion` vẫn nguyên vẹn.
+- **Cô lập giao dịch (`Serializable`):** Hàm `transaction()` trong [domain.util.ts](../../project/backend/src/modules/domain/domain.util.ts) chạy mọi thao tác ghi liên bảng ở mức cô lập `Prisma.TransactionIsolationLevel.Serializable` (timeout `15s`, tự động thử lại tối đa 3 lần khi gặp lỗi xung đột tuần tự `P2034`), kết hợp `assertRevision()` để chống ghi đè đồng thời (`409 Conflict`).
+
+#### 4.4.4. Chiến lược Migration và Seed Idempotent
+
+- **Quy trình Migration ([migrations/README.md](../../project/backend/prisma/migrations/README.md)):** Hệ thống quản lý 2 migration chuẩn (`202609220001_core` và `202609220002_integrity`). Mọi môi trường có dữ liệu bắt buộc chạy `prisma migrate deploy` (không dùng `prisma db push` hay reset làm mất dữ liệu); khi sinh migration mới phải rà soát giữ nguyên 12 ràng buộc SQL bổ sung của migration `002`.
+- **Chiến lược Seed an toàn ([seed.ts](../../project/backend/prisma/seed.ts)):** Script seed chạy trong transaction `Serializable` (timeout `30s`), tạo 3 tài khoản mẫu (`pm@reqquality.local`, `dev@reqquality.local`, `tester@reqquality.local` với `bcrypt` cost `12`) bằng `upsert`, kiểm tra `DEMO_MARKER = "[ReqQuality demo v1]"` để từ chối ghi đè nếu mã dự án `ECOMM` hoặc `PRIVATE` đã thuộc dữ liệu khác, và bảo toàn nguyên trạng dữ liệu, mật khẩu, lịch sử khi chạy lặp lại nhiều lần (tạo 6 yêu cầu — gồm `ECOMM-REQ-001` có `v2` duyệt làm `NEEDS_REVIEW` mẫu — 12 test case, 4 lỗi và 13 execution ở `ECOMM`, cùng dự án `PRIVATE` chỉ có PM để kiểm thử cô lập quyền).
+
+### 4.5. Thiết kế Bảo mật Xác thực (JWT) và Phân quyền (RBAC) *(Issue #43)*
+
+Kiến trúc bảo mật áp dụng cơ chế **phòng vệ theo lớp** từ tầng HTTP đến tầng truy vấn cơ sở dữ liệu:
+
+| Lớp bảo vệ | Thành phần cài đặt | Cơ chế chi tiết |
+| --- | --- | --- |
+| **Băm mật khẩu** | [auth.service.ts](../../project/backend/src/modules/auth/auth.service.ts) | Dùng `bcrypt` với **cost factor = 12**; chặn mật khẩu vượt quá **72 byte UTF-8** trước khi băm/so sánh để tránh hành vi cắt ngắn âm thầm của thuật toán bcrypt. |
+| **Xác thực JWT** | [auth.module.ts](../../project/backend/src/modules/auth/auth.module.ts), [jwt-auth.guard.ts](../../project/backend/src/modules/auth/jwt-auth.guard.ts) | Bắt buộc biến môi trường `JWT_SECRET` dài `>= 32` ký tự khi khởi động; ký chuẩn `HS256`, thời hạn `8h`, khóa `issuer: 'reqquality'` và `audience: 'reqquality-web'`. Guard toàn cục (`APP_GUARD`) bảo vệ mọi endpoint trừ `@Public()`. |
+| **Đọc danh tính tức thời** | `AuthService.identify()` | Token JWT chỉ chứa `{ sub: user.id }` (**không tin role trong token**). Mỗi request đều truy vấn lại bảng `users` kiểm tra `isActive === true`, giúp thu hồi truy cập ngay khi tài khoản bị vô hiệu hóa. |
+| **Chống Brute-force** | [login-throttle.guard.ts](../../project/backend/src/modules/auth/login-throttle.guard.ts) | Giới hạn tốc độ gọi `/auth/login` và `/auth/register` tối đa **30 lượt / 60 giây theo IP**, trả `HTTP 429 Too Many Requests` khi vượt ngưỡng. |
+| **Phân quyền RBAC theo dự án** | [access.service.ts](../../project/backend/src/common/access.service.ts), [roles.guard.ts](../../project/backend/src/common/guards/roles.guard.ts) | Vai trò (`PROJECT_MANAGER`, `DEVELOPER`, `TESTER`) gắn vào `ProjectMember` theo từng `projectId`. Mọi dịch vụ gọi `requireMember(projectId, userId, roles?)` để cô lập hoàn toàn giữa các dự án (`403 Forbidden` kể cả với JWT hợp lệ nếu không phải thành viên); `ensureEditable(projectId)` khóa ghi trên dự án `ARCHIVED` trừ 2 ngoại lệ đã chốt tại Issue `#3`. |
+| **Kiểm soát đầu vào & đầu ra** | [main.ts](../../project/backend/src/main.ts), [api-exception.filter.ts](../../project/backend/src/common/api-exception.filter.ts), `exports.module.ts` | `ValidationPipe` bật `whitelist: true, forbidNonWhitelisted: true, transform: true`; `ApiExceptionFilter` chuẩn hóa JSON lỗi và không trả `passwordHash` (`publicUserSelect`); cấu hình CORS rõ nguồn (`credentials: false`); xuất CSV thoát ký tự kích hoạt công thức (`=`, `+`, `-`, `@`). |
 
 ---
 
@@ -260,31 +457,92 @@ Toàn bộ các phân hệ chức năng cốt lõi của Đồ án 1 đã đư�
 4. **Quản lý Lỗi (Defect Tracking) & Retest:** Tạo lỗi từ `FAILED` hoặc thủ công, phân công/xử lý/từ chối lỗi, cưỡng chế chọn mục tiêu xác minh sau lần `RESOLVED` gần nhất (`defects.service.ts`), retest đóng/mở lại lỗi trong transaction `Serializable`.
 5. **Dashboard, Thông báo, Export & Tinh chỉnh UI/UX:** Thẻ chỉ số tiến độ, dải tóm tắt xác minh ma trận truy vết (`insights.tsx`), chip lọc nhanh 1 chạm (`QuickFilterBar`), thông báo `ToastProvider`, trung tâm thông báo và xuất CSV (chống CSV formula injection)/HTML in báo cáo (`export.tsx`).
 
-### 5.2. Đảm bảo Chất lượng, Kiểm thử và Cổng CI *(Khung ghép Issue #43 — Đức Huy)*
-> *Ghi chú ghép tài liệu (trước `01/12/2026`):* Mục 5.2–5.4 sẽ được Nguyễn Lê Đức Huy bổ sung chi tiết phần quy trình SQA, kiểm thử bảo mật dependency, Docker runtime và bảng tổng hợp chỉ số chất lượng từ Issue `#41` & `#43`. Dưới đây là các số liệu kiểm chứng thực tế đã ghi nhận đến ngày `29/11/2026`:
+### 5.2. Cơ sở Đảm bảo Chất lượng (SQA), Mô hình ISO/IEC 25010:2011 và Vòng đời Defect *(Issue #43)*
 
-| Hạng mục kiểm chứng | Kết quả ghi nhận | Nguồn bằng chứng |
+#### 5.2.1. Phân tầng SQA – SQC – Testing và Ánh xạ ISO/IEC 25010:2011
+Nhóm phân tách rõ ba lớp hoạt động chất lượng tại [SQA_ISO25010_QUALITY_MODEL.md](../sqa/SQA_ISO25010_QUALITY_MODEL.md): **SQA** (chuẩn hóa quy trình, quy tắc migration/review, cổng kiểm chứng CI), **SQC** (rà soát chéo tài liệu, kiểm tra điều kiện truy vết và hợp lệ baseline) và **Testing** (thực thi unit, API integration trên PostgreSQL thật, E2E trình duyệt và UAT).
+
+Tám đặc tính của **ISO/IEC 25010:2011** được dùng làm khung định hướng kỹ thuật cho toàn hệ thống (Dashboard không tự quy đổi thành điểm hay chứng nhận ISO):
+
+| Đặc tính ISO/IEC 25010:2011 | Đặc tính con trọng tâm | Ánh xạ thiết kế và kiểm chứng trên ReqQuality |
 | --- | --- | --- |
-| **Cổng CI PostgreSQL & Coverage (PR #50)** | 5/5 kịch bản âm tính fail đúng (`exit 1`); Backend `125/125` (lines `98,45%`, branches `90,84%`), Frontend `140/140` (lines `94,86%`, branches `88,71%`), 0 skip | [ISSUE_16_CI_POSTGRES_COVERAGE.md](../sqa/ISSUE_16_CI_POSTGRES_COVERAGE.md) |
-| **Nền tảng DB, JWT/RBAC & Integrity (PR #20)** | `116/116` backend test (38 API PostgreSQL thật), idempotence seed 16 bảng, 12 SQL CHECK/FK | [ISSUE_5_FOUNDATION_ACCEPTANCE.md](../sqa/ISSUE_5_FOUNDATION_ACCEPTANCE.md) |
-| **Bảo mật Dependency Production (PR #22, #36)** | Backend & Frontend `npm audit --omit=dev`: **0 vulnerabilities**; khóa exact versions | [ISSUE_7_DEPENDENCY_AUDIT.md](../sqa/ISSUE_7_DEPENDENCY_AUDIT.md) |
-| **Docker Runtime & Nginx E2E (PR #21, #38, #51)** | Build/migrate/seed lặp/restart giữ nguyên dữ liệu, deep link nginx & 3/3 Playwright E2E PASS trên Ubuntu runner | [ISSUE_6_DOCKER_RUNTIME.md](../sqa/ISSUE_6_DOCKER_RUNTIME.md) |
-| **Kiểm chứng Retest sau `RESOLVED` (PR #38)** | Tái hiện RED trước sửa (R01–R03) và đạt GREEN: Backend `129/129` (lines `98,80%`, branches `91,74%`), Frontend `141/141`; 3/3 live checks PASS trên `develop` | [ISSUE_9_RETEST_TARGET.md](../sqa/ISSUE_9_RETEST_TARGET.md) |
-| **Cải tiến UI/UX Frontend (PR #51)** | Frontend `144/144` test (`8/8` suites, lines `93,86%`, branches `87,26%`); 3/3 live checks (BE PostgreSQL CI, FE Coverage, Docker E2E) PASS | [2026-11-25-ui-ux-refinement.md](../prompts/2026-11-25-ui-ux-refinement.md) |
+| **Functional Suitability** | Completeness, Correctness | Đáp ứng đủ chuỗi nghiệp vụ đề cương (`Requirement → TestCase → Execution → Defect`); công thức truy vết/dashboard chuẩn xác, không sai lệch khi đổi baseline |
+| **Reliability** | Availability, Fault Tolerance | Giao dịch `Serializable` chống race condition; `assertRevision` trả `409`; `ApiExceptionFilter` bắt lỗi toàn cục không làm crash server |
+| **Security** | Confidentiality, Integrity, Accountability | `bcrypt` cost 12, JWT `HS256` 8h + `isActive`, `LoginThrottleGuard`, RBAC theo `ProjectMember`, 12 SQL CHECK/FK và lưu vết `actorId` trên mọi phiên bản/lịch sử lỗi |
+| **Usability** | Learnability, User Error Protection | Giao diện tiếng Việt thống nhất, chip lọc nhanh `QuickFilterBar`, hộp thoại 2 cột, giữ dữ liệu form khi lỗi API, cảnh báo rời trang chưa lưu |
+| **Maintainability** | Modularity, Testability | Kiến trúc Modular Monolith NestJS rõ tầng; bộ kiểm thử tự động Jest + Supertest + RTL với ngưỡng bắt buộc `>= 70%` |
+| **Portability** | Installability, Adaptability | Đóng gói đa nền tảng với Docker Compose (`postgres:15-alpine`, `node:22-bookworm-slim`, `nginx:1.28-alpine`) và blueprint cloud Vercel/Render |
+| **Compatibility & Performance Efficiency** | Interoperability, Time Behavior | REST API chuẩn OpenAPI/Swagger (`/api/docs`), index CSDL trên các khóa tra cứu truy vết/lỗi, kiểm thử responsive đa trình duyệt và viewport (`1440/1024/390px`) |
 
-*(Ghi chú: Toàn bộ số liệu từ triển khai demo cloud Vercel/Render/Supabase và UAT sẽ được bổ sung sau khi hoàn thành Sprint 7).*
+#### 5.2.2. Quy trình Kiểm thử và Vòng đời quản lý lỗi (8 trạng thái)
+Theo [TEST_PROCESS_AND_DEFECT_LIFECYCLE.md](../sqa/TEST_PROCESS_AND_DEFECT_LIFECYCLE.md), một lượt `TestExecution` chỉ được ghi nhận khi `TestCase` ở trạng thái `READY`, có ít nhất một liên kết tới yêu cầu chưa `DEPRECATED`, toàn bộ liên kết đều ở trạng thái `VALID` khớp `approvedVersionId` hiện hành và `expectedRevision` chưa trôi. Kết quả `BLOCKED`/`SKIPPED` được thống kê riêng, không ghi đè hay xóa lịch sử trước đó.
+
+Vòng đời xử lý lỗi gồm **8 trạng thái** (`NEW`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, `RETEST`, `CLOSED`, `REOPENED`, `REJECTED`) phân tách rõ vai trò PM, Developer và Tester:
+
+```mermaid
+stateDiagram-v2
+    [*] --> NEW: Tester tạo từ FAILED hoặc thủ công
+    NEW --> ASSIGNED: PM phân công
+    NEW --> REJECTED: PM từ chối có lý do
+    ASSIGNED --> IN_PROGRESS: Developer được giao bắt đầu
+    IN_PROGRESS --> RESOLVED: Developer ghi nhận đã sửa
+    ASSIGNED --> ASSIGNED: PM phân công lại
+    IN_PROGRESS --> ASSIGNED: PM phân công lại
+    REOPENED --> ASSIGNED: PM phân công lại
+    REOPENED --> IN_PROGRESS: Developer xử lý lại
+    RESOLVED --> CLOSED: Tester xác nhận target & retest PASSED
+    RESOLVED --> REOPENED: Tester retest FAILED (hủy target cũ)
+    RESOLVED --> RETEST: Tester retest BLOCKED hoặc SKIPPED
+    RETEST --> CLOSED: Tester retest PASSED
+    RETEST --> REOPENED: Tester retest FAILED (hủy target cũ)
+    RETEST --> RETEST: BLOCKED hoặc SKIPPED
+    CLOSED --> [*]
+    REJECTED --> [*]
+```
+
+- **Quy tắc bảo toàn nguồn và retest (Issue `#9`):** Lỗi nguồn `EXECUTION` giữ nguyên `testExecutionId` gốc và tập `DefectRequirementVersion` lúc phát hiện; lỗi nguồn `MANUAL` gắn tối thiểu 1 baseline đã duyệt và không làm tăng độ bao phủ kiểm thử. Sau mỗi lần `RESOLVED` (hoặc sau `FAILED → REOPENED → RESOLVED`), Tester bắt buộc chọn/xác nhận lại mục tiêu kiểm tra (`POST /defects/:id/verification`); mọi lượt `retest` dùng target cũ trước lần `RESOLVED` gần nhất đều bị chặn bằng `HTTP 409` và rollback an toàn.
+
+### 5.3. Kết quả Triển khai Kiểm thử và Cổng CI *(Issue #43)*
+
+Toàn bộ kết quả dưới đây là số liệu đo kiểm thực tế đã ghi nhận trong các biên bản SQA từ `12/11/2026` đến `28/11/2026` (phân biệt rõ giữa môi trường local Windows và GitHub Actions Linux runner):
+
+| Đợt kiểm chứng (PR / Ngày) | Phạm vi & Môi trường thực thi | Kết quả định lượng đạt được | Giới hạn / Trạng thái |
+| --- | --- | --- | --- |
+| **Nền tảng DB, JWT/RBAC & SQL Integrity** (Issue `#5`, PR `#20`, `12/11/2026`) | Windows local (`Node 24.22.1`, PostgreSQL `15.19`), DB riêng `_test` | Backend **116/116** (6 suite, **38 API PostgreSQL thật**, 0 skip); Lines **98,22%**, Branches **90,59%**; seed lặp 16 bảng khớp digest; **12/12 SQL constraints** chặn đúng 8 thao tác sai & rollback | Kiểm chứng kỹ thuật local PASS ([ISSUE_5_FOUNDATION_ACCEPTANCE.md](../sqa/ISSUE_5_FOUNDATION_ACCEPTANCE.md)) |
+| **Docker Runtime & Nginx E2E** (Issue `#6`, PR `#21`, `12/11/2026`) | GitHub Actions Ubuntu `24.04` (`run 43147316198`), Docker `28.0.4`, PostgreSQL `15.19`, Nginx `1.28.3` | Build 3 container; `migrate deploy` (2 migrations); seed lặp giữ nguyên 16 bảng; **3/3 Playwright E2E PASS** qua nginx (`26,9s`, 0 skip); restart 3 dịch vụ giữ nguyên dữ liệu; cleanup sạch volume | PASS trên Linux runner; Docker Desktop Windows chưa chạy local ([ISSUE_6_DOCKER_RUNTIME.md](../sqa/ISSUE_6_DOCKER_RUNTIME.md)) |
+| **Bảo mật Dependency Production** (Issue `#7`, PR `#22` & `#36`, `16–17/11/2026`) | Windows local + lockfile Backend/Frontend | Xử lý **6 cảnh báo** backend production (`4 moderate, 2 high`: `multer`, `@nestjs/platform-express`, `body-parser`, `js-yaml`, `qs`) về **0 vulnerabilities** (`npm audit --omit=dev`) ở cả BE & FE; Backend **100/100** (Lines `98,10%`, Branches `90,34%`); khóa exact versions | PASS; 13 cảnh báo còn lại chỉ nằm ở `devDependencies` không đóng gói vào image runtime ([ISSUE_7_DEPENDENCY_AUDIT.md](../sqa/ISSUE_7_DEPENDENCY_AUDIT.md)) |
+| **Kiểm chứng Retest sau `RESOLVED`** (Issue `#9`, PR `#38`, `22/11/2026`) | Windows local (`PostgreSQL 15.19`), tái hiện RED trước sửa → GREEN sau sửa | Backend **129/129** (8 suite, **51 PostgreSQL integration**, 0 skip; Lines **98,80%**, Statements **98,09%**, Functions **99,57%**, Branches **91,74%**); Frontend **141/141** (8 suite, 0 skip; Lines **94,86%**, Branches **88,71%**) | Đã merge PR `#38` vào `develop` và PASS CI live ([ISSUE_9_RETEST_TARGET.md](../sqa/ISSUE_9_RETEST_TARGET.md)) |
+| **Cổng CI PostgreSQL & Zero-Skip Coverage** (Issue `#16`, PR `#50`, `24/11/2026`) | `.github/workflows/ci.yml` (`postgres:15-alpine`, `REQUIRE_INTEGRATION_DB=true`) | **5/5 kịch bản âm tính** (`missing URL`, `non-_test DB`, `unreachable DB`, `strict Jest no-DB`, `unit-only gate`) fail đúng (`exit 1`); Backend **125/125** (Lines `98,45%`, Branches `90,84%`), Frontend **140/140** (Lines `94,86%`, Branches `88,71%`) | Đã merge PR `#50` và khóa cổng CI bắt buộc trên repo ([ISSUE_16_CI_POSTGRES_COVERAGE.md](../sqa/ISSUE_16_CI_POSTGRES_COVERAGE.md)) |
+| **UI/UX Refinement & Hợp nhất Sprint 6** (PR `#51` & `#52`, `25–28/11/2026`) | Local `feat/ui-ux-refinement` + GitHub Actions Ubuntu (`46174683269`, `46174683326`, `46175413791`) | Frontend local **144/144** (8 suite, 0 skip; Lines **93,86%**, Statements **93,28%**, Functions **89,39%**, Branches **87,26%**); trực quan Desktop `1440px`, Dark Mode & Mobile `390px` (0 lỗi console); CI BE+FE (`46175413791`) & Docker E2E (`46174683326`) đều **success** | Đã hợp nhất trên `develop` (`118d18d`); chờ biên bản `#17` & `#41` trên SHA cuối ([2026-11-25-ui-ux-refinement.md](../prompts/2026-11-25-ui-ux-refinement.md)) |
+
+### 5.4. Tổng hợp Chỉ số Chất lượng và Đánh giá Ngưỡng Nghiệm thu *(Issue #43)*
+
+Phạm vi đo coverage được giữ cố định trong `jest.config.cjs` (Backend: `src/**/*.ts` loại `main.ts`, `*.dto.ts`, `prisma/**`, `*.spec.ts`; Frontend: `src/**/*.{ts,tsx}` loại `*.d.ts`, `test/**`, `main.tsx`) và ngưỡng kiểm soát `>= 70%` ở cả 4 chỉ số:
+
+| Tiêu chí / Chỉ số chất lượng | Mục tiêu đề ra (`SQA_ISO25010` / Đề cương) | Giá trị thực đo mới nhất đã ghi nhận | Đánh giá hiện trạng (`04/12/2026`) |
+| --- | --- | --- | --- |
+| **Backend Coverage (Lines / Branches / Functions / Statements)** | $\ge 70\%$ cả 4 chỉ số | **98,80% / 91,74% / 99,57% / 98,09%** (`129/129` test, `51` PostgreSQL integration, PR `#38` trên `develop`) | **Vượt ngưỡng** (được cổng CI `verify-ci-results.cjs` kiểm tra mỗi PR/push) |
+| **Frontend Coverage (Lines / Branches / Functions / Statements)** | $\ge 70\%$ cả 4 chỉ số | **93,86% / 87,26% / 89,39% / 93,28%** (`144/144` test, 8/8 suite, PR `#51` trên `develop`) | **Vượt ngưỡng** |
+| **Chặn bỏ qua kiểm thử (Zero-Skip Gate)** | `0` suite/test bị skip ngầm trên CI | **0 skipped** trên cả Backend CI, Frontend CI và Playwright Docker E2E | **Đạt** |
+| **Lỗ hổng bảo mật Production (`npm audit --omit=dev`)** | `0` cảnh báo `high/critical/moderate` ở runtime | **0 vulnerabilities** trên cả Backend và Frontend | **Đạt** |
+| **Tính toàn vẹn CSDL & Seed lặp** | 12 SQL constraints hoạt động; seed không nhân bản dữ liệu | **12/12 constraints** verified; **16/16 bảng** khớp SHA-256 qua seed lặp & restart container | **Đạt** |
+| **Kiểm thử luồng Docker E2E qua Nginx** | Chạy thông suốt 3 vai trò qua reverse proxy | **3/3 kịch bản E2E PASS** (`26,9s`, workflow `46174683326` ngày `28/11/2026`) | **Đạt trên CI runner** |
+| **Biên bản AC Requirement–TestCase (`#17`) & Tích hợp toàn luồng (`#41`)** | Chốt mapping AC trên SHA cuối + tổng hợp số liệu Dashboard/Export/Notification | Đã chạy bộ test thành phần & CI xanh trên `develop` (`118d18d`); **chưa chốt biên bản tổng hợp `#17`/`#41`** | **Đang thực hiện trong Sprint 6 (hạn `06/12`)** |
+| **Triển khai Cloud (`Vercel/Render/Supabase`) & UAT cuối kỳ** | Hệ thống chạy online + tối đa `2` lỗi Minor, `0` Blocker/Critical | Chưa triển khai môi trường cloud & UAT chính thức | **Kế hoạch Sprint 7 (`07/12–20/12`) & Sprint 8 (`21/12–26/12`)** |
+
+*(Ghi chú: Số liệu thực đo của Dashboard trên dữ liệu mẫu/UAT sẽ được bổ sung từ biên bản Issue `#41` và đợt UAT Sprint 7; không nội suy hoặc gán chỉ số chưa đo).*
 
 ---
 
 ## Chương 6: Kết luận và Hướng phát triển
 
 ### 6.1. Đánh giá kết quả đạt được
-Tính đến giữa Sprint 6 (`29/11/2026`), hệ thống **ReqQuality** đã hoàn thành toàn bộ luồng nghiệp vụ cốt lõi theo đề cương Đồ án 1: quản lý dự án/RBAC, phiên bản yêu cầu & phê duyệt baseline, liên kết nhiều–nhiều kèm phát hiện suspect link, lưu snapshot execution bất biến, vòng đời lỗi có kiểm soát thứ tự retest, ma trận truy vết hai chiều, dashboard chỉ số trung thực và xuất CSV/HTML. Quy trình phát triển được kiểm chứng chặt chẽ bằng bộ test tích hợp PostgreSQL thật, kiểm chứng Docker runtime và cổng CI zero-skip với coverage trên `90%` (vượt mục tiêu `>= 70%`).
+Tính đến ngày `04/12/2026` (tuần cuối Sprint 6), hệ thống **ReqQuality** đã hoàn thành toàn bộ luồng nghiệp vụ cốt lõi theo đề cương Đồ án 1: quản lý dự án/RBAC, phiên bản yêu cầu & phê duyệt baseline, liên kết nhiều–nhiều kèm phát hiện suspect link, lưu snapshot execution bất biến, vòng đời lỗi có kiểm soát thứ tự retest, ma trận truy vết hai chiều, dashboard chỉ số trung thực và xuất CSV/HTML. Thiết kế CSDL (15 bảng, 12 ràng buộc SQL bổ sung), kiến trúc bảo mật JWT/RBAC và quy trình SQA đã được hoàn thiện đồng bộ cùng bản thảo báo cáo (`#42` & `#43`); bộ kiểm thử tích hợp PostgreSQL thật, Docker runtime và cổng CI zero-skip đều đạt coverage trên `87%–98%` (vượt mục tiêu `>= 70%`).
 
 ### 6.2. Hạn chế hiện tại và kế hoạch hoàn tất Sprint 6–8
-1. Cần hoàn tất ghép nội dung chi tiết CSDL/SQA (`#43`) và kiểm thử tích hợp tổng thể cho Dashboard/Notification/Export (`#40`, `#41`) trước khi kết thúc Sprint 6 (`06/12/2026`).
-2. Môi trường triển khai trực tuyến trên Vercel, Render và Supabase sẽ được thiết lập và kiểm chứng UAT trong Sprint 7 (trước `08/12/2026`), kèm bộ script Docker/local dự phòng.
-3. Một số giới hạn cố ý giữ theo phạm vi Đồ án 1 (như PM có thể tự duyệt baseline trong nhóm nhỏ, chưa hỗ trợ gửi email mời thành viên) được tài liệu hóa rõ ràng.
+1. Cần hoàn tất kiểm chứng & biên bản mapping AC Requirement–Test Case (`#17`), rà soát Dashboard/Thông báo/Export (`#40`), kiểm thử tích hợp tổng thể (`#41`) và xuất báo cáo tiến độ Đợt 6 (`#44`) trước `23:59` ngày `06/12/2026`.
+2. Môi trường triển khai trực tuyến trên Vercel, Render và Supabase sẽ được thiết lập và kiểm chứng UAT trong Sprint 7 (trước `08/12/2026` theo Issue `#45`), kèm bộ script Docker/local dự phòng (`#46`).
+3. Một số giới hạn cố ý giữ theo phạm vi Đồ án 1 (như PM có thể tự duyệt baseline trong nhóm nhỏ, chưa hỗ trợ gửi email mời thành viên) được tài liệu hóa rõ ràng tại [BUSINESS_DECISIONS_ISSUE_3.md](../srs/BUSINESS_DECISIONS_ISSUE_3.md).
 
 ### 6.3. Hướng phát triển lên Đồ án 2 (`DevQualityOps`)
 Dựa trên nền tảng Domain Model và Ma trận truy vết của Đồ án 1, sản phẩm có thể mở rộng thành nền tảng **DevQualityOps** trong Đồ án 2:
