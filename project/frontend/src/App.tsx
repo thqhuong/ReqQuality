@@ -34,7 +34,7 @@ import {
   X,
   Bug,
 } from "lucide-react";
-import { api, items } from "./lib/api";
+import { api, items, Page } from "./lib/api";
 import { fetchAllPages } from "./lib/hooks";
 import { AuthProvider, ProjectContext, useAuth } from "./lib/session";
 import { Project, label } from "./lib/domain";
@@ -100,6 +100,16 @@ function ProjectShell() {
     queryFn: () => api<Project>(`/projects/${projectId}`),
   });
   const project = current.data;
+  const unreadSummary = useQuery({
+    queryKey: ["project", project?.id, "notifications", "unread-summary"],
+    queryFn: () =>
+      api<Page<unknown> & { unreadCount?: number }>(
+        `/projects/${project!.id}/notifications?page=1&pageSize=1`,
+      ),
+    enabled: Boolean(project?.id),
+    retry: false,
+  });
+  const unreadCount = unreadSummary.data?.unreadCount ?? 0;
   useEffect(() => {
     if (!mobileOpen) return;
     const previous = document.activeElement as HTMLElement;
@@ -250,10 +260,19 @@ function ProjectShell() {
               </span>
               <NavLink
                 className="notification-button"
-                aria-label="Thông báo"
+                aria-label={
+                  unreadCount > 0
+                    ? `Thông báo (${unreadCount} chưa đọc)`
+                    : "Thông báo"
+                }
                 to="notifications"
               >
                 <Bell size={18} />
+                {unreadCount > 0 && (
+                  <span className="notification-badge" aria-hidden="true">
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
               </NavLink>
             </div>
           </div>
