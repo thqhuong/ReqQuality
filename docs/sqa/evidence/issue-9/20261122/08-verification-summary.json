@@ -1,0 +1,203 @@
+{
+  "verifiedAt": "2026-11-22T14:09:27.961Z",
+  "database": "reqquality_issue9_20261122_green_mwrwv3f6_test",
+  "nodeVersion": "v24.22.1",
+  "backend": {
+    "numTotalTestSuites": 8,
+    "numPassedTestSuites": 8,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 129,
+    "numPassedTests": 129,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "suites": [
+      {
+        "name": "test/retest-target.integration.spec.ts",
+        "status": "passed",
+        "passed": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/domain-edge.integration.spec.ts",
+        "status": "passed",
+        "passed": 11,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/app.integration.spec.ts",
+        "status": "passed",
+        "passed": 13,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/foundation.integration.spec.ts",
+        "status": "passed",
+        "passed": 16,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/sprint4.integration.spec.ts",
+        "status": "passed",
+        "passed": 7,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/modules/domain/domain.spec.ts",
+        "status": "passed",
+        "passed": 29,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/project-access.spec.ts",
+        "status": "passed",
+        "passed": 48,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "test/export-filter.spec.ts",
+        "status": "passed",
+        "passed": 1,
+        "failed": 0,
+        "pending": 0
+      }
+    ],
+    "coverageTotal": {
+      "lines": {
+        "total": 922,
+        "covered": 911,
+        "skipped": 0,
+        "pct": 98.8
+      },
+      "statements": {
+        "total": 1052,
+        "covered": 1032,
+        "skipped": 0,
+        "pct": 98.09
+      },
+      "functions": {
+        "total": 235,
+        "covered": 234,
+        "skipped": 0,
+        "pct": 99.57
+      },
+      "branches": {
+        "total": 424,
+        "covered": 389,
+        "skipped": 0,
+        "pct": 91.74
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "frontend": {
+    "numTotalTestSuites": 8,
+    "numPassedTestSuites": 8,
+    "numFailedTestSuites": 0,
+    "numTotalTests": 141,
+    "numPassedTests": 141,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "suites": [
+      {
+        "name": "src/test/workspace.test.tsx",
+        "status": "passed",
+        "passed": 43,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/testing-workspace.test.tsx",
+        "status": "passed",
+        "passed": 27,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/projects.test.tsx",
+        "status": "passed",
+        "passed": 15,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/sprint4.test.tsx",
+        "status": "passed",
+        "passed": 23,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/sprint4-membership.test.tsx",
+        "status": "passed",
+        "passed": 4,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/ui.test.tsx",
+        "status": "passed",
+        "passed": 9,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/api.test.ts",
+        "status": "passed",
+        "passed": 15,
+        "failed": 0,
+        "pending": 0
+      },
+      {
+        "name": "src/test/session.test.tsx",
+        "status": "passed",
+        "passed": 5,
+        "failed": 0,
+        "pending": 0
+      }
+    ],
+    "coverageTotal": {
+      "lines": {
+        "total": 877,
+        "covered": 832,
+        "skipped": 0,
+        "pct": 94.86
+      },
+      "statements": {
+        "total": 935,
+        "covered": 880,
+        "skipped": 0,
+        "pct": 94.11
+      },
+      "functions": {
+        "total": 350,
+        "covered": 319,
+        "skipped": 0,
+        "pct": 91.14
+      },
+      "branches": {
+        "total": 895,
+        "covered": 794,
+        "skipped": 0,
+        "pct": 88.71
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  }
+}

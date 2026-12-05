@@ -170,7 +170,7 @@ Tài khoản đã xác thực có thể tạo dự án mới và trở thành PM
 - **Quy tắc mục tiêu:** Sau lần RESOLVED gần nhất, xác nhận READY case phủ tất cả requirements nguồn bằng links đã review; pin revision/baseline. Retest tạo execution mới và history trong một transaction, không nhận PASS/execution cũ.
 - **AC:** Given lỗi RESOLVED/RETEST và target còn hiện hành, When retest PASSED/FAILED/BLOCKED/SKIPPED, Then lần lượt CLOSED/REOPENED/RETEST/RETEST; giữ execution phát hiện.
 - **AC lỗi:** Given revision/baseline đổi sau chọn target, When retest, Then 409 và yêu cầu chọn lại.
-- **AC cần kiểm chứng:** Given target được chọn trước lần RESOLVED mới nhất, When retest, Then phải yêu cầu xác nhận lại sau xử lý. Mã tĩnh hiện chưa bảo đảm thứ tự thời gian này; xem mục 5, không ghi AC này đã đạt.
+- **AC kiểm chứng thứ tự xác nhận (cập nhật 22/11/2026 — #9):** Given target được chọn trước lần `RESOLVED` mới nhất hoặc ở vòng `reopen → resolve` trước, When gọi `verification` trước `RESOLVED` hoặc gọi `retest` khi chưa xác nhận lại sau lần `RESOLVED` gần nhất, Then hệ thống trả `409 Conflict` và không tạo execution/history dở dang. Đã tái hiện trước sửa và kiểm chứng cục bộ sau sửa tại [biên bản Issue #9](../sqa/ISSUE_9_RETEST_TARGET.md); đang chờ review chéo và chốt chính sách nhóm tại #3.
 
 #### US-18: Tra cứu lỗi
 - **Actor / phụ trách / ước lượng:** Mọi thành viên / Đức Huy / 5 SP, Should.
@@ -239,10 +239,12 @@ Nguồn thiết kế là [FIGMA_3_SCREENS_SPECIFICATION.md](../architecture/FIGM
 
 Mapping đủ 25 ID tới Use Case và thực thể nằm trong [USE_CASE_SPECIFICATIONS.md](USE_CASE_SPECIFICATIONS.md), mục 4.
 
-## 5. Điểm chưa chốt và giới hạn cần nhóm xác nhận
+## 5. Quyết định đã chốt và giới hạn cần lưu ý
 
-1. **Chính sách review:** mã hiện có cho PM duyệt yêu cầu mình tạo; cần Quốc Hướng/Đức Huy xác nhận có yêu cầu tách người tạo/người duyệt hay không. Đề tài chưa bắt buộc bổ sung cơ chế này.
-2. **Tiến độ yêu cầu:** IN_DEVELOPMENT/VERIFIED có trong enum nhưng chưa có endpoint thao tác riêng. Bản này dùng reviewStatus và trạng thái tổng hợp ma trận; nếu nhóm cần vòng đời tiến độ riêng thì phải chốt quyền/điều kiện trước khi bổ sung.
-3. **Retest sau xử lý:** AC US-17 yêu cầu chọn/xác nhận target sau RESOLVED gần nhất. Rà soát tĩnh [defects.service.ts](../../project/backend/src/modules/defects/defects.service.ts) cho thấy verification có thể chọn trước RESOLVED và retest chưa kiểm tra thứ tự thời gian. Đây là hạn chế triển khai cần sửa/kiểm thử riêng, chưa phải AC đã đạt.
-4. Chỉ tiêu hiệu năng và trải nghiệm trong nghiên cứu cũ là mục tiêu tham khảo, chưa có phép đo trong đợt này. Nhóm cần chốt môi trường/khối lượng dữ liệu và ngưỡng nghiệm thu trước khi ghi đạt.
-5. Quốc Hướng và Đức Huy cần xác nhận AC, role matrix và mapping trước khi ghi “nhóm đã hoàn thành phân tích”. Đợt này không chạy build/test hoặc kiểm chứng deployment.
+> **Cập nhật 29/11/2026 — Issue #3:** Các điểm mở 1–3 bên dưới đã được nhóm rà soát và chốt chính thức tại [BUSINESS_DECISIONS_ISSUE_3.md](./BUSINESS_DECISIONS_ISSUE_3.md) (`DOC-SRS-DECISIONS-03`).
+
+1. **Chính sách review (Đã chốt — QĐ 01):** Cho phép PM duyệt baseline trong phạm vi nhóm nhỏ Đồ án 1; bảo toàn audit qua `expectedRevision`, `approvedById` và `approvedAt`. Tách người tạo/duyệt giữ làm hướng mở rộng Đồ án 2.
+2. **Tiến độ yêu cầu & ngoại lệ `ARCHIVED` (Đã chốt — QĐ 02 & QĐ 03):** Giữ mô hình 3 lớp trạng thái tách bạch (`Requirement.status`, `RequirementVersion.reviewStatus`, trạng thái suy dẫn ma trận); không thêm endpoint chuyển `IN_DEVELOPMENT`/`VERIFIED` thủ công. Ngoại lệ trên dự án `ARCHIVED` giới hạn ở quản trị/khôi phục dự án của PM và đánh dấu đã đọc thông báo cá nhân.
+3. **Retest sau xử lý (Đã chốt & triển khai — QĐ 04, PR #38):** [defects.service.ts](../../project/backend/src/modules/defects/defects.service.ts) đã chặn chọn verification trước `RESOLVED`, vô hiệu hóa target cũ khi `REOPENED`/`RESOLVED` và trả `409 Conflict` nếu `retest` dùng target chưa được xác nhận sau lần `RESOLVED` gần nhất ([ISSUE_9_RETEST_TARGET.md](../sqa/ISSUE_9_RETEST_TARGET.md)).
+4. **Chỉ tiêu hiệu năng & trải nghiệm:** Dùng các phép đo thực tế (thời gian phản hồi API smoke, độ ổn định Docker E2E, responsive 1440/1024/390px và kiểm tra trình duyệt) trong giai đoạn UAT Sprint 7 để nghiệm thu, không suy diễn từ mục tiêu tham khảo ban đầu.
+5. **Trạng thái đối chiếu:** Role matrix, 25 User Stories và 4 quyết định nghiệp vụ đã đồng bộ với mã nguồn trên nhánh `develop`; tiếp tục hoàn thiện kiểm thử tích hợp tổng thể và báo cáo cuối kỳ trong Sprint 6–8.

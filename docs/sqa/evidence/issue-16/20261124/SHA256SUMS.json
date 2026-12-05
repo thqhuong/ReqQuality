@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-11-24T03:11:41.945Z",
+  "algorithm": "sha256",
+  "files": {
+    "01-negative-missing-db-url.txt": "3729bc962cebed22c6b77857ede58eabe0926d8a7695e49b1754f9c5f5faa04c",
+    "02-negative-non-test-db.txt": "f2eb173939defe701514bb34edeffb00d2d544f8e2b43952a9440c57c587bb33",
+    "03-negative-unreachable-db.txt": "64df2b7d7fe21f745a85c51f45f7bec66d1c3645884694fbf1545fc371f665bb",
+    "04-negative-jest-missing-db-strict.txt": "e431d2b18efad769d11bf38c139586e8bb3cc0b8a80492b921eaec5ce34aa682",
+    "05-local-unit-only.txt": "5d6a744c378fcc2368c1b205ea708466b6cbc022ecc08a55e1c0b38332fbb3b4",
+    "06-negative-gate-rejects-missing-integration.txt": "b2996022d5de5e2177a7fbad5562d636cb198418ec3e2c421ecb1f09beb03d88",
+    "07-backend-prisma-validate.txt": "8f1e19601d61ad0379ad841566f93e7b77b16abe61b4b8ed5fd19f7e761e172e",
+    "08-backend-preflight-pre.txt": "40d33b5446e2777e71ca85d640e3db2c7e398a902055d2156ca54103065c591e",
+    "09-backend-migrate-deploy.txt": "a210b91c0050e2ccdc51bd4aa23b6b6400cc8a25f74dccbf3cf5b1fe0317282a",
+    "10-backend-migrate-status.txt": "dd523f4916cf05d35a24310942b46c90409623f53687432cfa6a3edfd14e2c42",
+    "11-backend-preflight-post.txt": "a92492ff0eccd500dfd872aba80081e7a3b1da8ea765037dd039b4f8febe5e8c",
+    "12-backend-build.txt": "4c217eb163b5bef7136a61429f8fc41ccf29cdc9ae944d8f327d13eedbd5c748",
+    "13-backend-test-cov.txt": "c07deb8243baf625f3a814a6e83b2130cd7602062a8f8a5f36be437c29d1d456",
+    "14-backend-gate.txt": "6f36933cd0554fb76b154ceb3d7348618c8d0dd88fd78c66de8eab6448fabcfd",
+    "15-frontend-build.txt": "9f978306b601b1c7239b2c8f912d04650ae4eaf0b980fd4f2f1f5925cd27ecc9",
+    "16-frontend-test-cov.txt": "27b9e32a9dfa886524a46e7e735b9c507ec0da3ecb98c0641fc1d6f18fb3414a",
+    "17-frontend-gate.txt": "eba1a472fa5da211ac2038578ecca7bd4648178dc28cd48dd2d5ccc2c7e2e0b9",
+    "18-ci-gate-summary.json": "0c277b74bc91417e629cb65c30945a7a8996e8a61fcaf9d395fdefff9682a812"
+  }
+}

@@ -1,0 +1,18 @@
+$ npm run test:unit -- --no-color --json --outputFile=coverage/unit-only-jest.json
+[exit=0]
+
+
+> reqquality-backend@1.0.0 test:unit
+> jest --runInBand --testPathIgnorePatterns=\.integration\.spec\.ts$ --no-color --json --outputFile=coverage/unit-only-jest.json
+
+
+PASS src/modules/domain/domain.spec.ts (10.128 s)
+PASS test/export-filter.spec.ts
+PASS test/project-access.spec.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        15.426 s
+Ran all test suites.
+Test results written to: coverage\unit-only-jest.json

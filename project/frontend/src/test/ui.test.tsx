@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -15,8 +15,12 @@ import {
   PageHead,
   Pagination,
   Panel,
+  ProgressSummary,
+  QuickFilterBar,
   SearchBox,
   Select,
+  ToastProvider,
+  useToast,
 } from "../workspace/ui";
 import { ExportButton } from "../workspace/export";
 import { ProjectContext } from "../lib/session";
@@ -288,4 +292,104 @@ test("CSV export preserves filters, creates a file only after successful fetch, 
   expect(await screen.findByRole("alert")).toHaveTextContent("Không kết nối");
   expect(click).toHaveBeenCalledTimes(1);
   click.mockRestore();
+});
+
+test("QuickFilterBar toggles active chip and keeps decorative counts out of accessible names", async () => {
+  const onSelect = jest.fn();
+  render(
+    <QuickFilterBar
+      label="Lọc nhanh trạng thái"
+      items={[
+        { key: "ALL", label: "Tất cả", count: 8, active: true, onClick: () => onSelect("ALL") },
+        { key: "DRAFT", label: "Bản nháp", count: 3, active: false, onClick: () => onSelect("DRAFT") },
+      ]}
+    />,
+  );
+  expect(screen.getByRole("group", { name: "Lọc nhanh trạng thái" })).toBeInTheDocument();
+  const allChip = screen.getByRole("button", { name: "Tất cả" });
+  const draftChip = screen.getByRole("button", { name: "Bản nháp" });
+  expect(allChip).toHaveAttribute("aria-pressed", "true");
+  expect(draftChip).toHaveAttribute("aria-pressed", "false");
+  await userEvent.click(draftChip);
+  expect(onSelect).toHaveBeenCalledWith("DRAFT");
+});
+
+test("ProgressSummary renders percentage bar for valid data and honest empty state for null", () => {
+  const view = render(
+    <ProgressSummary
+      label="Liên kết hợp lệ"
+      value={75}
+      detail="3/4 hợp lệ"
+      hint="1 liên kết cần rà soát."
+      tone="amber"
+    />,
+  );
+  const bar = screen.getByRole("progressbar", { name: "Liên kết hợp lệ" });
+  expect(bar).toHaveAttribute("aria-valuenow", "75");
+  expect(screen.getByText("3/4 hợp lệ")).toBeInTheDocument();
+  expect(screen.getByText("1 liên kết cần rà soát.")).toBeInTheDocument();
+
+  view.rerender(<ProgressSummary label="Liên kết hợp lệ" value={null} />);
+  expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
+  expect(screen.getByText("Chưa có dữ liệu")).toBeInTheDocument();
+});
+
+test("ToastProvider shows status feedback, supports manual dismiss and auto-dismisses", async () => {
+  jest.useFakeTimers();
+  try {
+    function Trigger() {
+      const notify = useToast();
+      return (
+        <>
+          <button onClick={() => notify("Đã lưu thành công")}>Lưu</button>
+          <button onClick={() => notify("Thông tin", "info")}>Thông tin</button>
+          <button onClick={() => notify("Cảnh báo", "warning")}>Cảnh báo</button>
+        </>
+      );
+    }
+    render(
+      <ToastProvider>
+        <Trigger />
+      </ToastProvider>,
+    );
+    fireEvent.click(screen.getByText("Lưu"));
+    expect(screen.getByRole("status")).toHaveTextContent("Đã lưu thành công");
+    fireEvent.click(screen.getByRole("button", { name: "Đóng thông báo" }));
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByText("Thông tin"));
+    fireEvent.click(screen.getByText("Cảnh báo"));
+    expect(screen.getAllByRole("status")).toHaveLength(2);
+    act(() => {
+      jest.advanceTimersByTime(3600);
+    });
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
+test("FormDialog supports splitContent wide layout and triggers successMessage toast", async () => {
+  const close = jest.fn();
+  const submit = jest.fn().mockResolvedValue(undefined);
+  render(
+    <ToastProvider>
+      <FormDialog
+        title="Thực thi TC-001"
+        fields={[{ name: "actualResult", label: "Kết quả thực tế", required: true }]}
+        splitContent={<div>Kịch bản tham chiếu</div>}
+        successMessage="Đã ghi nhận lượt thực thi."
+        submitLabel="Ghi nhận kết quả"
+        onClose={close}
+        onSubmit={submit}
+      />
+    </ToastProvider>,
+  );
+  const dialog = screen.getByRole("dialog");
+  expect(dialog).toHaveClass("wide");
+  expect(screen.getByText("Kịch bản tham chiếu")).toBeInTheDocument();
+  await userEvent.type(screen.getByLabelText("Kết quả thực tế *"), "Khớp kỳ vọng");
+  await userEvent.click(screen.getByRole("button", { name: "Ghi nhận kết quả" }));
+  await waitFor(() => expect(close).toHaveBeenCalledTimes(1));
+  expect(screen.getByRole("status")).toHaveTextContent("Đã ghi nhận lượt thực thi.");
 });

@@ -6,11 +6,12 @@ import {
   Bell,
   CheckCheck,
   Download,
+  FileCode2,
   GitBranch,
   Printer,
   ShieldCheck,
 } from "lucide-react";
-import { api, items, post } from "../lib/api";
+import { api, items, Page, post, queryString } from "../lib/api";
 import { Defect, Requirement, date } from "../lib/domain";
 import { useAction, useResource } from "../lib/hooks";
 import { useProject } from "../lib/session";
@@ -25,13 +26,17 @@ import {
   PageHead,
   Pagination,
   Panel,
+  ProgressSummary,
+  QuickFilterBar,
   SearchBox,
+  useToast,
 } from "./ui";
 
 interface Metrics {
   totalRequirements: number;
   baselinedRequirements: number;
   coveredRequirements: number;
+  baselineCoveredRequirements?: number;
   verifiedRequirements: number;
   orphanRequirements: number;
   suspectLinks: number;
@@ -108,24 +113,32 @@ export function MetricCards({ data }: { data: Metrics }) {
           value: percentage(data.coverageRate),
           meta: `${data.coveredRequirements}/${data.totalRequirements} yêu cầu có test liên kết`,
           to: `${prefix}/traceability`,
+          progress: data.coverageRate,
+          tone: "blue" as const,
         },
         {
           title: "Tỷ lệ kiểm thử đạt",
           value: percentage(data.passRate),
           meta: `${data.passedTestCases} đạt · ${data.failedTestCases} lỗi · ${data.blockedTestCases} bị chặn`,
           to: `${prefix}/test-cases`,
+          progress: data.passRate,
+          tone: "emerald" as const,
         },
         {
           title: "Lỗi đang xử lý",
           value: data.openDefects,
           meta: `${data.totalDefects} lỗi được ghi nhận`,
           to: `${prefix}/defects`,
+          progress: null,
+          tone: "rose" as const,
         },
         {
           title: "Liên kết cần rà soát",
           value: data.suspectLinks,
           meta: "Sau thay đổi baseline yêu cầu",
           to: `${prefix}/traceability?filter=NEEDS_REVIEW`,
+          progress: null,
+          tone: "amber" as const,
         },
       ].map((metric, index) => (
         <Link
@@ -139,6 +152,16 @@ export function MetricCards({ data }: { data: Metrics }) {
           </span>
           <strong>{metric.value}</strong>
           <span className="muted text-small">{metric.meta}</span>
+          {metric.progress != null && (
+            <div className="metric-bar" aria-hidden="true">
+              <span
+                className={`metric-bar-fill tone-${metric.tone}`}
+                style={{
+                  width: `${Math.max(0, Math.min(100, metric.progress))}%`,
+                }}
+              />
+            </div>
+          )}
         </Link>
       ))}
     </div>
@@ -334,6 +357,16 @@ export function DashboardPage() {
                       {data.verifiedRequirements}/{data.baselinedRequirements}
                     </dd>
                   </div>
+                  <div>
+                    <dt>Độ bao phủ baseline</dt>
+                    <dd>
+                      {data.baselineCoverageRate == null
+                        ? "Chưa có dữ liệu"
+                        : data.baselineCoveredRequirements != null
+                          ? `${percentage(data.baselineCoverageRate)} (${data.baselineCoveredRequirements}/${data.baselinedRequirements})`
+                          : percentage(data.baselineCoverageRate)}
+                    </dd>
+                  </div>
                 </dl>
               </Panel>
             </div>
@@ -407,7 +440,32 @@ export function TraceabilityPage() {
   });
   const filter = params.get("filter") || "ALL";
   const search = params.get("search") || "";
-  const rows = (result.data?.rows || []).filter(
+  const allRows = result.data?.rows || [];
+  const counts: Record<string, number> = {
+    ALL: allRows.length,
+    ORPHAN: allRows.filter((r) => r.coverageStatus === "ORPHAN").length,
+    NEEDS_REVIEW: allRows.filter((r) => r.coverageStatus === "NEEDS_REVIEW")
+      .length,
+    OPEN_DEFECTS: allRows.filter((r) =>
+      r.defects.some((d) => !["CLOSED", "REJECTED"].includes(d.status)),
+    ).length,
+  };
+  const verifiedCount = allRows.filter(
+    (r) => r.coverageStatus === "VERIFIED",
+  ).length;
+  const verifiedRate = allRows.length
+    ? (verifiedCount / allRows.length) * 100
+    : null;
+  const summaryHint = !allRows.length
+    ? "Chưa có yêu cầu trong ma trận truy vết."
+    : counts.NEEDS_REVIEW > 0
+      ? `${counts.NEEDS_REVIEW} yêu cầu có liên kết cần rà soát sau thay đổi baseline.`
+      : counts.ORPHAN > 0
+        ? `${counts.ORPHAN} yêu cầu chưa có ca kiểm thử liên kết.`
+        : counts.OPEN_DEFECTS > 0
+          ? `${counts.OPEN_DEFECTS} yêu cầu còn lỗi đang mở cần xác minh.`
+          : "Toàn bộ yêu cầu hiện hành đã có đầy đủ truy vết kiểm thử.";
+  const rows = allRows.filter(
     (row) =>
       (filter === "ALL" || filter === "OPEN_DEFECTS"
         ? filter === "ALL" ||
@@ -430,6 +488,25 @@ export function TraceabilityPage() {
           />
         }
       />
+      {result.data && (
+        <div className="summary-strip">
+          <ProgressSummary
+            label="Tiến độ xác minh yêu cầu"
+            value={verifiedRate}
+            detail={
+              allRows.length
+                ? `${verifiedCount}/${allRows.length} đã xác minh`
+                : "Chưa có dữ liệu"
+            }
+            hint={summaryHint}
+            tone={
+              counts.NEEDS_REVIEW > 0 || counts.ORPHAN > 0
+                ? "amber"
+                : "emerald"
+            }
+          />
+        </div>
+      )}
       <div className="toolbar">
         <SearchBox
           value={search}
@@ -441,7 +518,7 @@ export function TraceabilityPage() {
           }
         />
         <span className="muted text-small">
-          {rows.length}/{result.data?.rows.length || 0} yêu cầu
+          {rows.length}/{allRows.length} yêu cầu
         </span>
       </div>
       <div className="tabs">
@@ -461,7 +538,12 @@ export function TraceabilityPage() {
               })
             }
           >
-            {title}
+            <span>{title}</span>
+            {result.data && (
+              <span className="tab-count" aria-hidden="true">
+                {counts[value]}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -569,14 +651,31 @@ function MatrixTable({ rows }: { rows: MatrixRow[] }) {
 }
 export function NotificationsPage() {
   const project = useProject();
+  const toast = useToast();
   const [page, setPage] = useState(1);
-  const result = useResource<Notification>("notifications", { page });
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const result = useResource<Notification>("notifications", {
+    page,
+    ...(unreadOnly ? { unreadOnly: "true" } : {}),
+  });
+  const unreadCount = (
+    result.data as (Page<Notification> & { unreadCount?: number }) | undefined
+  )?.unreadCount;
   const action = useAction((id: string) =>
     post(
       `/projects/${project.id}/notifications/${id === "all" ? "read-all" : `${id}/read`}`,
       {},
     ),
   );
+  const markRead = (id: string) =>
+    action.mutate(id, {
+      onSuccess: () =>
+        toast(
+          id === "all"
+            ? "Đã đánh dấu tất cả thông báo đã đọc."
+            : "Đã đánh dấu thông báo đã đọc.",
+        ),
+    });
   const paths: Record<string, string> = {
     requirement: "requirements",
     testCase: "test-cases",
@@ -598,12 +697,36 @@ export function NotificationsPage() {
         actions={
           <Button
             disabled={action.isPending}
-            onClick={() => action.mutate("all")}
+            onClick={() => markRead("all")}
           >
             <CheckCheck size={16} />
             Đánh dấu tất cả đã đọc
           </Button>
         }
+      />
+      <QuickFilterBar
+        label="Lọc thông báo"
+        items={[
+          {
+            key: "all",
+            label: "Tất cả",
+            active: !unreadOnly,
+            onClick: () => {
+              setUnreadOnly(false);
+              setPage(1);
+            },
+          },
+          {
+            key: "unread",
+            label: "Chưa đọc",
+            count: unreadCount,
+            active: unreadOnly,
+            onClick: () => {
+              setUnreadOnly(true);
+              setPage(1);
+            },
+          },
+        ]}
       />
       <ErrorBox
         error={result.error || action.error}
@@ -612,7 +735,11 @@ export function NotificationsPage() {
       {result.isPending ? (
         <Loading />
       ) : !items(result.data).length ? (
-        <Empty title="Chưa có thông báo" />
+        <Empty
+          title={
+            unreadOnly ? "Không có thông báo chưa đọc" : "Chưa có thông báo"
+          }
+        />
       ) : (
         <div className="panel notification-list">
           {items(result.data).map((n) => (
@@ -634,7 +761,7 @@ export function NotificationsPage() {
                     <Button
                       kind="ghost"
                       disabled={action.isPending}
-                      onClick={() => action.mutate(n.id)}
+                      onClick={() => markRead(n.id)}
                     >
                       Đã đọc
                     </Button>
@@ -651,28 +778,40 @@ export function NotificationsPage() {
 }
 export function ReportsPage() {
   const project = useProject();
+  const toast = useToast();
   const result = useMetrics();
   const matrix = useQuery({
     queryKey: ["project", project.id, "traceability"],
     queryFn: () => api<Matrix>(`/projects/${project.id}/traceability`),
   });
+  const [resource, setResource] = useState<
+    "traceability" | "requirements" | "defects"
+  >("traceability");
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
-  const download = async () => {
+  const download = async (format: "csv" | "html") => {
     setBusy(true);
     setError(null);
     try {
-      const csv = await api<string>(
-        `/projects/${project.id}/export?format=csv`,
+      const content = await api<string>(
+        `/projects/${project.id}/export${queryString({ format, resource })}`,
       );
       const url = URL.createObjectURL(
-        new Blob([csv], { type: "text/csv;charset=utf-8" }),
+        new Blob([content], {
+          type:
+            format === "csv"
+              ? "text/csv;charset=utf-8"
+              : "text/html;charset=utf-8",
+        }),
       );
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${project.key}-traceability.csv`;
+      a.download = `${project.key}-${resource}.${format}`;
       a.click();
       URL.revokeObjectURL(url);
+      toast(
+        format === "csv" ? "Đã xuất báo cáo CSV." : "Đã xuất báo cáo HTML.",
+      );
     } catch (e) {
       setError(e);
     } finally {
@@ -687,9 +826,27 @@ export function ReportsPage() {
         description={`${project.key} · ${project.name} · ${new Date().toLocaleDateString("vi-VN")}`}
         actions={
           <>
-            <Button disabled={busy} onClick={download}>
+            <select
+              className="report-resource-select"
+              aria-label="Dữ liệu xuất"
+              value={resource}
+              onChange={(e) =>
+                setResource(
+                  e.target.value as "traceability" | "requirements" | "defects",
+                )
+              }
+            >
+              <option value="traceability">Ma trận truy vết</option>
+              <option value="requirements">Danh sách yêu cầu</option>
+              <option value="defects">Danh sách lỗi</option>
+            </select>
+            <Button disabled={busy} onClick={() => download("csv")}>
               <Download size={16} />
               {busy ? "Đang xuất…" : "Xuất CSV"}
+            </Button>
+            <Button disabled={busy} onClick={() => download("html")}>
+              <FileCode2 size={16} />
+              Xuất HTML
             </Button>
             <Button
               kind="primary"
@@ -713,6 +870,10 @@ export function ReportsPage() {
       {result.data && (
         <Panel title="Thời gian xử lý lỗi">
           <dl className="stat-list">
+            <div>
+              <dt>Độ bao phủ baseline</dt>
+              <dd>{percentage(result.data.baselineCoverageRate)}</dd>
+            </div>
             <div>
               <dt>Thời gian xử lý trung bình</dt>
               <dd>
@@ -748,6 +909,11 @@ export function ReportsPage() {
           <dd>
             Số yêu cầu đang hoạt động có ít nhất một ca kiểm thử liên kết / tổng
             yêu cầu đang hoạt động.
+          </dd>
+          <dt>Độ bao phủ baseline</dt>
+          <dd>
+            Số yêu cầu đã duyệt baseline có ít nhất một ca kiểm thử liên kết /
+            tổng yêu cầu đã duyệt baseline.
           </dd>
           <dt>Tỷ lệ đạt</dt>
           <dd>

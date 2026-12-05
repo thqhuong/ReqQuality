@@ -6,9 +6,10 @@ import request = require('supertest');
 import { AppModule } from '../src/app.module';
 import { ApiExceptionFilter } from '../src/common/api-exception.filter';
 import { PrismaService } from '../src/prisma/prisma.service';
+import { resolveIntegrationSuite } from './integration-db';
 
 const databaseUrl = process.env.TEST_DATABASE_URL;
-const integration = databaseUrl ? describe : describe.skip;
+const integration = resolveIntegrationSuite();
 const password = 'FoundationAcceptance123!';
 const secret = 'issue-five-integration-only-secret-at-least-32-characters';
 

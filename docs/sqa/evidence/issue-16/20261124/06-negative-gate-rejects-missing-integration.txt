@@ -1,0 +1,27 @@
+$ node ../scripts/verify-ci-results.cjs --suite backend-negative-check --jest-json coverage/unit-only-jest.json --coverage-summary coverage/coverage-summary.json --require-integration-dir test --min-coverage 70
+[exit=1]
+
+### CI Verification Summary — backend-negative-check (FAIL)
+
+- **Suites:** 3/3 passed (failed: 0, skipped: 0)
+- **Tests:** 78/78 passed (failed: 0, skipped: 0)
+- **Required Integration Suites (4):** `test/app.integration.spec.ts`, `test/domain-edge.integration.spec.ts`, `test/foundation.integration.spec.ts`, `test/sprint4.integration.spec.ts`
+
+| Coverage Metric | Covered / Total | Percentage | Threshold |
+| --- | ---: | ---: | ---: |
+| statements | 1014/1037 | **97.78%** | >= 70% |
+| branches | 367/404 | **90.84%** | >= 70% |
+| functions | 232/233 | **99.57%** | >= 70% |
+| lines | 893/907 | **98.45%** | >= 70% |
+
+| Test Suite | Status | Passed | Failed | Skipped |
+| --- | :---: | ---: | ---: | ---: |
+| `src/modules/domain/domain.spec.ts` | PASSED | 29 | 0 | 0 |
+| `test/export-filter.spec.ts` | PASSED | 1 | 0 | 0 |
+| `test/project-access.spec.ts` | PASSED | 48 | 0 | 0 |
+
+
+[verify-ci-results] ERROR: Required integration suite was NOT executed: test/app.integration.spec.ts
+[verify-ci-results] ERROR: Required integration suite was NOT executed: test/domain-edge.integration.spec.ts
+[verify-ci-results] ERROR: Required integration suite was NOT executed: test/foundation.integration.spec.ts
+[verify-ci-results] ERROR: Required integration suite was NOT executed: test/sprint4.integration.spec.ts

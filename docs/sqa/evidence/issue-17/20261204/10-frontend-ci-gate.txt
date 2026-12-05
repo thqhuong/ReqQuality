@@ -1,0 +1,22 @@
+### CI Verification Summary — frontend (PASS)
+
+- **Suites:** 8/8 passed (failed: 0, skipped: 0)
+- **Tests:** 145/145 passed (failed: 0, skipped: 0)
+
+| Coverage Metric | Covered / Total | Percentage | Threshold |
+| --- | ---: | ---: | ---: |
+| statements | 958/1027 | **93.28%** | >= 70% |
+| branches | 877/1005 | **87.26%** | >= 70% |
+| functions | 354/396 | **89.39%** | >= 70% |
+| lines | 902/961 | **93.86%** | >= 70% |
+
+| Test Suite | Status | Passed | Failed | Skipped |
+| --- | :---: | ---: | ---: | ---: |
+| `src/test/workspace.test.tsx` | PASSED | 43 | 0 | 0 |
+| `src/test/testing-workspace.test.tsx` | PASSED | 27 | 0 | 0 |
+| `src/test/sprint4.test.tsx` | PASSED | 23 | 0 | 0 |
+| `src/test/ui.test.tsx` | PASSED | 13 | 0 | 0 |
+| `src/test/projects.test.tsx` | PASSED | 15 | 0 | 0 |
+| `src/test/sprint4-membership.test.tsx` | PASSED | 4 | 0 | 0 |
+| `src/test/api.test.ts` | PASSED | 15 | 0 | 0 |
+| `src/test/session.test.tsx` | PASSED | 5 | 0 | 0 |

@@ -1,0 +1,12 @@
+{
+  "mode": "post-migrate",
+  "status": "PASS",
+  "host": "localhost",
+  "port": "5433",
+  "database": "reqquality_issue17_20261204_mx8c6w4k_test",
+  "postgresql": "15.19",
+  "migrations": [
+    "202609220001_core",
+    "202609220002_integrity"
+  ]
+}

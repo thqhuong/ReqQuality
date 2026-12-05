@@ -132,12 +132,23 @@ Seed có yêu cầu, test, lỗi và project thứ hai để kiểm tra cách ly
 Trong mỗi thư mục ứng dụng:
 
 ```powershell
+# Backend (local unit-only khi chưa khởi động PostgreSQL kiểm thử)
+npm run test:unit
+
+# Backend (đầy đủ unit + PostgreSQL integration + coverage)
+$env:TEST_DATABASE_URL = "postgresql://USER:PASSWORD@localhost:5433/reqquality_local_test?schema=public"
+$env:DATABASE_URL = $env:TEST_DATABASE_URL
+$env:REQUIRE_INTEGRATION_DB = "true"
+npm run prisma:migrate
 npm run build
-npm test -- --runInBand
-npm run test:cov -- --runInBand
+npm run test:cov
+
+# Frontend (build + coverage)
+npm run build
+npm run test:coverage
 ```
 
-Kiểm thử tích hợp backend cần `TEST_DATABASE_URL` trỏ database riêng có tên kết thúc `_test`; xem lệnh migration/chạy trong [biên bản nghiệm thu](docs/sqa/IMPLEMENTATION_ACCEPTANCE.md). Nếu thiếu biến, các suite tích hợp bị skip; kết quả skip không đạt gate xuất bản. Kiểm tra đích database trước migration và không trỏ test vào database phát triển/demo. Gate coverage khi xuất bản là **≥70% lines, branches, statements và functions** theo cấu hình Jest; phải đối chiếu báo cáo thực tế.
+Kiểm thử tích hợp backend cần `TEST_DATABASE_URL` trỏ database riêng có tên kết thúc `_test`; xem lệnh migration/chạy trong [biên bản nghiệm thu](docs/sqa/IMPLEMENTATION_ACCEPTANCE.md). Khi chạy trên CI (`CI=true`) hoặc đặt `REQUIRE_INTEGRATION_DB=true`, việc thiếu hoặc không kết nối được `TEST_DATABASE_URL` sẽ làm quá trình kiểm thử **thất bại rõ ràng** thay vì tự động skip các suite tích hợp; chỉ chạy unit cục bộ dùng `npm run test:unit`. Kiểm tra đích database trước migration và không trỏ test vào database phát triển/demo. Gate coverage khi xuất bản là **≥70% lines, branches, statements và functions** theo cấu hình Jest; phải đối chiếu báo cáo thực tế.
 
 [Biên bản công bố Git ngày 11/10/2026](docs/publication/VERIFICATION.md) ghi lần kiểm chứng mới trên clone sạch: 100 backend tests, 103 frontend tests và 2 kịch bản Chromium; Docker runtime NOT RUN, chưa có UAT hoặc nghiệm thu cloud. Các số liệu ngày 24/09 dưới đây giữ nguyên tư cách lịch sử.
 

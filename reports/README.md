@@ -1,5 +1,9 @@
 # Quy định Quản lý & Nộp Báo cáo Tiến độ Định kỳ (SE121 - Đồ án 1)
 
+> **Cập nhật 05/12/2026:** Người dùng xác nhận đã nộp báo cáo Đợt 5 (`22/11`, `Nhom05_20261122.pdf`). Đã hoàn thiện [PDF lần 6](./Nhom05_20261206.pdf), [DOCX](./Nhom05_20261206.docx) và [Markdown](./Nhom05_20261206.md) cho Sprint 6 (23/11–06/12) theo đúng chuẩn mẫu submitted lần 1, sẵn sàng upload lên Google Drive trước 23:59 ngày `06/12/2026`; giữ nguyên toàn bộ các bản cũ và file submitted.
+
+> **Cập nhật 22/11/2026:** Đã chuẩn bị [PDF lần 5](./Nhom05_20261122.pdf), [DOCX](./Nhom05_20261122.docx) và [Markdown](./Nhom05_20261122.md) cho Sprint 5 (09/11–22/11) theo đúng mẫu submitted lần 1, sẵn sàng upload lên Google Drive trước 23:59 hôm nay. Người dùng xác nhận ngày 22/11 đã nộp báo cáo Đợt 3 (`25/10`) và Đợt 4 (`08/11`); giữ nguyên toàn bộ các bản cũ và file submitted.
+
 > **Cập nhật 08/11/2026:** Đã chuẩn bị [PDF lần 4](./Nhom05_20261108.pdf), [DOCX](./Nhom05_20261108.docx) và [Markdown](./Nhom05_20261108.md) cho kỳ 26/10–08/11 theo mẫu submitted lần 1. Nội dung tổng hợp kết quả kiểm chứng của nhóm và phần chờ Đức Huy review; chưa có bằng chứng upload hoặc nghiệm thu nhóm/GVHD. Hạn hôm nay 23:59 Asia/Saigon. Xem [bàn giao và giới hạn](../docs/sprints/SPRINT4_HANDOFF_20261108.md). Giữ nguyên các bộ 11/10, 25/10 và nguồn submitted.
 
 > **Môn học**: Đồ án 1 (SE121) — Đề tài 119
@@ -43,10 +47,10 @@ Theo lộ trình chính thức tại [`charter/De Cuong DA1 - Nhom05.docx`](../c
 | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Đợt 1** | Sprint 1 | 14/09/2026 – 27/09/2026 | **27/09/2026** | `Nhom05_20260927.pdf` | Đã nộp — người dùng xác nhận ngày 10/10 |
 | **Đợt 2** | Sprint 2 | 28/09/2026 – 11/10/2026 | **11/10/2026** | `Nhom05_20261011.pdf` | Đã nộp đúng bản đang lưu — người dùng xác nhận ngày 14/10; không suy ngày thực nộp |
-| **Đợt 3** | Sprint 3 | 12/10/2026 – 25/10/2026 | **25/10/2026** | `Nhom05_20261025.pdf` | Đã hoàn thành (MD/DOCX/PDF sẵn sàng nộp) |
-| **Đợt 4** | Sprint 4 | 26/10/2026 – 08/11/2026 | **08/11/2026** | `Nhom05_20261108.pdf` | Đã chuẩn bị MD/DOCX/PDF; chờ review Đức Huy, chưa xác nhận nộp |
-| **Đợt 5** | Sprint 5 | 09/11/2026 – 22/11/2026 | **22/11/2026** | `Nhom05_20261122.pdf` | Kế hoạch |
-| **Đợt 6** | Sprint 6 | 23/11/2026 – 06/12/2026 | **06/12/2026** | `Nhom05_20261206.pdf` | Kế hoạch |
+| **Đợt 3** | Sprint 3 | 12/10/2026 – 25/10/2026 | **25/10/2026** | `Nhom05_20261025.pdf` | Đã nộp — người dùng xác nhận ngày 22/11 |
+| **Đợt 4** | Sprint 4 | 26/10/2026 – 08/11/2026 | **08/11/2026** | `Nhom05_20261108.pdf` | Đã nộp — người dùng xác nhận ngày 22/11 |
+| **Đợt 5** | Sprint 5 | 09/11/2026 – 22/11/2026 | **22/11/2026** | `Nhom05_20261122.pdf` | Đã nộp — người dùng xác nhận ngày 05/12 |
+| **Đợt 6** | Sprint 6 | 23/11/2026 – 06/12/2026 | **06/12/2026** | `Nhom05_20261206.pdf` | Đã hoàn thiện MD/DOCX/PDF — sẵn sàng nộp trước 23:59 ngày 06/12 |
 | **Đợt 7** | Sprint 7 | 07/12/2026 – 20/12/2026 | **20/12/2026** | `Nhom05_20261220.pdf` | Kế hoạch |
 | **Đợt 8** | Sprint 8 | 21/12/2026 – 26/12/2026 | **26/12/2026** *(Thứ 7)* | `Nhom05_20261226.pdf` | Kế hoạch tổng kết; hạn cuối riêng đã xác nhận ngày 14/10 |
 

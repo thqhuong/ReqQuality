@@ -369,18 +369,32 @@ beforeEach(() => {
       else if (resource === "metrics") value = state.metrics;
       else if (resource === "traceability") value = state.matrix;
       else if (resource === "export")
-        value = "code,title\nRQ-REQ-001,Secure login";
-      else if (collection)
-        value = id
-          ? collection.find((x) => x.id === id)
-          : page(collection, url);
-      else throw new Error(`Unexpected request: ${method} ${path}`);
+        value =
+          url.searchParams.get("format") === "html"
+            ? "<!doctype html><html><body><h1>ReqQuality</h1></body></html>"
+            : "code,title\nRQ-REQ-001,Secure login";
+      else if (collection) {
+        if (id) value = collection.find((x) => x.id === id);
+        else if (resource === "notifications") {
+          const unreadCount = collection.filter((n) => !n.readAt).length;
+          const filtered =
+            url.searchParams.get("unreadOnly") === "true"
+              ? collection.filter((n) => !n.readAt)
+              : collection;
+          value = { ...page(filtered, url), unreadCount };
+        } else value = page(collection, url);
+      } else throw new Error(`Unexpected request: ${method} ${path}`);
     }
-    const csv = typeof value === "string";
+    const raw = typeof value === "string";
+    const contentType = raw
+      ? url.searchParams.get("format") === "html"
+        ? "text/html; charset=utf-8"
+        : "text/csv"
+      : "application/json";
     return {
       ok: !failed,
       status: failed ? failure?.status || 409 : 200,
-      headers: { get: () => (csv ? "text/csv" : "application/json") },
+      headers: { get: () => contentType },
       json: async () => structuredClone(value),
       text: async () => String(value),
     } as unknown as Response;
@@ -902,6 +916,17 @@ describe("Defect lifecycle and role controls", () => {
       expectedRevision: 7,
     });
   });
+  test("Tester cannot choose verification target or retest before RESOLVED", async () => {
+    state.defects[0].status = "REOPENED";
+    await open("defects/d1");
+    await screen.findByText(/xác nhận lại ca kiểm thử phù hợp sau mỗi lần lỗi được đánh dấu đã sửa/i);
+    expect(
+      screen.queryByRole("button", { name: "Chọn mục tiêu xác minh" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Kiểm tra lại" }),
+    ).not.toBeInTheDocument();
+  });
   test("Tester selects a valid verification target before retest", async () => {
     state.defects[0].status = "RESOLVED";
     state.cases.push({
@@ -1013,6 +1038,7 @@ describe("Evidence views and workspace navigation", () => {
       screen.getByLabelText("Phân bố kết quả kiểm thử"),
     ).toBeInTheDocument();
     expect(screen.getByText("0.50")).toBeInTheDocument();
+    expect(screen.getByText("Độ bao phủ baseline")).toBeInTheDocument();
   });
   test("empty dashboard does not invent ratios or repair time", async () => {
     Object.keys(state.metrics).forEach((key) => {
@@ -1020,6 +1046,7 @@ describe("Evidence views and workspace navigation", () => {
     });
     Object.assign(state.metrics, {
       coverageRate: null,
+      baselineCoverageRate: null,
       passRate: null,
       executionRate: null,
       orphanRate: null,
@@ -1106,5 +1133,53 @@ describe("Evidence views and workspace navigation", () => {
     fireEvent.click(screen.getByRole("button", { name: "Đăng xuất" }));
     await waitFor(() => expect(window.location.pathname).toBe("/login"));
     expect(sessionStorage.getItem("reqquality.token")).toBeNull();
+  });
+  test("notifications page filters unread items, shows topbar unread count, and emits read toasts", async () => {
+    await open("notifications");
+    expect(
+      await screen.findByRole("link", { name: "Thông báo (1 chưa đọc)" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Defect assigned")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Chưa đọc/ }));
+    await waitFor(() =>
+      expect(
+        requests.some(
+          (r) =>
+            r.path === "/projects/p1/notifications" &&
+            r.query.get("unreadOnly") === "true",
+        ),
+      ).toBe(true),
+    );
+    expect(await screen.findByText("Baseline changed")).toBeInTheDocument();
+    expect(screen.queryByText("Defect assigned")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Đã đọc" }));
+    await sent("notifications/n1/read");
+    expect(
+      await screen.findByText("Đã đánh dấu thông báo đã đọc."),
+    ).toBeInTheDocument();
+  });
+  test("reports page supports resource selection and HTML export alongside CSV", async () => {
+    const click = jest
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    await open("reports");
+    await screen.findByRole("button", { name: "Xuất HTML" });
+    change("Dữ liệu xuất", "requirements");
+    fireEvent.click(screen.getByRole("button", { name: "Xuất HTML" }));
+    await waitFor(() =>
+      expect(
+        requests.some(
+          (r) =>
+            r.path === "/projects/p1/export" &&
+            r.query.get("format") === "html" &&
+            r.query.get("resource") === "requirements",
+        ),
+      ).toBe(true),
+    );
+    expect(
+      await screen.findByText("Đã xuất báo cáo HTML."),
+    ).toBeInTheDocument();
+    expect(click).toHaveBeenCalledTimes(1);
+    click.mockRestore();
   });
 });

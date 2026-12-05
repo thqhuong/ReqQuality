@@ -1,0 +1,7 @@
+$ node scripts/ci-db-preflight.cjs --pre-migrate
+[exit=1]
+
+
+[ci-db-preflight] FAIL: Cannot verify PostgreSQL test database (127.0.0.1:59999/reqquality_unreachable_test): Can't reach database server at `127.0.0.1:59999`
+
+Please make sure your database server is running at `127.0.0.1:59999`.
