@@ -1,15 +1,23 @@
 # SE121 - Đồ án 1 (Capstone Project 1)
 
 > **Tài liệu ngữ cảnh và chỉ dẫn dành cho AI Agents (Context & Agent Instructions)**
-> *Được cập nhật tự động để bất kỳ AI Agent nào khi làm việc trong thư mục này đều nắm bắt chính xác tiến độ, vai trò và yêu cầu kỹ thuật của Đồ án 1.*
+> **Cập nhật Snapshot: 05/12/2026 (Asia/Ho_Chi_Minh).**
 
-> **Cập nhật 29/11/2026 (Sprint 6):** Đã rà soát chéo và hợp nhất lên `develop` các PR **#50** (cổng CI PostgreSQL + coverage #16), **#38** (ràng buộc retest target sau `RESOLVED` #9) và **#51** (cải tiến UI/UX `QuickFilterBar`, `ProgressSummary`, `ToastProvider`, split dialog). Hoàn thiện tài liệu chốt quyết định nghiệp vụ (#3), bộ Prompt Engineering đầy đủ Sprint 1–6 (#39) và bản thảo Báo cáo Đồ án 1 (#42) phối hợp ghép cùng phần CSDL/SQA của Đức Huy (#43) trước mốc **01/12/2026**; báo cáo tiến độ Đợt 6 nộp ngày **06/12/2026**.
+## Hiện trạng, Sản phẩm & Lịch trình (05/12/2026)
 
-> **Cập nhật 22/11/2026:** Báo cáo tiến độ Sprint 5 (09/11–22/11) `reports/Nhom05_20261122.md/.docx/.pdf` đã được chuẩn bị theo mẫu chuẩn và sẵn sàng nộp trước 23:59 hôm nay. Người dùng xác nhận ngày 22/11 đã nộp Đợt 3 (`25/10`) và Đợt 4 (`08/11`). Sprint 6 bắt đầu ngày 23/11 (hoàn thiện bộ Prompt Engineering trước 24/11, bản thảo báo cáo trước 01/12, báo cáo tiến độ Đợt 6 vào 06/12). Các trạng thái có ngày bên dưới là lịch sử.
+- **Sản phẩm & Kho chính thức:** Hệ thống **ReqQuality** ([`thqhuong/ReqQuality`](https://github.com/thqhuong/ReqQuality), nhánh `develop` & `main` đã đồng bộ cuối Sprint 6) — `React + TypeScript + Vite/Tailwind`, `NestJS REST API`, `PostgreSQL/Prisma`; demo dự kiến **Vercel + Render + Supabase**. *(Lưu ý cứng: không đưa RAG/AI, GitHub CI dashboard hay code coverage thành tính năng sản phẩm; xem [`Noi Dung.md`](./Noi%20Dung.md)).*
+- **Các đầu ra đi kèm:** Bộ Prompt Engineering Sprint 1–6 (`docs/prompts/`, `#39` v2.1), Báo cáo tiến độ định kỳ 2 tuần/lần (`Nhom05_YYYYMMDD.pdf`), Báo cáo tổng kết Đồ án 1 (bản thảo `v1.2`), Slide & Video thuyết minh.
+- **Tiến độ mã nguồn & Báo cáo:**
+  - Đã hợp nhất lên `develop`: PR `#50` (`#16`), PR `#38` (`#9`), PR `#51` (UI/UX), PR `#52` (`#3`, `#39`, `#42`), PR `#53` (`#43` & review `#42`), PR `#54` (`#17` kiểm chứng Req–TC), PR `#55` (`#40` Dashboard/Notif/Export). Bộ kiểm thử CI: Backend `138/138` (`98,92%` lines), Frontend `147/147` (`93,77%` lines), Docker E2E PASS.
+  - **Báo cáo định kỳ:** Đợt 1–5 (`27/09`, `11/10`, `25/10`, `08/11`, `22/11`) đã nộp; Đợt 6 (`Nhom05_20261206.md/.docx/.pdf`) đã hoàn tất theo chuẩn, sẵn sàng upload lên Google Drive GVHD trước 23:59 `06/12`.
+  - **GitHub Issues còn mở (Sprint 6–8):** Sprint 6 (`8/10` Done, còn `#41` của Đức Huy và `#44` chờ chốt sau `#41` + upload Đợt 6) · Sprint 7 (`#45`, `#46`, `#47`) · Sprint 8 (`#48`, `#49`).
 
-> **Cập nhật 08/11/2026:** Hôm nay chốt Sprint 4 (26/10–08/11), hạn báo cáo 23:59 Asia/Saigon. Quốc Hướng đã hoàn thiện phần triển khai và kiểm chứng cục bộ; đọc [bàn giao Sprint 4](./docs/sprints/SPRINT4_HANDOFF_20261108.md) khi tiếp tục #11/#13/#14/#18. Báo cáo `reports/Nhom05_20261108.*` được chuẩn bị, chưa có bằng chứng nộp hoặc review Đức Huy. Sprint 5 bắt đầu 09/11, báo cáo tiếp theo 22/11; bộ prompt hoàn thiện trước 24/11. Các trạng thái có ngày bên dưới là lịch sử.
-
-> **Trạng thái hiện hành ngày 14/10/2026:** Người dùng xác nhận đã nộp báo cáo lần 2 ngày 11/10 đúng bộ `reports/Nhom05_20261011.*` đang lưu; giữ nguyên các bản này. Ngày 14/10 là ngày xác nhận, không phải ngày thực nộp và không xác nhận nghiệm thu kỹ thuật. Phạm vi theo [Noi Dung.md](./Noi%20Dung.md); hình thức theo DOCX submitted lần 1; trạng thái và lịch nộp theo [reports/README.md](./reports/README.md).
+| Mốc hạn | Giai đoạn / Issue | Việc cần hoàn tất |
+| :---: | :--- | :--- |
+| **06/12** | Chốt Sprint 6 (`#41`, `#44`) | Đức Huy hoàn tất `#41` (E2E + bảng SQA), review chéo & nộp Báo cáo Đợt 6 (`Nhom05_20261206.pdf`) lên Drive `@uit.edu.vn`. |
+| **08/12** | Sprint 7 (`#45`) | Triển khai môi trường demo live trên **Vercel + Render + Supabase** và chạy checklist sau triển khai. |
+| **20/12** | Chốt Sprint 7 (`#46`, `#47`) | UAT/kịch bản dự phòng local, hoàn thiện Slide, Video, HDSD & nộp Báo cáo Đợt 7 (`Nhom05_20261220.pdf`). |
+| **26/12** | Kết thúc Sprint 8 (`#48`, `#49`) | Tự rà soát traceability, test hệ thống cuối, hoàn thiện Báo cáo cuối kỳ, đóng gói & nộp Đợt 8 (`Nhom05_20261226.pdf`). |
 
 ---
 
