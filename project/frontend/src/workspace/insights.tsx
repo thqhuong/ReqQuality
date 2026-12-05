@@ -6,11 +6,12 @@ import {
   Bell,
   CheckCheck,
   Download,
+  FileCode2,
   GitBranch,
   Printer,
   ShieldCheck,
 } from "lucide-react";
-import { api, items, post } from "../lib/api";
+import { api, items, Page, post, queryString } from "../lib/api";
 import { Defect, Requirement, date } from "../lib/domain";
 import { useAction, useResource } from "../lib/hooks";
 import { useProject } from "../lib/session";
@@ -26,13 +27,16 @@ import {
   Pagination,
   Panel,
   ProgressSummary,
+  QuickFilterBar,
   SearchBox,
+  useToast,
 } from "./ui";
 
 interface Metrics {
   totalRequirements: number;
   baselinedRequirements: number;
   coveredRequirements: number;
+  baselineCoveredRequirements?: number;
   verifiedRequirements: number;
   orphanRequirements: number;
   suspectLinks: number;
@@ -353,6 +357,16 @@ export function DashboardPage() {
                       {data.verifiedRequirements}/{data.baselinedRequirements}
                     </dd>
                   </div>
+                  <div>
+                    <dt>Độ bao phủ baseline</dt>
+                    <dd>
+                      {data.baselineCoverageRate == null
+                        ? "Chưa có dữ liệu"
+                        : data.baselineCoveredRequirements != null
+                          ? `${percentage(data.baselineCoverageRate)} (${data.baselineCoveredRequirements}/${data.baselinedRequirements})`
+                          : percentage(data.baselineCoverageRate)}
+                    </dd>
+                  </div>
                 </dl>
               </Panel>
             </div>
@@ -637,14 +651,31 @@ function MatrixTable({ rows }: { rows: MatrixRow[] }) {
 }
 export function NotificationsPage() {
   const project = useProject();
+  const toast = useToast();
   const [page, setPage] = useState(1);
-  const result = useResource<Notification>("notifications", { page });
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const result = useResource<Notification>("notifications", {
+    page,
+    ...(unreadOnly ? { unreadOnly: "true" } : {}),
+  });
+  const unreadCount = (
+    result.data as (Page<Notification> & { unreadCount?: number }) | undefined
+  )?.unreadCount;
   const action = useAction((id: string) =>
     post(
       `/projects/${project.id}/notifications/${id === "all" ? "read-all" : `${id}/read`}`,
       {},
     ),
   );
+  const markRead = (id: string) =>
+    action.mutate(id, {
+      onSuccess: () =>
+        toast(
+          id === "all"
+            ? "Đã đánh dấu tất cả thông báo đã đọc."
+            : "Đã đánh dấu thông báo đã đọc.",
+        ),
+    });
   const paths: Record<string, string> = {
     requirement: "requirements",
     testCase: "test-cases",
@@ -666,12 +697,36 @@ export function NotificationsPage() {
         actions={
           <Button
             disabled={action.isPending}
-            onClick={() => action.mutate("all")}
+            onClick={() => markRead("all")}
           >
             <CheckCheck size={16} />
             Đánh dấu tất cả đã đọc
           </Button>
         }
+      />
+      <QuickFilterBar
+        label="Lọc thông báo"
+        items={[
+          {
+            key: "all",
+            label: "Tất cả",
+            active: !unreadOnly,
+            onClick: () => {
+              setUnreadOnly(false);
+              setPage(1);
+            },
+          },
+          {
+            key: "unread",
+            label: "Chưa đọc",
+            count: unreadCount,
+            active: unreadOnly,
+            onClick: () => {
+              setUnreadOnly(true);
+              setPage(1);
+            },
+          },
+        ]}
       />
       <ErrorBox
         error={result.error || action.error}
@@ -680,7 +735,11 @@ export function NotificationsPage() {
       {result.isPending ? (
         <Loading />
       ) : !items(result.data).length ? (
-        <Empty title="Chưa có thông báo" />
+        <Empty
+          title={
+            unreadOnly ? "Không có thông báo chưa đọc" : "Chưa có thông báo"
+          }
+        />
       ) : (
         <div className="panel notification-list">
           {items(result.data).map((n) => (
@@ -702,7 +761,7 @@ export function NotificationsPage() {
                     <Button
                       kind="ghost"
                       disabled={action.isPending}
-                      onClick={() => action.mutate(n.id)}
+                      onClick={() => markRead(n.id)}
                     >
                       Đã đọc
                     </Button>
@@ -719,28 +778,40 @@ export function NotificationsPage() {
 }
 export function ReportsPage() {
   const project = useProject();
+  const toast = useToast();
   const result = useMetrics();
   const matrix = useQuery({
     queryKey: ["project", project.id, "traceability"],
     queryFn: () => api<Matrix>(`/projects/${project.id}/traceability`),
   });
+  const [resource, setResource] = useState<
+    "traceability" | "requirements" | "defects"
+  >("traceability");
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
-  const download = async () => {
+  const download = async (format: "csv" | "html") => {
     setBusy(true);
     setError(null);
     try {
-      const csv = await api<string>(
-        `/projects/${project.id}/export?format=csv`,
+      const content = await api<string>(
+        `/projects/${project.id}/export${queryString({ format, resource })}`,
       );
       const url = URL.createObjectURL(
-        new Blob([csv], { type: "text/csv;charset=utf-8" }),
+        new Blob([content], {
+          type:
+            format === "csv"
+              ? "text/csv;charset=utf-8"
+              : "text/html;charset=utf-8",
+        }),
       );
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${project.key}-traceability.csv`;
+      a.download = `${project.key}-${resource}.${format}`;
       a.click();
       URL.revokeObjectURL(url);
+      toast(
+        format === "csv" ? "Đã xuất báo cáo CSV." : "Đã xuất báo cáo HTML.",
+      );
     } catch (e) {
       setError(e);
     } finally {
@@ -755,9 +826,27 @@ export function ReportsPage() {
         description={`${project.key} · ${project.name} · ${new Date().toLocaleDateString("vi-VN")}`}
         actions={
           <>
-            <Button disabled={busy} onClick={download}>
+            <select
+              className="report-resource-select"
+              aria-label="Dữ liệu xuất"
+              value={resource}
+              onChange={(e) =>
+                setResource(
+                  e.target.value as "traceability" | "requirements" | "defects",
+                )
+              }
+            >
+              <option value="traceability">Ma trận truy vết</option>
+              <option value="requirements">Danh sách yêu cầu</option>
+              <option value="defects">Danh sách lỗi</option>
+            </select>
+            <Button disabled={busy} onClick={() => download("csv")}>
               <Download size={16} />
               {busy ? "Đang xuất…" : "Xuất CSV"}
+            </Button>
+            <Button disabled={busy} onClick={() => download("html")}>
+              <FileCode2 size={16} />
+              Xuất HTML
             </Button>
             <Button
               kind="primary"
@@ -781,6 +870,10 @@ export function ReportsPage() {
       {result.data && (
         <Panel title="Thời gian xử lý lỗi">
           <dl className="stat-list">
+            <div>
+              <dt>Độ bao phủ baseline</dt>
+              <dd>{percentage(result.data.baselineCoverageRate)}</dd>
+            </div>
             <div>
               <dt>Thời gian xử lý trung bình</dt>
               <dd>
@@ -816,6 +909,11 @@ export function ReportsPage() {
           <dd>
             Số yêu cầu đang hoạt động có ít nhất một ca kiểm thử liên kết / tổng
             yêu cầu đang hoạt động.
+          </dd>
+          <dt>Độ bao phủ baseline</dt>
+          <dd>
+            Số yêu cầu đã duyệt baseline có ít nhất một ca kiểm thử liên kết /
+            tổng yêu cầu đã duyệt baseline.
           </dd>
           <dt>Tỷ lệ đạt</dt>
           <dd>
