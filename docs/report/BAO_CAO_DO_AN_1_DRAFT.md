@@ -1,16 +1,16 @@
-# BÁO CÁO ĐỒ ÁN 1 (BẢN THẢO HỢP NHẤT — ISSUE #42 & #43)
+# BÁO CÁO ĐỒ ÁN 1 (BẢN THẢO HỢP NHẤT — SPRINT 6)
 
 **Đề tài (STT 119):** Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (**ReqQuality**)
 
 | Thông tin kiểm soát tài liệu | Chi tiết |
 | --- | --- |
 | **Document ID** | `DOC-REPORT-DA1-DRAFT` |
-| **Phiên bản** | `1.1` (Bản thảo hợp nhất `#42` & `#43` ngày `04/12/2026` — chờ ghép số liệu `#17`/`#41` và demo Sprint 7) |
+| **Phiên bản** | `1.2` (Cập nhật ngày `05/12/2026` sau khi hợp nhất `#17` PR `#54` và `#40` PR `#55`) |
 | **Môn học** | Đồ án 1 (`SE121`) — Khoa Kỹ thuật Phần mềm, ĐH Công nghệ Thông tin (UIT – VNUHCM) |
 | **Nhóm thực hiện** | **Nhóm 05**: Trần Hữu Quốc Hướng (`24520644` — Trưởng nhóm) & Nguyễn Lê Đức Huy (`24520680` — Đồng phát triển) |
 | **Giảng viên hướng dẫn** | ThS. Võ Tuấn Kiệt (`kietvt@uit.edu.vn`) |
 | **Thời gian thực hiện** | `07/09/2026 – 26/12/2026` (8 Sprint) |
-| **Tình trạng ghép phần** | Đã hoàn thiện phần `#42` (Chương 1–4.3, 5.1, 6 — Quốc Hướng), review chéo `#42` và ghép đầy đủ phần `#43` (Mục 4.4–4.5, 5.2–5.4 — Đức Huy); chờ cập nhật kết quả `#17`/`#41` cuối Sprint 6 và số liệu deploy/UAT Sprint 7 |
+| **Tình trạng ghép phần** | Đã hoàn thiện và review chéo phần `#42` & `#43` (`v1.1`), ghép số liệu kiểm chứng `#17` (PR `#54`) và `#40` (PR `#55`); chờ Đức Huy chốt bảng chỉ số SQA cuối `#41` và ghép kết quả deploy/UAT Sprint 7–8 |
 
 ---
 
@@ -455,7 +455,7 @@ Toàn bộ các phân hệ chức năng cốt lõi của Đồ án 1 đã đư�
 2. **Quản lý Yêu cầu & Phiên bản:** Tạo/sửa FR/NFR/User Story, gỡ người phụ trách (`assignedToId: null`), lưu nháp không làm thay đổi baseline, gửi duyệt/phê duyệt baseline, lịch sử và so sánh 6 trường giữa các snapshot (`requirements.tsx`).
 3. **Quản lý Kiểm thử & Truy vết:** Quản lý `TestPlan`/`TestCase` với bảo toàn membership lịch sử (`ARCHIVED`/`DEPRECATED`), liên kết nhiều–nhiều, rà soát từng liên kết sau khi baseline đổi, ghi nhận `TestExecution` kèm hộp thoại chia 2 cột trực quan (`testing.tsx`).
 4. **Quản lý Lỗi (Defect Tracking) & Retest:** Tạo lỗi từ `FAILED` hoặc thủ công, phân công/xử lý/từ chối lỗi, cưỡng chế chọn mục tiêu xác minh sau lần `RESOLVED` gần nhất (`defects.service.ts`), retest đóng/mở lại lỗi trong transaction `Serializable`.
-5. **Dashboard, Thông báo, Export & Tinh chỉnh UI/UX:** Thẻ chỉ số tiến độ, dải tóm tắt xác minh ma trận truy vết (`insights.tsx`), chip lọc nhanh 1 chạm (`QuickFilterBar`), thông báo `ToastProvider`, trung tâm thông báo và xuất CSV (chống CSV formula injection)/HTML in báo cáo (`export.tsx`).
+5. **Dashboard, Thông báo, Export & Tinh chỉnh UI/UX:** Thẻ chỉ số tiến độ kèm `baselineCoverageRate` (giữ `Chưa có dữ liệu` khi thiếu mẫu số), dải tóm tắt xác minh ma trận truy vết (`insights.tsx`), chip lọc nhanh 1 chạm (`QuickFilterBar`), thông báo `ToastProvider`, trung tâm thông báo lọc `Tất cả`/`Chưa đọc` kèm badge trên topbar (`notifications.module.ts`, `App.tsx`) và xuất báo cáo đa tài nguyên CSV/HTML kèm in PDF (`exports.module.ts`).
 
 ### 5.2. Cơ sở Đảm bảo Chất lượng (SQA), Mô hình ISO/IEC 25010:2011 và Vòng đời Defect *(Issue #43)*
 
@@ -504,7 +504,7 @@ stateDiagram-v2
 
 ### 5.3. Kết quả Triển khai Kiểm thử và Cổng CI *(Issue #43)*
 
-Toàn bộ kết quả dưới đây là số liệu đo kiểm thực tế đã ghi nhận trong các biên bản SQA từ `12/11/2026` đến `28/11/2026` (phân biệt rõ giữa môi trường local Windows và GitHub Actions Linux runner):
+Toàn bộ kết quả dưới đây là số liệu đo kiểm thực tế đã ghi nhận trong các biên bản SQA và CI từ `12/11/2026` đến `05/12/2026` (phân biệt rõ giữa môi trường local Windows và GitHub Actions Linux runner):
 
 | Đợt kiểm chứng (PR / Ngày) | Phạm vi & Môi trường thực thi | Kết quả định lượng đạt được | Giới hạn / Trạng thái |
 | --- | --- | --- | --- |
@@ -513,35 +513,37 @@ Toàn bộ kết quả dưới đây là số liệu đo kiểm thực tế đã
 | **Bảo mật Dependency Production** (Issue `#7`, PR `#22` & `#36`, `16–17/11/2026`) | Windows local + lockfile Backend/Frontend | Xử lý **6 cảnh báo** backend production (`4 moderate, 2 high`: `multer`, `@nestjs/platform-express`, `body-parser`, `js-yaml`, `qs`) về **0 vulnerabilities** (`npm audit --omit=dev`) ở cả BE & FE; Backend **100/100** (Lines `98,10%`, Branches `90,34%`); khóa exact versions | PASS; 13 cảnh báo còn lại chỉ nằm ở `devDependencies` không đóng gói vào image runtime ([ISSUE_7_DEPENDENCY_AUDIT.md](../sqa/ISSUE_7_DEPENDENCY_AUDIT.md)) |
 | **Kiểm chứng Retest sau `RESOLVED`** (Issue `#9`, PR `#38`, `22/11/2026`) | Windows local (`PostgreSQL 15.19`), tái hiện RED trước sửa → GREEN sau sửa | Backend **129/129** (8 suite, **51 PostgreSQL integration**, 0 skip; Lines **98,80%**, Statements **98,09%**, Functions **99,57%**, Branches **91,74%**); Frontend **141/141** (8 suite, 0 skip; Lines **94,86%**, Branches **88,71%**) | Đã merge PR `#38` vào `develop` và PASS CI live ([ISSUE_9_RETEST_TARGET.md](../sqa/ISSUE_9_RETEST_TARGET.md)) |
 | **Cổng CI PostgreSQL & Zero-Skip Coverage** (Issue `#16`, PR `#50`, `24/11/2026`) | `.github/workflows/ci.yml` (`postgres:15-alpine`, `REQUIRE_INTEGRATION_DB=true`) | **5/5 kịch bản âm tính** (`missing URL`, `non-_test DB`, `unreachable DB`, `strict Jest no-DB`, `unit-only gate`) fail đúng (`exit 1`); Backend **125/125** (Lines `98,45%`, Branches `90,84%`), Frontend **140/140** (Lines `94,86%`, Branches `88,71%`) | Đã merge PR `#50` và khóa cổng CI bắt buộc trên repo ([ISSUE_16_CI_POSTGRES_COVERAGE.md](../sqa/ISSUE_16_CI_POSTGRES_COVERAGE.md)) |
-| **UI/UX Refinement & Hợp nhất Sprint 6** (PR `#51` & `#52`, `25–28/11/2026`) | Local `feat/ui-ux-refinement` + GitHub Actions Ubuntu (`46174683269`, `46174683326`, `46175413791`) | Frontend local **144/144** (8 suite, 0 skip; Lines **93,86%**, Statements **93,28%**, Functions **89,39%**, Branches **87,26%**); trực quan Desktop `1440px`, Dark Mode & Mobile `390px` (0 lỗi console); CI BE+FE (`46175413791`) & Docker E2E (`46174683326`) đều **success** | Đã hợp nhất trên `develop` (`118d18d`); chờ biên bản `#17` & `#41` trên SHA cuối ([2026-11-25-ui-ux-refinement.md](../prompts/2026-11-25-ui-ux-refinement.md)) |
+| **UI/UX Refinement & Hợp nhất Sprint 6** (PR `#51` & `#52`, `25–28/11/2026`) | Local `feat/ui-ux-refinement` + GitHub Actions Ubuntu (`46174683269`, `46174683326`, `46175413791`) | Frontend local **144/144** (8 suite, 0 skip; Lines **93,86%**, Statements **93,28%**, Functions **89,39%**, Branches **87,26%**); trực quan Desktop `1440px`, Dark Mode & Mobile `390px` (0 lỗi console); CI BE+FE (`46175413791`) & Docker E2E (`46174683326`) đều **success** | Đã hợp nhất trên `develop` (`118d18d`) ([2026-11-25-ui-ux-refinement.md](../prompts/2026-11-25-ui-ux-refinement.md)) |
+| **Kiểm chứng Requirement–Test Case** (Issue `#17`, PR `#54`, `04–05/12/2026`) | Windows `PostgreSQL 15.19` + GitHub Actions CI (`47249005421`) & Docker E2E (`47249005545`) | Bổ sung 6 ca `Q17-01..Q17-06`; Backend **135/135** (9 suite, **57 PostgreSQL integration**, 0 skip; Lines **98,91%**, Branches **92,21%**); Frontend **145/145** (8 suite, 0 skip); `SHA256SUMS.json` cho 11 tệp bằng chứng | Đã review chéo, merge PR `#54` (`8d9c4fd`) và đóng `#17` ([ISSUE_17_REQ_TC_VERIFICATION.md](../sqa/ISSUE_17_REQ_TC_VERIFICATION.md)) |
+| **Dashboard, Thông báo & Export** (Issue `#40`, PR `#55`, `05/12/2026`) | GitHub Actions CI (`47484881324`) & Docker E2E (`47484881457`) | Hiển thị `baselineCoverageRate`, xuất HTML/CSV 3 tài nguyên, lọc `unreadOnly` + badge topbar; Backend **138/138** (9 suite, 0 skip; Lines **98,92%**, Branches **92,25%**); Frontend **147/147** (8 suite, 0 skip; Lines **93,77%**, Branches **87,14%**) | Đã merge PR `#55` (`26556e9`) và đóng `#40` |
 
-### 5.4. Tổng hợp Chỉ số Chất lượng và Đánh giá Ngưỡng Nghiệm thu *(Issue #43)*
+### 5.4. Tổng hợp Chỉ số Chất lượng và Đánh giá Ngưỡng Nghiệm thu *(Issue #43, cập nhật #40)*
 
 Phạm vi đo coverage được giữ cố định trong `jest.config.cjs` (Backend: `src/**/*.ts` loại `main.ts`, `*.dto.ts`, `prisma/**`, `*.spec.ts`; Frontend: `src/**/*.{ts,tsx}` loại `*.d.ts`, `test/**`, `main.tsx`) và ngưỡng kiểm soát `>= 70%` ở cả 4 chỉ số:
 
-| Tiêu chí / Chỉ số chất lượng | Mục tiêu đề ra (`SQA_ISO25010` / Đề cương) | Giá trị thực đo mới nhất đã ghi nhận | Đánh giá hiện trạng (`04/12/2026`) |
+| Tiêu chí / Chỉ số chất lượng | Mục tiêu đề ra (`SQA_ISO25010` / Đề cương) | Giá trị thực đo mới nhất đã ghi nhận | Đánh giá hiện trạng (`05/12/2026`) |
 | --- | --- | --- | --- |
-| **Backend Coverage (Lines / Branches / Functions / Statements)** | $\ge 70\%$ cả 4 chỉ số | **98,80% / 91,74% / 99,57% / 98,09%** (`129/129` test, `51` PostgreSQL integration, PR `#38` trên `develop`) | **Vượt ngưỡng** (được cổng CI `verify-ci-results.cjs` kiểm tra mỗi PR/push) |
-| **Frontend Coverage (Lines / Branches / Functions / Statements)** | $\ge 70\%$ cả 4 chỉ số | **93,86% / 87,26% / 89,39% / 93,28%** (`144/144` test, 8/8 suite, PR `#51` trên `develop`) | **Vượt ngưỡng** |
+| **Backend Coverage (Lines / Branches / Functions / Statements)** | $\ge 70\%$ cả 4 chỉ số | **98,92% / 92,25% / 99,57% / 98,20%** (`138/138` test, `9/9` suite, PR `#55` trên `develop`) | **Vượt ngưỡng** (được cổng CI `verify-ci-results.cjs` kiểm tra mỗi PR/push) |
+| **Frontend Coverage (Lines / Branches / Functions / Statements)** | $\ge 70\%$ cả 4 chỉ số | **93,77% / 87,14% / 89,35% / 93,21%** (`147/147` test, `8/8` suite, PR `#55` trên `develop`) | **Vượt ngưỡng** |
 | **Chặn bỏ qua kiểm thử (Zero-Skip Gate)** | `0` suite/test bị skip ngầm trên CI | **0 skipped** trên cả Backend CI, Frontend CI và Playwright Docker E2E | **Đạt** |
 | **Lỗ hổng bảo mật Production (`npm audit --omit=dev`)** | `0` cảnh báo `high/critical/moderate` ở runtime | **0 vulnerabilities** trên cả Backend và Frontend | **Đạt** |
 | **Tính toàn vẹn CSDL & Seed lặp** | 12 SQL constraints hoạt động; seed không nhân bản dữ liệu | **12/12 constraints** verified; **16/16 bảng** khớp SHA-256 qua seed lặp & restart container | **Đạt** |
-| **Kiểm thử luồng Docker E2E qua Nginx** | Chạy thông suốt 3 vai trò qua reverse proxy | **3/3 kịch bản E2E PASS** (`26,9s`, workflow `46174683326` ngày `28/11/2026`) | **Đạt trên CI runner** |
-| **Biên bản AC Requirement–TestCase (`#17`) & Tích hợp toàn luồng (`#41`)** | Chốt mapping AC trên SHA cuối + tổng hợp số liệu Dashboard/Export/Notification | Đã chạy bộ test thành phần & CI xanh trên `develop` (`118d18d`); **chưa chốt biên bản tổng hợp `#17`/`#41`** | **Đang thực hiện trong Sprint 6 (hạn `06/12`)** |
+| **Kiểm thử luồng Docker E2E qua Nginx** | Chạy thông suốt 3 vai trò qua reverse proxy | **3/3 kịch bản E2E PASS** (workflow `47484881457` ngày `05/12/2026`) | **Đạt trên CI runner** |
+| **Biên bản AC `#17`, `#40` & Tích hợp toàn luồng `#41`** | Chốt `#17`, `#40` và tổng hợp SQA toàn luồng `#41` | Đã hoàn thành và đóng `#17` (PR `#54`) & `#40` (PR `#55`); **chờ Đức Huy chốt `#41` cuối Sprint 6** | **`#17`, `#40` Đạt; `#41` đang thực hiện (hạn `06/12`)** |
 | **Triển khai Cloud (`Vercel/Render/Supabase`) & UAT cuối kỳ** | Hệ thống chạy online + tối đa `2` lỗi Minor, `0` Blocker/Critical | Chưa triển khai môi trường cloud & UAT chính thức | **Kế hoạch Sprint 7 (`07/12–20/12`) & Sprint 8 (`21/12–26/12`)** |
 
-*(Ghi chú: Số liệu thực đo của Dashboard trên dữ liệu mẫu/UAT sẽ được bổ sung từ biên bản Issue `#41` và đợt UAT Sprint 7; không nội suy hoặc gán chỉ số chưa đo).*
+*(Ghi chú: Số liệu thực đo của Dashboard trên dữ liệu mẫu/UAT sẽ được bổ sung sau khi hoàn tất Issue `#41` và đợt UAT Sprint 7; không nội suy hoặc gán chỉ số chưa đo).*
 
 ---
 
 ## Chương 6: Kết luận và Hướng phát triển
 
 ### 6.1. Đánh giá kết quả đạt được
-Tính đến ngày `04/12/2026` (tuần cuối Sprint 6), hệ thống **ReqQuality** đã hoàn thành toàn bộ luồng nghiệp vụ cốt lõi theo đề cương Đồ án 1: quản lý dự án/RBAC, phiên bản yêu cầu & phê duyệt baseline, liên kết nhiều–nhiều kèm phát hiện suspect link, lưu snapshot execution bất biến, vòng đời lỗi có kiểm soát thứ tự retest, ma trận truy vết hai chiều, dashboard chỉ số trung thực và xuất CSV/HTML. Thiết kế CSDL (15 bảng, 12 ràng buộc SQL bổ sung), kiến trúc bảo mật JWT/RBAC và quy trình SQA đã được hoàn thiện đồng bộ cùng bản thảo báo cáo (`#42` & `#43`); bộ kiểm thử tích hợp PostgreSQL thật, Docker runtime và cổng CI zero-skip đều đạt coverage trên `87%–98%` (vượt mục tiêu `>= 70%`).
+Tính đến ngày `05/12/2026` (cuối Sprint 6), hệ thống **ReqQuality** đã hoàn thành toàn bộ luồng nghiệp vụ cốt lõi theo đề cương Đồ án 1: quản lý dự án/RBAC, phiên bản yêu cầu & phê duyệt baseline, liên kết nhiều–nhiều kèm phát hiện suspect link, lưu snapshot execution bất biến, vòng đời lỗi có kiểm soát thứ tự retest, ma trận truy vết hai chiều, dashboard chỉ số trung thực (gồm `baselineCoverageRate`), trung tâm thông báo (`unreadOnly`/`unreadCount`) và xuất đa tài nguyên CSV/HTML. Thiết kế CSDL (15 bảng, 12 ràng buộc SQL bổ sung), kiến trúc bảo mật JWT/RBAC, kiểm chứng `#17`, `#40` và quy trình SQA đã được hoàn thiện đồng bộ cùng bản thảo báo cáo (`#42` & `#43`); bộ kiểm thử tích hợp PostgreSQL thật (`138/138`), Frontend (`147/147`), Docker runtime và cổng CI zero-skip đều đạt coverage `87%–99%` (vượt mục tiêu `>= 70%`).
 
 ### 6.2. Hạn chế hiện tại và kế hoạch hoàn tất Sprint 6–8
-1. Cần hoàn tất kiểm chứng & biên bản mapping AC Requirement–Test Case (`#17`), rà soát Dashboard/Thông báo/Export (`#40`), kiểm thử tích hợp tổng thể (`#41`) và xuất báo cáo tiến độ Đợt 6 (`#44`) trước `23:59` ngày `06/12/2026`.
-2. Môi trường triển khai trực tuyến trên Vercel, Render và Supabase sẽ được thiết lập và kiểm chứng UAT trong Sprint 7 (trước `08/12/2026` theo Issue `#45`), kèm bộ script Docker/local dự phòng (`#46`).
+1. Cần hoàn tất kiểm thử tích hợp toàn luồng & bảng tổng hợp SQA (`#41` — Đức Huy) và nộp báo cáo tiến độ Đợt 6 (`#44`) trước `23:59` ngày `06/12/2026`.
+2. Môi trường triển khai trực tuyến trên Vercel, Render và Supabase sẽ được thiết lập và kiểm chứng trong Sprint 7 (trước `08/12/2026` theo Issue `#45`), kèm UAT và kịch bản Docker/local dự phòng (`#46`).
 3. Một số giới hạn cố ý giữ theo phạm vi Đồ án 1 (như PM có thể tự duyệt baseline trong nhóm nhỏ, chưa hỗ trợ gửi email mời thành viên) được tài liệu hóa rõ ràng tại [BUSINESS_DECISIONS_ISSUE_3.md](../srs/BUSINESS_DECISIONS_ISSUE_3.md).
 
 ### 6.3. Hướng phát triển lên Đồ án 2 (`DevQualityOps`)
