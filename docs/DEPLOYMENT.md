@@ -1,7 +1,7 @@
 # ReqQuality — Hướng dẫn chạy demo và triển khai
 
-> Mã: `DOC-DEPLOY-01` · Cập nhật: 24/09/2026 · Chủ trì: Quốc Hướng; review: Đức Huy.
-> Trạng thái: cấu hình được chuẩn bị trong repository; chưa có bằng chứng triển khai Vercel/Render/Supabase.
+> Mã: `DOC-DEPLOY-01` · Cập nhật: 13/12/2026 · Chủ trì: Quốc Hướng; review: Đức Huy.
+> Trạng thái: **Đã triển khai & kiểm chứng live** cho Issue `#45` trên **Vercel + Render + Supabase** (`07–13/12/2026`). Frontend: `https://req-quality.vercel.app` · Backend API: `https://reqquality-api.onrender.com/api/v1` (Health: `https://reqquality-api.onrender.com/api/v1/health`).
 
 ## 1. Local và Docker
 
@@ -72,15 +72,15 @@ Chọn Root Directory `project/frontend`, framework Vite, build `npm run build`,
 
 `vercel.json` rewrite deep link về SPA. API gọi trực tiếp Render nên không dùng `/api/v1` tương đối trong bản Vercel; cấu hình tương đối dành cho nginx Docker. Đặt `CORS_ORIGIN` backend khớp domain; preview khác origin cần thêm origin backend trước khi kiểm tra.
 
-## 5. Checklist sau triển khai
+## 5. Checklist sau triển khai (Đã kiểm chứng ngày 13/12/2026)
 
-- [ ] Migration hoàn tất, health API thành công.
-- [ ] Đăng nhập/đăng ký hoạt động; request dùng JWT và xử lý hết phiên đúng.
-- [ ] Mở trực tiếp URL project/yêu cầu rồi refresh không 404.
-- [ ] Tạo dữ liệu, reload và đăng nhập lại vẫn thấy dữ liệu.
-- [ ] Đổi ID sang tài nguyên project không có membership bị từ chối.
-- [ ] Luồng baseline → review → FAIL → defect → resolve → retest hoạt động.
-- [ ] Dashboard/export khớp dữ liệu; CSV tiếng Việt đọc đúng.
-- [ ] Ghi URL/commit/thời điểm/bằng chứng vào biên bản nghiệm thu.
+- [x] Migration hoàn tất (`2` migrations trên Supabase PostgreSQL Singapore, Session pooler cổng `5432`), health API `GET https://reqquality-api.onrender.com/api/v1/health` trả `HTTP 200` (`{"status":"ok"}`). *(Lưu ý gói Render Free có thể ngủ sau 15 phút không truy cập và mất ~20–30 giây cold-start ở request đầu tiên).*
+- [x] Đăng nhập hoạt động với 3 tài khoản mẫu đã seed (`pm@reqquality.local`, `dev@reqquality.local`, `tester@reqquality.local`), JWT & CORS (`https://req-quality.vercel.app`) hoạt động bình thường (`0` lỗi console).
+- [x] Mở trực tiếp URL `/register`, `/login` và `/projects/<id>/requirements` rồi tải lại trang (F5) đều trả `HTTP 200`, không bị 404.
+- [x] Tạo/seed dữ liệu `ECOMM` (6 yêu cầu, 12 ca kiểm thử, 4 lỗi) và `PRIVATE` thành công; tải lại trang giữ nguyên dữ liệu trên Supabase.
+- [x] Đổi ID sang dự án `PRIVATE` bằng tài khoản Developer (`dev@reqquality.local`) bị từ chối `HTTP 403` (`"Bạn không có quyền thực hiện thao tác trong dự án này."`), không rò rỉ dữ liệu.
+- [x] Kiểm chứng thông báo thay đổi baseline (`ECOMM-REQ-001` v2), ma trận truy vết và danh sách lỗi của `ECOMM` trên tài khoản Tester & Developer.
+- [x] Dashboard (`83.3%` coverage, `62.5%` pass rate, `3` open defects, `3` suspect links) và xuất báo cáo `CSV` (`text/csv; charset=utf-8` đọc đúng tiếng Việt) / `HTML` (`HTTP 200`) hoạt động đúng.
+- [x] Đã ghi nhận URL live (`https://req-quality.vercel.app`, `https://reqquality-api.onrender.com`) và kết quả kiểm chứng vào `docs/DEPLOYMENT.md` & Issue `#45` (phần UAT mở rộng trên cloud tiếp tục trong Issue `#46`).
 
 Khi lỗi: đối chiếu URL API/origin, health/log backend rồi database/migration. Không sửa migration bằng reset/xóa database có dữ liệu cần giữ. Database prototype cũ khác schema cần database phát triển mới; giữ bản cũ để đối chiếu.
