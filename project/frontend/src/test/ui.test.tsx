@@ -261,6 +261,30 @@ test("search debounces input, clears immediately, and filter passes exact select
       jest.advanceTimersByTime(260);
     });
     expect(change).toHaveBeenCalledWith("Đơn hàng");
+    change.mockClear();
+    fireEvent.change(screen.getByLabelText("Tìm kiếm"), {
+      target: { value: "Thanh toán" },
+    });
+    expect(change).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByLabelText("Tìm kiếm"), { key: "Enter" });
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(change).toHaveBeenCalledWith("Thanh toán");
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
+    expect(change).toHaveBeenCalledTimes(1);
+    change.mockClear();
+    fireEvent.change(screen.getByLabelText("Tìm kiếm"), {
+      target: { value: "Giỏ hàng" },
+    });
+    expect(change).not.toHaveBeenCalled();
+    fireEvent.blur(screen.getByLabelText("Tìm kiếm"));
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(change).toHaveBeenCalledWith("Giỏ hàng");
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
+    expect(change).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole("button", { name: "Xóa từ khóa tìm kiếm" }));
     expect(change).toHaveBeenCalledWith("");
     fireEvent.change(screen.getByLabelText("Lọc"), {

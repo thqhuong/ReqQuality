@@ -57,6 +57,7 @@ test("demo navigation, keyboard dialogs and filtered CSV use persisted records",
     .getByRole("combobox", { name: "Lọc loại yêu cầu" })
     .selectOption("USER_STORY");
   await page.getByRole("textbox", { name: "Tìm kiếm" }).fill("Áp dụng");
+  await expect(page).toHaveURL(/search=/);
   await expect(
     page.getByRole("link", { name: "Áp dụng mã giảm giá", exact: true }),
   ).toBeVisible();

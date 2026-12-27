@@ -270,7 +270,7 @@ test("three project roles complete a persisted requirement, failure, fix and fre
       pm.getByRole("heading", { name: "Ma trận truy vết", exact: true }),
     ).toBeVisible();
     await expect(
-      pm.getByText("Đã xác minh", { exact: true }).first(),
+      pm.getByRole("table").getByText("Đã xác minh", { exact: true }).first(),
     ).toBeVisible();
     await pm.goto(requirementPath);
     await pm.getByRole("button", { name: "Chỉnh sửa", exact: true }).click();
@@ -285,7 +285,7 @@ test("three project roles complete a persisted requirement, failure, fix and fre
     await expect(form).not.toBeVisible();
     await pm.goto(`${projectPath}/traceability`);
     await expect(
-      pm.getByText("Đã xác minh", { exact: true }).first(),
+      pm.getByRole("table").getByText("Đã xác minh", { exact: true }).first(),
     ).toBeVisible();
     await pm.goto(requirementPath);
     await pm.getByRole("button", { name: "Gửi duyệt", exact: true }).click();
@@ -310,7 +310,9 @@ test("three project roles complete a persisted requirement, failure, fix and fre
       tester.getByRole("button", { name: "Thực thi", exact: true }),
     ).toBeEnabled();
     await pm.goto(`${projectPath}/traceability`);
-    await expect(pm.getByText("Đã xác minh", { exact: true })).toHaveCount(0);
+    await expect(
+      pm.getByRole("table").getByText("Đã xác minh", { exact: true }),
+    ).toHaveCount(0);
     await expect(
       pm.getByText("Chưa chạy", { exact: true }).first(),
     ).toBeVisible();

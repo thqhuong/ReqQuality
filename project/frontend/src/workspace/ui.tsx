@@ -242,6 +242,7 @@ export function SearchBox({
 }) {
   const [draft, setDraft] = useState(value);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pending = useRef<string | null>(null);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
 
@@ -255,6 +256,18 @@ export function SearchBox({
     };
   }, []);
 
+  const flush = () => {
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+    if (pending.current !== null) {
+      const next = pending.current;
+      pending.current = null;
+      onChangeRef.current(next);
+    }
+  };
+
   const update = (next: string) => {
     setDraft(next);
     if (timer.current) {
@@ -262,11 +275,14 @@ export function SearchBox({
       timer.current = null;
     }
     if (!next || debounceMs <= 0) {
+      pending.current = null;
       onChangeRef.current(next);
       return;
     }
+    pending.current = next;
     timer.current = setTimeout(() => {
       timer.current = null;
+      pending.current = null;
       onChangeRef.current(next);
     }, debounceMs);
   };
@@ -279,6 +295,10 @@ export function SearchBox({
         placeholder={placeholder}
         value={draft}
         onChange={(e) => update(e.target.value)}
+        onBlur={flush}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") flush();
+        }}
       />
       {draft && (
         <button
