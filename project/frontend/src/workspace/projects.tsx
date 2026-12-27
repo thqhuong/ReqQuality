@@ -159,7 +159,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
               <ArrowRight size={16} />
             </Button>
           </form>
-          <p className="text-small muted">
+          <p className="text-small muted auth-switch">
             {register ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
             <Link to={register ? "/login" : "/register"}>
               {register ? "Đăng nhập" : "Tạo tài khoản"}

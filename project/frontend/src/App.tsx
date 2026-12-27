@@ -20,7 +20,6 @@ import {
   Bell,
   Boxes,
   ChartNoAxesCombined,
-  ChevronDown,
   ChevronsLeftRight,
   ClipboardCheck,
   FileCheck2,
@@ -224,7 +223,6 @@ function ProjectShell() {
                 ))}
               </select>
             </div>
-            <ChevronDown size={14} />
           </div>
           <div className="nav-label">KHÔNG GIAN LÀM VIỆC</div>
           <nav>
