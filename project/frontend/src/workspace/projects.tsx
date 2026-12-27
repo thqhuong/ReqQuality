@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowRight,
   ChevronsLeftRight,
+  Eye,
+  EyeOff,
   Plus,
   ShieldCheck,
   Users,
@@ -15,6 +17,7 @@ import { useAction, useResource } from "../lib/hooks";
 import {
   Badge,
   Button,
+  ConfirmDialog,
   Empty,
   ErrorBox,
   Field,
@@ -26,13 +29,19 @@ import {
   SearchBox,
   ThemeToggle,
   enumOptions,
+  useToast,
 } from "./ui";
 
 export function AuthPage({ register = false }: { register?: boolean }) {
   const { user, login } = useAuth();
   const navigate = useNavigate();
+  const passwordId = useId();
   const [error, setError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  useEffect(() => {
+    document.title = `${register ? "Tạo tài khoản" : "Đăng nhập"} · ReqQuality`;
+  }, [register]);
   if (user) return <Navigate to="/projects" replace />;
   return (
     <div className="auth-screen">
@@ -121,19 +130,30 @@ export function AuthPage({ register = false }: { register?: boolean }) {
                 placeholder="ban@congty.com"
               />
             </Field>
-            <Field
-              label="Mật khẩu"
-              hint={register ? "Ít nhất 10 ký tự." : undefined}
-            >
-              <input
-                name="password"
-                type="password"
-                required
-                minLength={register ? 10 : undefined}
-                autoComplete={register ? "new-password" : "current-password"}
-                placeholder="Nhập mật khẩu"
-              />
-            </Field>
+            <div className="field">
+              <label htmlFor={passwordId}>Mật khẩu</label>
+              <div className="password-input">
+                <input
+                  id={passwordId}
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  minLength={register ? 10 : undefined}
+                  autoComplete={register ? "new-password" : "current-password"}
+                  placeholder="Nhập mật khẩu"
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+              {register && <small>Ít nhất 10 ký tự.</small>}
+            </div>
             <Button kind="primary" type="submit" disabled={busy}>
               {busy ? "Đang xử lý…" : register ? "Tạo tài khoản" : "Đăng nhập"}
               <ArrowRight size={16} />
@@ -168,6 +188,9 @@ export function ProjectsPage() {
   const cache = useQueryClient();
   const [create, setCreate] = useState(false);
   const [search, setSearch] = useState("");
+  useEffect(() => {
+    document.title = "Dự án của bạn · ReqQuality";
+  }, []);
   const result = useQuery({
     queryKey: ["projects", search],
     queryFn: () =>
@@ -247,6 +270,7 @@ export function ProjectsPage() {
           fields={projectFields}
           onClose={() => setCreate(false)}
           submitLabel="Tạo dự án"
+          successMessage="Đã tạo dự án mới."
           onSubmit={async (v) => {
             const data = await post<Project>("/projects", {
               ...v,
@@ -264,9 +288,11 @@ export function ProjectsPage() {
 }
 export function MembersPage() {
   const project = useProject();
+  const notify = useToast();
   const editable =
     project.role === "PROJECT_MANAGER" && project.status !== "ARCHIVED";
   const [editing, setEditing] = useState<Member | "new" | null>(null);
+  const [removing, setRemoving] = useState<Member | null>(null);
   const result = useResource<Member>("members", { pageSize: 100 });
   const mutation = useAction(
     async (data: { id: string; role?: string; email?: string }) =>
@@ -336,14 +362,7 @@ export function MembersPage() {
                           <Button
                             kind="ghost"
                             disabled={mutation.isPending}
-                            onClick={() => {
-                              if (
-                                window.confirm(
-                                  `Gỡ ${member.user.fullName} khỏi dự án?`,
-                                )
-                              )
-                                mutation.mutate({ id: member.id });
-                            }}
+                            onClick={() => setRemoving(member)}
                           >
                             Gỡ
                           </Button>
@@ -385,6 +404,11 @@ export function MembersPage() {
           ]}
           initial={{ role: editing === "new" ? "DEVELOPER" : editing.role }}
           onClose={() => setEditing(null)}
+          successMessage={
+            editing === "new"
+              ? "Đã thêm thành viên vào dự án."
+              : "Đã cập nhật vai trò thành viên."
+          }
           onSubmit={(v) =>
             mutation.mutateAsync({
               id: editing === "new" ? "new" : editing.id,
@@ -392,6 +416,26 @@ export function MembersPage() {
               email: String(v.email || ""),
             })
           }
+        />
+      )}
+      {removing && (
+        <ConfirmDialog
+          title="Gỡ thành viên khỏi dự án?"
+          message={`Gỡ ${removing.user.fullName} khỏi dự án?`}
+          confirmLabel="Gỡ thành viên"
+          tone="danger"
+          busy={mutation.isPending}
+          onCancel={() => setRemoving(null)}
+          onConfirm={() => {
+            const target = removing;
+            setRemoving(null);
+            mutation.mutate(
+              { id: target.id },
+              {
+                onSuccess: () => notify("Đã gỡ thành viên khỏi dự án."),
+              },
+            );
+          }}
         />
       )}
     </>
@@ -467,6 +511,7 @@ export function SettingsPage() {
             targetDate: project.targetDate?.slice(0, 10) || "",
           }}
           onClose={() => setEdit(false)}
+          successMessage="Đã cập nhật thông tin dự án."
           onSubmit={(v) =>
             mutation.mutateAsync({
               ...v,

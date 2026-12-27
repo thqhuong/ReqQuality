@@ -105,6 +105,8 @@ export class ExportsController {
           projectId: p,
           ...(q.status ? { status: q.status as DefectStatus } : {}),
           ...(q.priority ? { priority: q.priority } : {}),
+          ...(q.severity ? { severity: q.severity } : {}),
+          ...(q.source ? { source: q.source } : {}),
           ...(q.assigneeId ? { assigneeId: q.assigneeId } : {}),
           ...(q.search
             ? {

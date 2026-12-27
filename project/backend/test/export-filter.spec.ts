@@ -1,6 +1,8 @@
-import { NotFoundException } from "@nestjs/common";
+import { BadRequestException, NotFoundException } from "@nestjs/common";
 import { ExportsController } from "../src/modules/exports/exports.module";
 import { NotificationsService } from "../src/modules/notifications/notifications.module";
+import { TestsService } from "../src/modules/tests/tests.service";
+import { DefectsService } from "../src/modules/defects/defects.service";
 
 describe("Filtered traceability report", () => {
   it("exports only rows with an open defect when OPEN_DEFECTS is selected", async () => {
@@ -223,5 +225,128 @@ describe("NotificationsService isolation & unread filtering", () => {
       }),
     );
     expect(all).toEqual({ updated: 1 });
+  });
+});
+
+describe("TestsService and DefectsService search/filter queries", () => {
+  it("searches plans by planCode or title and cases by testCode or title", async () => {
+    const prisma: any = {
+      testPlan: {
+        findMany: jest.fn().mockResolvedValue([]),
+        count: jest.fn().mockResolvedValue(0),
+      },
+      testCase: {
+        findMany: jest.fn().mockResolvedValue([]),
+        count: jest.fn().mockResolvedValue(0),
+      },
+      testExecution: {
+        findMany: jest.fn().mockResolvedValue([]),
+        count: jest.fn().mockResolvedValue(0),
+      },
+      $transaction: jest.fn((ops: Promise<any>[]) => Promise.all(ops)),
+    };
+    const access = { requireMember: jest.fn().mockResolvedValue({ role: "TESTER" }) };
+    const service = new TestsService(prisma, access as any);
+
+    await service.list("p1", "u1", "plans", { search: "TP-001", status: "ACTIVE" });
+    expect(prisma.testPlan.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          projectId: "p1",
+          status: "ACTIVE",
+          OR: [
+            { title: { contains: "TP-001", mode: "insensitive" } },
+            { planCode: { contains: "TP-001", mode: "insensitive" } },
+          ],
+        },
+      }),
+    );
+
+    await service.list("p1", "u1", "cases", { search: "TC-009" });
+    expect(prisma.testCase.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          projectId: "p1",
+          OR: [
+            { title: { contains: "TC-009", mode: "insensitive" } },
+            { testCode: { contains: "TC-009", mode: "insensitive" } },
+          ],
+        },
+      }),
+    );
+
+    await service.list("p1", "u1", "executions", { status: "FAILED" });
+    expect(prisma.testExecution.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { projectId: "p1", status: "FAILED" },
+      }),
+    );
+
+    await expect(
+      service.list("p1", "u1", "executions", { status: "INVALID" }),
+    ).rejects.toThrow(BadRequestException);
+  });
+
+  it("filters defects list and defects export by severity, priority, and source", async () => {
+    const prisma: any = {
+      defect: {
+        findMany: jest.fn().mockResolvedValue([]),
+        count: jest.fn().mockResolvedValue(0),
+      },
+      $transaction: jest.fn((ops: Promise<any>[]) => Promise.all(ops)),
+    };
+    const access = { requireMember: jest.fn().mockResolvedValue({ role: "PM" }) };
+    const defectsService = new DefectsService(prisma, access as any);
+
+    await defectsService.list("p1", "u1", {
+      severity: "CRITICAL",
+      priority: "HIGH",
+      source: "MANUAL",
+    });
+    expect(prisma.defect.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          projectId: "p1",
+          severity: "CRITICAL",
+          priority: "HIGH",
+          source: "MANUAL",
+        },
+      }),
+    );
+
+    const traceService = {
+      data: jest.fn().mockResolvedValue({ rows: [], metrics: {} }),
+    };
+    const exportsController = new ExportsController(
+      traceService as any,
+      prisma,
+      access as any,
+    );
+    const response = { type: jest.fn(), setHeader: jest.fn(), send: jest.fn() };
+    response.type.mockReturnValue(response);
+    response.setHeader.mockReturnValue(response);
+
+    await exportsController.export(
+      "p1",
+      { user: { id: "u1" } },
+      {
+        format: "csv",
+        resource: "defects",
+        severity: "CRITICAL",
+        priority: "HIGH",
+        source: "MANUAL",
+      },
+      response as any,
+    );
+    expect(prisma.defect.findMany).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        where: {
+          projectId: "p1",
+          severity: "CRITICAL",
+          priority: "HIGH",
+          source: "MANUAL",
+        },
+      }),
+    );
   });
 });

@@ -66,6 +66,12 @@ export class ListDto {
   @IsEnum(TestPriority)
   priority?: TestPriority;
   @ValidateIf((_object, value) => value !== undefined)
+  @IsEnum(DefectSeverity)
+  severity?: DefectSeverity;
+  @ValidateIf((_object, value) => value !== undefined)
+  @IsEnum(DefectSource)
+  source?: DefectSource;
+  @ValidateIf((_object, value) => value !== undefined)
   @IsIn(["true", "false"])
   needsReview?: string;
 }

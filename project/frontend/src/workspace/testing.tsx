@@ -14,13 +14,17 @@ import {
   Requirement,
   TestCase,
   date,
+  executionStatuses,
+  label,
   priorities,
+  testPlanStatuses,
 } from "../lib/domain";
 import { useAction, useDetail, useOptions, useResource } from "../lib/hooks";
 import { useProject } from "../lib/session";
 import {
   Badge,
   Button,
+  ConfirmDialog,
   Empty,
   ErrorBox,
   FormDialog,
@@ -102,6 +106,11 @@ function CaseEditor({
     <FormDialog
       title={testCase ? "Chỉnh sửa ca kiểm thử" : "Thêm ca kiểm thử"}
       onClose={onClose}
+      successMessage={
+        testCase
+          ? "Đã cập nhật ca kiểm thử."
+          : "Đã thêm ca kiểm thử mới."
+      }
       fields={[
         { name: "title", label: "Tên ca kiểm thử", required: true },
         {
@@ -141,10 +150,11 @@ function CaseEditor({
           name: "testPlanIds",
           label: "Thuộc kế hoạch",
           type: "multiselect",
+          emptyMessage: "Chưa có kế hoạch kiểm thử hoạt động.",
           options: items(plans.data)
             .filter((p) => p.status !== "ARCHIVED")
             .map((p) => ({ value: p.id, label: `${p.planCode} · ${p.title}` })),
-          hint: "Giữ Ctrl / Command để chọn nhiều kế hoạch.",
+          hint: "Có thể lọc nhanh và chọn nhiều kế hoạch.",
         },
       ]}
       initial={
@@ -220,6 +230,11 @@ function PlanEditor({
     <FormDialog
       title={plan ? "Chỉnh sửa kế hoạch" : "Tạo kế hoạch kiểm thử"}
       onClose={onClose}
+      successMessage={
+        plan
+          ? "Đã cập nhật kế hoạch kiểm thử."
+          : "Đã tạo kế hoạch kiểm thử mới."
+      }
       fields={[
         { name: "title", label: "Tên kế hoạch", required: true },
         ...[
@@ -240,10 +255,11 @@ function PlanEditor({
           name: "testCaseIds",
           label: "Ca kiểm thử trong kế hoạch",
           type: "multiselect",
+          emptyMessage: "Chưa có ca kiểm thử hoạt động để thêm vào kế hoạch.",
           options: items(cases.data)
             .filter((c) => c.status !== "DEPRECATED")
             .map((c) => ({ value: c.id, label: `${c.testCode} · ${c.title}` })),
-          hint: "Giữ Ctrl / Command để chọn nhiều ca kiểm thử.",
+          hint: "Có thể lọc nhanh và chọn nhiều ca kiểm thử.",
         },
       ]}
       initial={
@@ -284,9 +300,28 @@ export function PlansPage() {
   const project = useProject();
   const [creating, setCreating] = useState(false);
   const [params, setParams] = useSearchParams();
+  const filters = {
+    search: params.get("search") || "",
+    status: params.get("status") || "",
+  };
+  const filtered = Object.values(filters).some(Boolean);
+  const change = (key: string, value: string) =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      value ? next.set(key, value) : next.delete(key);
+      if (key !== "page") next.delete("page");
+      return next;
+    });
+  const clearFilters = () =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      Object.keys(filters).forEach((key) => next.delete(key));
+      next.delete("page");
+      return next;
+    });
   const result = useResource<Plan>("test-plans", {
     page: Number(params.get("page") || 1),
-    search: params.get("search") || "",
+    ...filters,
   });
   const editable = project.role === "TESTER" && project.status !== "ARCHIVED";
   return (
@@ -306,9 +341,17 @@ export function PlansPage() {
       />
       <div className="toolbar">
         <SearchBox
-          value={params.get("search") || ""}
-          onChange={(v) => setParams({ search: v })}
+          value={filters.search}
+          onChange={(v) => change("search", v)}
         />
+        <Select
+          ariaLabel="Lọc trạng thái kế hoạch"
+          options={testPlanStatuses}
+          value={filters.status}
+          onChange={(v) => change("status", v)}
+          placeholder="Mọi trạng thái"
+        />
+        {filtered && <Button onClick={clearFilters}>Xóa bộ lọc</Button>}
       </div>
       <ErrorBox error={result.error} retry={() => result.refetch()} />
       {result.isPending ? (
@@ -331,10 +374,18 @@ export function PlansPage() {
               {items(result.data).map((p) => (
                 <tr key={p.id}>
                   <td>
-                    <Link className="mono" to={p.id}>
+                    <Link
+                      className="mono"
+                      to={p.id}
+                      state={{ listQuery: params.toString() }}
+                    >
                       {p.planCode}
                     </Link>
-                    <Link className="entity-title" to={p.id}>
+                    <Link
+                      className="entity-title"
+                      to={p.id}
+                      state={{ listQuery: params.toString() }}
+                    >
                       {p.title}
                     </Link>
                   </td>
@@ -350,12 +401,7 @@ export function PlansPage() {
           </table>
           <Pagination
             data={result.data}
-            onPage={(p) =>
-              setParams((prev) => {
-                prev.set("page", String(p));
-                return prev;
-              })
-            }
+            onPage={(p) => change("page", String(p))}
           />
         </div>
       )}
@@ -366,9 +412,11 @@ export function PlansPage() {
 export function PlanDetail() {
   const project = useProject();
   const { id } = useParams();
+  const location = useLocation();
   const notify = useToast();
   const result = useDetail<Plan>("test-plans", id);
   const [editing, setEditing] = useState(false);
+  const [confirmArchive, setConfirmArchive] = useState(false);
   const archive = useAction(() =>
     post(`/projects/${project.id}/test-plans/${id}/archive`, {
       expectedRevision: result.data?.revision,
@@ -396,7 +444,10 @@ export function PlanDetail() {
       : `${planCases.length - readyCases} ca kiểm thử chưa ở trạng thái Sẵn sàng.`;
   return (
     <>
-      <Link className="back-link" to=".." relative="path">
+      <Link
+        className="back-link"
+        to={`/projects/${project.id}/test-plans${location.state?.listQuery ? `?${location.state.listQuery}` : ""}`}
+      >
         <ArrowLeft size={15} />
         Kế hoạch kiểm thử
       </Link>
@@ -410,12 +461,7 @@ export function PlanDetail() {
               <Button
                 kind="ghost"
                 disabled={archive.isPending}
-                onClick={() => {
-                  if (window.confirm("Lưu trữ kế hoạch kiểm thử này?"))
-                    archive.mutate(undefined, {
-                      onSuccess: () => notify("Đã lưu trữ kế hoạch kiểm thử."),
-                    });
-                }}
+                onClick={() => setConfirmArchive(true)}
               >
                 Lưu trữ
               </Button>
@@ -493,6 +539,22 @@ export function PlanDetail() {
         </aside>
       </div>
       {editing && <PlanEditor plan={plan} onClose={() => setEditing(false)} />}
+      {confirmArchive && (
+        <ConfirmDialog
+          title="Lưu trữ kế hoạch kiểm thử?"
+          message="Lưu trữ kế hoạch kiểm thử này?"
+          confirmLabel="Lưu trữ"
+          tone="danger"
+          busy={archive.isPending}
+          onCancel={() => setConfirmArchive(false)}
+          onConfirm={() => {
+            setConfirmArchive(false);
+            archive.mutate(undefined, {
+              onSuccess: () => notify("Đã lưu trữ kế hoạch kiểm thử."),
+            });
+          }}
+        />
+      )}
     </>
   );
 }
@@ -727,6 +789,7 @@ export function CaseDetail() {
   const [editing, setEditing] = useState(false);
   const [running, setRunning] = useState<TestCase | null>(null);
   const [linking, setLinking] = useState(false);
+  const [confirmArchive, setConfirmArchive] = useState(false);
   const action = useAction((input: { path: string; body: unknown }) =>
     post(`/projects/${project.id}/${input.path}`, input.body),
   );
@@ -908,18 +971,7 @@ export function CaseDetail() {
             <Button
               kind="danger"
               disabled={action.isPending}
-              onClick={() => {
-                if (window.confirm("Ngừng sử dụng ca kiểm thử này?"))
-                  action.mutate(
-                    {
-                      path: `test-cases/${id}/archive`,
-                      body: { expectedRevision: tc.revision },
-                    },
-                    {
-                      onSuccess: () => notify("Đã ngừng sử dụng ca kiểm thử."),
-                    },
-                  );
-              }}
+              onClick={() => setConfirmArchive(true)}
             >
               Ngừng sử dụng
             </Button>
@@ -1008,6 +1060,7 @@ export function CaseDetail() {
               label: "Baseline yêu cầu",
               type: "select",
               required: true,
+              emptyMessage: "Chưa có yêu cầu đã duyệt baseline để liên kết.",
               options: items(reqs.data)
                 .filter((r) => r.approvedVersionId && r.status !== "DEPRECATED")
                 .map((r) => ({
@@ -1026,10 +1079,38 @@ export function CaseDetail() {
           }
         />
       )}
+      {confirmArchive && (
+        <ConfirmDialog
+          title="Ngừng sử dụng ca kiểm thử?"
+          message="Ngừng sử dụng ca kiểm thử này?"
+          confirmLabel="Ngừng sử dụng"
+          tone="danger"
+          busy={action.isPending}
+          onCancel={() => setConfirmArchive(false)}
+          onConfirm={() => {
+            setConfirmArchive(false);
+            action.mutate(
+              {
+                path: `test-cases/${id}/archive`,
+                body: { expectedRevision: tc.revision },
+              },
+              {
+                onSuccess: () => notify("Đã ngừng sử dụng ca kiểm thử."),
+              },
+            );
+          }}
+        />
+      )}
     </>
   );
 }
-export function ExecutionRows({ executions }: { executions: Execution[] }) {
+export function ExecutionRows({
+  executions,
+  listQuery,
+}: {
+  executions: Execution[];
+  listQuery?: string;
+}) {
   const project = useProject();
   return !executions.length ? (
     <Empty title="Chưa có lượt thực thi" />
@@ -1040,6 +1121,7 @@ export function ExecutionRows({ executions }: { executions: Execution[] }) {
           key={ex.id}
           className="execution-row"
           to={`/projects/${project.id}/executions/${ex.id}`}
+          state={listQuery ? { listQuery } : undefined}
         >
           <div>
             <strong>{ex.testCase?.testCode || "Lượt kiểm thử"}</strong>
@@ -1058,9 +1140,30 @@ export function ExecutionRows({ executions }: { executions: Execution[] }) {
 }
 export function ExecutionsPage() {
   const [params, setParams] = useSearchParams();
-  const result = useResource<Execution>("executions", {
+  const plans = useOptions<Plan>("test-plans");
+  const cases = useOptions<TestCase>("test-cases");
+  const filters = {
+    status: params.get("status") || "",
     testCaseId: params.get("testCaseId") || "",
     testPlanId: params.get("testPlanId") || "",
+  };
+  const filtered = Object.values(filters).some(Boolean);
+  const change = (key: string, value: string) =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      value ? next.set(key, value) : next.delete(key);
+      if (key !== "page") next.delete("page");
+      return next;
+    });
+  const clearFilters = () =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      Object.keys(filters).forEach((key) => next.delete(key));
+      next.delete("page");
+      return next;
+    });
+  const result = useResource<Execution>("executions", {
+    ...filters,
     page: Number(params.get("page") || 1),
   });
   return (
@@ -1070,21 +1173,79 @@ export function ExecutionsPage() {
         title="Lịch sử thực thi"
         description="Mỗi lượt chạy lưu độc lập cùng revision ca kiểm thử và các phiên bản yêu cầu."
       />
+      <QuickFilterBar
+        label="Lọc nhanh kết quả thực thi"
+        items={[
+          {
+            key: "ALL",
+            label: "Tất cả",
+            active: !filters.status,
+            onClick: () => change("status", ""),
+          },
+          ...executionStatuses.map((status) => ({
+            key: status,
+            label: label(status),
+            active: filters.status === status,
+            onClick: () =>
+              change("status", filters.status === status ? "" : status),
+          })),
+        ]}
+      />
+      <div className="toolbar">
+        <Select
+          ariaLabel="Lọc kết quả thực thi"
+          options={executionStatuses}
+          value={filters.status}
+          onChange={(v) => change("status", v)}
+          placeholder="Mọi kết quả"
+        />
+        <select
+          aria-label="Lọc kế hoạch kiểm thử"
+          value={filters.testPlanId}
+          onChange={(e) => change("testPlanId", e.target.value)}
+        >
+          <option value="">Mọi kế hoạch kiểm thử</option>
+          {filters.testPlanId &&
+            !items(plans.data).some((p) => p.id === filters.testPlanId) && (
+              <option value={filters.testPlanId}>Kế hoạch đã chọn</option>
+            )}
+          {items(plans.data).map((plan) => (
+            <option key={plan.id} value={plan.id}>
+              {plan.planCode} · {plan.title}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Lọc ca kiểm thử"
+          value={filters.testCaseId}
+          onChange={(e) => change("testCaseId", e.target.value)}
+        >
+          <option value="">Mọi ca kiểm thử</option>
+          {filters.testCaseId &&
+            !items(cases.data).some((c) => c.id === filters.testCaseId) && (
+              <option value={filters.testCaseId}>Ca kiểm thử đã chọn</option>
+            )}
+          {items(cases.data).map((tc) => (
+            <option key={tc.id} value={tc.id}>
+              {tc.testCode} · {tc.title}
+            </option>
+          ))}
+        </select>
+        {filtered && <Button onClick={clearFilters}>Xóa bộ lọc</Button>}
+      </div>
       <ErrorBox error={result.error} retry={() => result.refetch()} />
       <Panel title="Các lượt thực thi">
         {result.isPending ? (
           <Loading />
         ) : (
-          <ExecutionRows executions={items(result.data)} />
+          <ExecutionRows
+            executions={items(result.data)}
+            listQuery={params.toString()}
+          />
         )}
         <Pagination
           data={result.data}
-          onPage={(p) =>
-            setParams((prev) => {
-              prev.set("page", String(p));
-              return prev;
-            })
-          }
+          onPage={(p) => change("page", String(p))}
         />
       </Panel>
     </>
@@ -1093,6 +1254,7 @@ export function ExecutionsPage() {
 export function ExecutionDetail() {
   const { id } = useParams();
   const [params] = useSearchParams();
+  const location = useLocation();
   const project = useProject();
   const result = useDetail<Execution>("executions", id);
   if (result.isPending) return <Loading />;
@@ -1102,7 +1264,10 @@ export function ExecutionDetail() {
   const snapshot = ex.testCaseSnapshot;
   return (
     <>
-      <Link className="back-link" to={`/projects/${project.id}/executions`}>
+      <Link
+        className="back-link"
+        to={`/projects/${project.id}/executions${location.state?.listQuery ? `?${location.state.listQuery}` : ""}`}
+      >
         <ArrowLeft size={15} />
         Lịch sử thực thi
       </Link>

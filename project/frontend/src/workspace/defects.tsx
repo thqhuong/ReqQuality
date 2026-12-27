@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import {
   Link,
+  useLocation,
   useNavigate,
   useParams,
   useSearchParams,
@@ -14,6 +15,8 @@ import {
   Requirement,
   TestCase,
   date,
+  defectSeverities,
+  defectSources,
   defectStatuses,
   priorities,
 } from "../lib/domain";
@@ -104,13 +107,14 @@ function CreateDefect({
             label: "Baseline yêu cầu liên quan",
             type: "multiselect" as const,
             required: true,
+            emptyMessage: "Chưa có yêu cầu đã duyệt baseline để liên kết.",
             options: items(reqs.data)
               .filter((r) => r.approvedVersionId && r.status !== "DEPRECATED")
               .map((r) => ({
                 value: r.approvedVersionId!,
                 label: `${r.reqCode} · ${r.approvedVersion?.versionNumber} · ${r.title}`,
               })),
-            hint: "Chọn ít nhất một yêu cầu. Ctrl / Command để chọn nhiều.",
+            hint: "Chọn ít nhất một yêu cầu đã duyệt baseline.",
           },
         ]
       : []),
@@ -168,17 +172,37 @@ export function DefectsPage() {
   const [params, setParams] = useSearchParams();
   const [manual, setManual] = useState(false);
   const { user } = useAuth();
-  const result = useResource<Defect>("defects", {
+  const filters = {
     search: params.get("search") || "",
     status: params.get("status") || "",
-    assigneeId: params.get("mine") ? user?.id : "",
+    severity: params.get("severity") || "",
+    priority: params.get("priority") || "",
+    source: params.get("source") || "",
+    mine: params.has("mine") ? "1" : "",
+  };
+  const filtered = Object.values(filters).some(Boolean);
+  const result = useResource<Defect>("defects", {
+    search: filters.search,
+    status: filters.status,
+    severity: filters.severity,
+    priority: filters.priority,
+    source: filters.source,
+    assigneeId: filters.mine ? user?.id : "",
     page: Number(params.get("page") || 1),
   });
   const change = (key: string, value: string) =>
     setParams((prev) => {
-      value ? prev.set(key, value) : prev.delete(key);
-      if (key !== "page") prev.delete("page");
-      return prev;
+      const next = new URLSearchParams(prev);
+      value ? next.set(key, value) : next.delete(key);
+      if (key !== "page") next.delete("page");
+      return next;
+    });
+  const clearFilters = () =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      Object.keys(filters).forEach((key) => next.delete(key));
+      next.delete("page");
+      return next;
     });
   const editable = project.role === "TESTER" && project.status !== "ARCHIVED";
   const executionId = params.get("createFrom") || undefined;
@@ -193,9 +217,12 @@ export function DefectsPage() {
             <ExportButton
               resource="defects"
               filters={{
-                search: params.get("search") || "",
-                status: params.get("status") || "",
-                assigneeId: params.has("mine") ? user?.id : undefined,
+                search: filters.search,
+                status: filters.status,
+                severity: filters.severity || undefined,
+                priority: filters.priority || undefined,
+                source: filters.source || undefined,
+                assigneeId: filters.mine ? user?.id : undefined,
               }}
             />
             {editable && (
@@ -212,13 +239,15 @@ export function DefectsPage() {
         items={[
           ["", "Tất cả"],
           ["NEW", "Mới"],
+          ["ASSIGNED", "Đã phân công"],
           ["IN_PROGRESS", "Đang xử lý"],
           ["RESOLVED", "Đã sửa"],
           ["RETEST", "Chờ kiểm tra"],
           ["REOPENED", "Mở lại"],
           ["CLOSED", "Đã đóng"],
+          ["REJECTED", "Từ chối"],
         ].map(([status, title]) => {
-          const current = params.get("status") || "";
+          const current = filters.status;
           return {
             key: status || "ALL",
             label: title,
@@ -230,24 +259,46 @@ export function DefectsPage() {
       />
       <div className="toolbar">
         <SearchBox
-          value={params.get("search") || ""}
+          value={filters.search}
           onChange={(v) => change("search", v)}
         />
         <Select
           ariaLabel="Trạng thái lỗi"
           options={defectStatuses}
-          value={params.get("status") || ""}
+          value={filters.status}
           onChange={(v) => change("status", v)}
           placeholder="Mọi trạng thái"
+        />
+        <Select
+          ariaLabel="Lọc mức độ lỗi"
+          options={defectSeverities}
+          value={filters.severity}
+          onChange={(v) => change("severity", v)}
+          placeholder="Mọi mức độ"
+        />
+        <Select
+          ariaLabel="Lọc ưu tiên lỗi"
+          options={priorities}
+          value={filters.priority}
+          onChange={(v) => change("priority", v)}
+          placeholder="Mọi độ ưu tiên"
+        />
+        <Select
+          ariaLabel="Lọc nguồn lỗi"
+          options={defectSources}
+          value={filters.source}
+          onChange={(v) => change("source", v)}
+          placeholder="Mọi nguồn lỗi"
         />
         <label className="checkbox">
           <input
             type="checkbox"
-            checked={params.has("mine")}
+            checked={Boolean(filters.mine)}
             onChange={(e) => change("mine", e.target.checked ? "1" : "")}
           />
           Được giao cho tôi
         </label>
+        {filtered && <Button onClick={clearFilters}>Xóa bộ lọc</Button>}
       </div>
       <ErrorBox error={result.error} retry={() => result.refetch()} />
       {result.isPending ? (
@@ -271,10 +322,18 @@ export function DefectsPage() {
               {items(result.data).map((d) => (
                 <tr key={d.id}>
                   <td className="wide-cell">
-                    <Link className="mono" to={d.id}>
+                    <Link
+                      className="mono"
+                      to={d.id}
+                      state={{ listQuery: params.toString() }}
+                    >
                       {d.defectCode}
                     </Link>
-                    <Link className="entity-title" to={d.id}>
+                    <Link
+                      className="entity-title"
+                      to={d.id}
+                      state={{ listQuery: params.toString() }}
+                    >
                       {d.title}
                     </Link>
                   </td>
@@ -315,6 +374,7 @@ export function DefectsPage() {
 }
 export function DefectDetail() {
   const { id } = useParams();
+  const location = useLocation();
   const project = useProject();
   const { user } = useAuth();
   const notify = useToast();
@@ -399,6 +459,8 @@ export function DefectDetail() {
         label: "Ca kiểm thử xác minh",
         type: "select",
         required: true,
+        emptyMessage:
+          "Không có ca kiểm thử Sẵn sàng nào bao phủ đầy đủ yêu cầu nguồn với liên kết hợp lệ.",
         options: candidates.map((tc) => ({
           value: tc.id,
           label: `${tc.testCode} · ${tc.title}`,
@@ -415,7 +477,10 @@ export function DefectDetail() {
   };
   return (
     <>
-      <Link className="back-link" to=".." relative="path">
+      <Link
+        className="back-link"
+        to={`/projects/${project.id}/defects${location.state?.listQuery ? `?${location.state.listQuery}` : ""}`}
+      >
         <ArrowLeft size={15} />
         Theo dõi lỗi
       </Link>
@@ -460,6 +525,11 @@ export function DefectDetail() {
                 <Button
                   kind="primary"
                   disabled={!defect.verificationTestCaseId}
+                  title={
+                    !defect.verificationTestCaseId
+                      ? "Cần chọn mục tiêu xác minh trước khi kiểm tra lại"
+                      : undefined
+                  }
                   onClick={() => openForm("retest")}
                 >
                   Kiểm tra lại
@@ -470,6 +540,14 @@ export function DefectDetail() {
         }
       />
       <ErrorBox error={action.error} />
+      {tester &&
+        ["RESOLVED", "RETEST"].includes(defect.status) &&
+        !defect.verificationTestCaseId && (
+          <Notice>
+            Nút “Kiểm tra lại” đang tạm khóa. Hãy chọn mục tiêu xác minh trước
+            khi ghi nhận kết quả kiểm tra lại.
+          </Notice>
+        )}
       <div className="detail-layout">
         <div className="stack">
           <Panel title="Mô tả lỗi">
