@@ -7,6 +7,7 @@ import {
   Outlet,
   Route,
   Routes,
+  useLocation,
   useNavigate,
   useParams,
 } from "react-router-dom";
@@ -23,6 +24,7 @@ import {
   ChevronsLeftRight,
   ClipboardCheck,
   FileCheck2,
+  FileSpreadsheet,
   FolderKanban,
   GitBranch,
   Layers3,
@@ -89,6 +91,7 @@ function ProjectShell() {
   const { projectId } = useParams();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const sidebar = useRef<HTMLElement>(null);
   const projects = useQuery({
@@ -110,6 +113,25 @@ function ProjectShell() {
     retry: false,
   });
   const unreadCount = unreadSummary.data?.unreadCount ?? 0;
+  useEffect(() => {
+    if (!project) return;
+    const segment = location.pathname.split("/")[3] || "overview";
+    const sectionTitles: Record<string, string> = {
+      overview: "Tổng quan",
+      requirements: "Yêu cầu & backlog",
+      traceability: "Ma trận truy vết",
+      "test-plans": "Kế hoạch kiểm thử",
+      "test-cases": "Ca kiểm thử",
+      executions: "Lịch sử thực thi",
+      defects: "Theo dõi lỗi",
+      reports: "Báo cáo",
+      notifications: "Thông báo",
+      members: "Thành viên",
+      settings: "Thiết lập dự án",
+    };
+    const sectionTitle = sectionTitles[segment] || "Không gian làm việc";
+    document.title = `${sectionTitle} · ${project.key} · ReqQuality`;
+  }, [location.pathname, project]);
   useEffect(() => {
     if (!mobileOpen) return;
     const previous = document.activeElement as HTMLElement;
@@ -157,7 +179,7 @@ function ProjectShell() {
     { path: "test-cases", title: "Ca kiểm thử", icon: ClipboardCheck },
     { path: "executions", title: "Lịch sử thực thi", icon: Layers3 },
     { path: "defects", title: "Theo dõi lỗi", icon: Bug },
-    { path: "reports", title: "Báo cáo", icon: ChartNoAxesCombined },
+    { path: "reports", title: "Báo cáo", icon: FileSpreadsheet },
     { path: "members", title: "Thành viên", icon: Users },
     { path: "settings", title: "Thiết lập dự án", icon: Settings2 },
   ];

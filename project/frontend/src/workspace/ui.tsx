@@ -233,20 +233,63 @@ export function SearchBox({
   value,
   onChange,
   placeholder = "Tìm theo mã hoặc tên…",
+  debounceMs = 250,
 }: {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  debounceMs?: number;
 }) {
+  const [draft, setDraft] = useState(value);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    setDraft(value);
+  }, [value]);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
+  const update = (next: string) => {
+    setDraft(next);
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+    if (!next || debounceMs <= 0) {
+      onChangeRef.current(next);
+      return;
+    }
+    timer.current = setTimeout(() => {
+      timer.current = null;
+      onChangeRef.current(next);
+    }, debounceMs);
+  };
+
   return (
     <div className="search">
       <Search size={16} />
       <input
         aria-label="Tìm kiếm"
         placeholder={placeholder}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
+        value={draft}
+        onChange={(e) => update(e.target.value)}
       />
+      {draft && (
+        <button
+          type="button"
+          className="search-clear"
+          aria-label="Xóa từ khóa tìm kiếm"
+          onClick={() => update("")}
+        >
+          <X size={14} />
+        </button>
+      )}
     </div>
   );
 }
@@ -292,18 +335,27 @@ export function Notice({ children }: { children: ReactNode }) {
   );
 }
 
-type ToastTone = "success" | "info" | "warning";
+type ToastTone = "success" | "info" | "warning" | "error";
 interface ToastEntry {
   id: number;
   message: string;
   tone: ToastTone;
 }
+interface ToastContextValue {
+  notify: (message: string, tone?: ToastTone) => void;
+  mounted: boolean;
+}
 
-const ToastContext = createContext<(message: string, tone?: ToastTone) => void>(
-  () => {},
-);
+const ToastContext = createContext<ToastContextValue>({
+  notify: () => {},
+  mounted: false,
+});
 
 export function useToast() {
+  return useContext(ToastContext).notify;
+}
+
+export function useToastState() {
   return useContext(ToastContext);
 }
 
@@ -325,7 +377,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     (message: string, tone: ToastTone = "success") => {
       const id = nextId.current++;
       setToasts((prev) => [...prev.slice(-2), { id, message, tone }]);
-      const timer = setTimeout(() => dismiss(id), 3500);
+      const delay = tone === "error" ? 5000 : 3500;
+      const timer = setTimeout(() => dismiss(id), delay);
       timers.current.set(id, timer);
     },
     [dismiss],
@@ -340,7 +393,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ToastContext.Provider value={notify}>
+    <ToastContext.Provider value={{ notify, mounted: true }}>
       {children}
       {toasts.length > 0 && (
         <div
@@ -351,12 +404,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           {toasts.map((item) => (
             <div
               key={item.id}
-              role="status"
+              role={item.tone === "error" ? "alert" : "status"}
               className={`toast-item toast-${item.tone}`}
             >
               {item.tone === "success" ? (
                 <CheckCircle2 size={16} className="toast-icon" />
-              ) : item.tone === "warning" ? (
+              ) : item.tone === "warning" || item.tone === "error" ? (
                 <AlertCircle size={16} className="toast-icon" />
               ) : (
                 <Info size={16} className="toast-icon" />
@@ -456,6 +509,55 @@ export function ProgressSummary({
   );
 }
 
+const DialogCloseContext = createContext<(() => void) | null>(null);
+
+export function ConfirmDialog({
+  title,
+  message,
+  confirmLabel = "Xác nhận",
+  cancelLabel = "Hủy",
+  tone = "primary",
+  busy = false,
+  onConfirm,
+  onCancel,
+}: {
+  title: string;
+  message: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  tone?: "primary" | "danger";
+  busy?: boolean;
+  onConfirm: () => void | Promise<unknown>;
+  onCancel: () => void;
+}) {
+  return (
+    <Dialog title={title} onClose={onCancel}>
+      <div className="dialog-body">
+        <p className="prose">{message}</p>
+      </div>
+      <div className="dialog-footer">
+        <span />
+        <div className="actions">
+          <Button type="button" kind="ghost" disabled={busy} onClick={onCancel}>
+            {cancelLabel}
+          </Button>
+          <Button
+            type="button"
+            kind={tone}
+            disabled={busy}
+            onClick={() => {
+              void onConfirm();
+            }}
+          >
+            {busy ? <LoaderCircle size={16} className="spin" /> : null}
+            {busy ? "Đang xử lý…" : confirmLabel}
+          </Button>
+        </div>
+      </div>
+    </Dialog>
+  );
+}
+
 export function Dialog({
   title,
   children,
@@ -471,13 +573,14 @@ export function Dialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const close = () => {
-    if (
-      !dirty ||
-      window.confirm("Bạn có thay đổi chưa lưu. Bỏ thay đổi và đóng?")
-    )
-      onClose();
-  };
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const close = useCallback(() => {
+    if (dirty) {
+      setConfirmDiscard(true);
+      return;
+    }
+    onClose();
+  }, [dirty, onClose]);
   useEffect(() => {
     const previous = document.activeElement as HTMLElement;
     const dialog = ref.current;
@@ -498,26 +601,58 @@ export function Dialog({
     return () => window.removeEventListener("beforeunload", before);
   }, [dirty]);
   return (
-    <dialog
-      ref={ref}
-      aria-labelledby={titleId}
-      className={`dialog ${wide ? "wide" : ""}`}
-      onCancel={(event) => {
-        event.preventDefault();
-        close();
-      }}
-      onClick={(e) => {
-        if (e.target === ref.current) close();
-      }}
+    <DialogCloseContext.Provider value={close}>
+      <dialog
+        ref={ref}
+        aria-labelledby={titleId}
+        className={`dialog ${wide ? "wide" : ""}`}
+        onCancel={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (e.target === ref.current) close();
+        }}
+      >
+        <div className="dialog-head">
+          <h2 id={titleId}>{title}</h2>
+          <Button kind="ghost" aria-label="Đóng hộp thoại" onClick={close}>
+            <X size={19} />
+          </Button>
+        </div>
+        {children}
+      </dialog>
+      {confirmDiscard && (
+        <ConfirmDialog
+          title="Bỏ thay đổi chưa lưu?"
+          message="Bạn có thay đổi chưa lưu. Bỏ thay đổi và đóng?"
+          confirmLabel="Bỏ thay đổi"
+          cancelLabel="Tiếp tục chỉnh sửa"
+          tone="danger"
+          onCancel={() => setConfirmDiscard(false)}
+          onConfirm={() => {
+            setConfirmDiscard(false);
+            onClose();
+          }}
+        />
+      )}
+    </DialogCloseContext.Provider>
+  );
+}
+
+function DialogCancelButton({ disabled }: { disabled?: boolean }) {
+  const close = useContext(DialogCloseContext);
+  return (
+    <Button
+      type="button"
+      kind="ghost"
+      disabled={disabled}
+      onClick={() => close?.()}
     >
-      <div className="dialog-head">
-        <h2 id={titleId}>{title}</h2>
-        <Button kind="ghost" aria-label="Đóng hộp thoại" onClick={close}>
-          <X size={19} />
-        </Button>
-      </div>
-      {children}
-    </dialog>
+      Hủy
+    </Button>
   );
 }
 
@@ -536,12 +671,104 @@ export interface FormField {
   options?: { value: string; label: string }[];
   required?: boolean;
   hint?: string;
+  emptyMessage?: string;
   min?: number;
   max?: number;
 }
 export type Values = Record<string, string | string[]>;
 export const enumOptions = (values: string[]) =>
   values.map((value) => ({ value, label: label(value) }));
+
+function MultiSelectField({
+  field,
+  value,
+  onChange,
+}: {
+  field: FormField;
+  value: string[];
+  onChange: (next: string[]) => void;
+}) {
+  const [filter, setFilter] = useState("");
+  const options = field.options || [];
+  const filtered = filter.trim()
+    ? options.filter((o) =>
+        o.label.toLowerCase().includes(filter.trim().toLowerCase()),
+      )
+    : options;
+  const allVisibleSelected =
+    filtered.length > 0 && filtered.every((o) => value.includes(o.value));
+  const toggleAll = () => {
+    if (allVisibleSelected) {
+      const visible = new Set(filtered.map((o) => o.value));
+      onChange(value.filter((v) => !visible.has(v)));
+    } else {
+      const next = new Set(value);
+      filtered.forEach((o) => next.add(o.value));
+      onChange(Array.from(next));
+    }
+  };
+  const toggleOne = (optionValue: string) => {
+    if (value.includes(optionValue))
+      onChange(value.filter((v) => v !== optionValue));
+    else onChange([...value, optionValue]);
+  };
+  return (
+    <fieldset className="field multiselect-field">
+      <legend>
+        {field.label}
+        {field.required ? " *" : ""}
+      </legend>
+      <div className="multiselect">
+        {options.length > 0 && (
+          <div className="multiselect-head">
+            <span className="text-small muted">
+              Đã chọn {value.length}/{options.length}
+            </span>
+            <div className="actions">
+              <button
+                type="button"
+                className="multiselect-toggle-all"
+                onClick={toggleAll}
+              >
+                {allVisibleSelected ? "Bỏ chọn" : "Chọn tất cả"}
+              </button>
+            </div>
+            <input
+              type="search"
+              className="multiselect-search"
+              aria-label={`Lọc ${field.label}`}
+              placeholder="Lọc nhanh…"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+            />
+          </div>
+        )}
+        {options.length === 0 ? (
+          <p className="multiselect-empty">
+            {field.emptyMessage || "Chưa có tùy chọn phù hợp."}
+          </p>
+        ) : filtered.length === 0 ? (
+          <p className="multiselect-empty">Không tìm thấy mục phù hợp.</p>
+        ) : (
+          <div className="multiselect-list">
+            {filtered.map((option) => (
+              <label key={option.value} className="multiselect-option">
+                <input
+                  type="checkbox"
+                  checked={value.includes(option.value)}
+                  onChange={() => toggleOne(option.value)}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        )}
+      </div>
+      {field.hint && <small>{field.hint}</small>}
+    </fieldset>
+  );
+}
+
 export function FormDialog({
   title,
   fields,
@@ -573,67 +800,76 @@ export function FormDialog({
       {children}
       <ErrorBox error={error} />
       <div className="form-grid">
-        {fields.map((field) => (
-          <Field
-            key={field.name}
-            label={`${field.label}${field.required ? " *" : ""}`}
-            hint={field.hint}
-          >
-            {field.type === "textarea" ? (
-              <textarea
-                required={field.required}
-                rows={4}
-                value={String(values[field.name] || "")}
-                onChange={(e) =>
-                  setValues((v) => ({ ...v, [field.name]: e.target.value }))
-                }
-              />
-            ) : field.type === "select" || field.type === "multiselect" ? (
-              <select
-                multiple={field.type === "multiselect"}
-                required={field.required}
-                value={
-                  values[field.name] ||
-                  (field.type === "multiselect" ? [] : "")
-                }
-                onChange={(e) =>
-                  setValues((v) => ({
-                    ...v,
-                    [field.name]:
-                      field.type === "multiselect"
-                        ? Array.from(e.target.selectedOptions).map(
-                            (o) => o.value,
-                          )
-                        : e.target.value,
-                  }))
-                }
-              >
-                {field.type !== "multiselect" && (
-                  <option value="">Chọn…</option>
-                )}
-                {field.options?.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <input
-                type={field.type || "text"}
-                required={field.required}
-                min={field.min}
-                max={field.max}
-                autoComplete={
-                  field.type === "password" ? "new-password" : undefined
-                }
-                value={String(values[field.name] || "")}
-                onChange={(e) =>
-                  setValues((v) => ({ ...v, [field.name]: e.target.value }))
-                }
-              />
-            )}
-          </Field>
-        ))}
+        {fields.map((field) =>
+          field.type === "multiselect" ? (
+            <MultiSelectField
+              key={field.name}
+              field={field}
+              value={
+                Array.isArray(values[field.name])
+                  ? (values[field.name] as string[])
+                  : []
+              }
+              onChange={(next) =>
+                setValues((v) => ({ ...v, [field.name]: next }))
+              }
+            />
+          ) : (
+            <Field
+              key={field.name}
+              label={`${field.label}${field.required ? " *" : ""}`}
+              hint={field.hint}
+            >
+              {field.type === "textarea" ? (
+                <textarea
+                  required={field.required}
+                  rows={4}
+                  value={String(values[field.name] || "")}
+                  onChange={(e) =>
+                    setValues((v) => ({ ...v, [field.name]: e.target.value }))
+                  }
+                />
+              ) : field.type === "select" ? (
+                <>
+                  <select
+                    required={field.required}
+                    value={String(values[field.name] || "")}
+                    onChange={(e) =>
+                      setValues((v) => ({ ...v, [field.name]: e.target.value }))
+                    }
+                  >
+                    <option value="">Chọn…</option>
+                    {field.options?.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                  {(!field.options || field.options.length === 0) &&
+                    field.emptyMessage && (
+                      <small className="warning-text">
+                        {field.emptyMessage}
+                      </small>
+                    )}
+                </>
+              ) : (
+                <input
+                  type={field.type || "text"}
+                  required={field.required}
+                  min={field.min}
+                  max={field.max}
+                  autoComplete={
+                    field.type === "password" ? "new-password" : undefined
+                  }
+                  value={String(values[field.name] || "")}
+                  onChange={(e) =>
+                    setValues((v) => ({ ...v, [field.name]: e.target.value }))
+                  }
+                />
+              )}
+            </Field>
+          ),
+        )}
       </div>
     </>
   );
@@ -648,6 +884,21 @@ export function FormDialog({
         onSubmit={async (event) => {
           event.preventDefault();
           if (busy) return;
+          const missingMulti = fields.find(
+            (f) =>
+              f.type === "multiselect" &&
+              f.required &&
+              (!Array.isArray(values[f.name]) ||
+                (values[f.name] as string[]).length === 0),
+          );
+          if (missingMulti) {
+            setError(
+              new Error(
+                `Vui lòng chọn ít nhất một mục cho "${missingMulti.label}".`,
+              ),
+            );
+            return;
+          }
           setBusy(true);
           setError(null);
           try {
@@ -673,14 +924,17 @@ export function FormDialog({
         </div>
         <div className="dialog-footer">
           <span className="muted text-small">* Thông tin bắt buộc</span>
-          <Button kind="primary" type="submit" disabled={busy}>
-            {busy ? (
-              <LoaderCircle size={16} className="spin" />
-            ) : (
-              <Check size={16} />
-            )}
-            {busy ? "Đang lưu…" : submitLabel}
-          </Button>
+          <div className="actions">
+            <DialogCancelButton disabled={busy} />
+            <Button kind="primary" type="submit" disabled={busy}>
+              {busy ? (
+                <LoaderCircle size={16} className="spin" />
+              ) : (
+                <Check size={16} />
+              )}
+              {busy ? "Đang lưu…" : submitLabel}
+            </Button>
+          </div>
         </div>
       </form>
     </Dialog>

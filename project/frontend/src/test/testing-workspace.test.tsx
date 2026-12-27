@@ -329,13 +329,15 @@ describe("Test plan workspace", () => {
     fireEvent.change(within(dialog).getByLabelText("Ngày kết thúc"), {
       target: { value: "2026-09-30" },
     });
-    await within(dialog).findByRole("option", { name: /SHOP-TC-001/ });
+    const caseGroup = within(dialog).getByRole("group", {
+      name: /Ca kiểm thử trong kế hoạch/,
+    });
+    await within(caseGroup).findByRole("checkbox", { name: /SHOP-TC-001/ });
     expect(
-      within(dialog).queryByRole("option", { name: /Retired case/ }),
+      within(caseGroup).queryByRole("checkbox", { name: /Retired case/ }),
     ).not.toBeInTheDocument();
-    await userEvent.selectOptions(
-      within(dialog).getByLabelText(/Ca kiểm thử trong kế hoạch/),
-      "c1",
+    await userEvent.click(
+      within(caseGroup).getByRole("checkbox", { name: /SHOP-TC-001/ }),
     );
     await userEvent.click(
       within(dialog).getByRole("button", { name: "Lưu thay đổi" }),
@@ -390,10 +392,6 @@ describe("Test plan workspace", () => {
     });
   });
   test("does not archive without confirmation and surfaces a failed archive", async () => {
-    window.confirm = jest
-      .fn()
-      .mockReturnValueOnce(false)
-      .mockReturnValueOnce(true);
     mount(
       <PlanDetail />,
       "/projects/p1/test-plans/pl1",
@@ -407,14 +405,52 @@ describe("Test plan workspace", () => {
     );
     await screen.findByRole("heading", { name: "Checkout campaign" });
     await userEvent.click(screen.getByRole("button", { name: "Lưu trữ" }));
+    await userEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: "Hủy",
+      }),
+    );
     expect(writes("/projects/p1/test-plans/pl1/archive")).toHaveLength(0);
     await userEvent.click(screen.getByRole("button", { name: "Lưu trữ" }));
+    await userEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: "Lưu trữ",
+      }),
+    );
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Plan changed; reload",
     );
     expect(writes("/projects/p1/test-plans/pl1/archive")[0].body).toEqual({
       expectedRevision: 4,
     });
+  });
+  test("filters plans by status and clears filters cleanly without blank search", async () => {
+    mount(
+      <PlansPage />,
+      "/projects/p1/test-plans?status=ACTIVE&search=cart",
+      "/projects/:projectId/test-plans",
+    );
+    await screen.findByRole("link", { name: "Checkout campaign" });
+    await userEvent.selectOptions(
+      screen.getByLabelText("Lọc trạng thái kế hoạch"),
+      "COMPLETED",
+    );
+    await waitFor(() =>
+      expect(
+        requests.some(
+          (r) =>
+            r.path.endsWith("/test-plans") &&
+            r.query.get("status") === "COMPLETED" &&
+            r.query.get("search") === "cart",
+        ),
+      ).toBe(true),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Xóa bộ lọc" }));
+    await waitFor(() =>
+      expect(screen.getByTestId("location")).toHaveTextContent(
+        /^\/projects\/p1\/test-plans$/,
+      ),
+    );
   });
   test("shows missing plan information without inventing dates or cases", async () => {
     const state = fixtures();
@@ -531,13 +567,17 @@ describe("Test cases and execution evidence", () => {
       within(dialog).getByLabelText("Kết quả kỳ vọng tổng thể *"),
       "Five items",
     );
-    await within(dialog).findByRole("option", { name: /Checkout campaign/ });
+    const planGroup = within(dialog).getByRole("group", {
+      name: /Thuộc kế hoạch/,
+    });
+    await within(planGroup).findByRole("checkbox", {
+      name: /Checkout campaign/,
+    });
     expect(
-      within(dialog).queryByRole("option", { name: /Archived plan/ }),
+      within(planGroup).queryByRole("checkbox", { name: /Archived plan/ }),
     ).not.toBeInTheDocument();
-    await userEvent.selectOptions(
-      within(dialog).getByLabelText(/Thuộc kế hoạch/),
-      "pl1",
+    await userEvent.click(
+      within(planGroup).getByRole("checkbox", { name: /Checkout campaign/ }),
     );
     await userEvent.click(
       within(dialog).getByRole("button", { name: "Lưu thay đổi" }),
@@ -681,10 +721,6 @@ describe("Test cases and execution evidence", () => {
     });
   });
   test("archives a case only after confirmation and uses its current revision", async () => {
-    window.confirm = jest
-      .fn()
-      .mockReturnValueOnce(false)
-      .mockReturnValueOnce(true);
     mount(
       <CaseDetail />,
       "/projects/p1/test-cases/c1",
@@ -694,9 +730,19 @@ describe("Test cases and execution evidence", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "Ngừng sử dụng" }),
     );
+    await userEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: "Hủy",
+      }),
+    );
     expect(writes("/projects/p1/test-cases/c1/archive")).toHaveLength(0);
     await userEvent.click(
       screen.getByRole("button", { name: "Ngừng sử dụng" }),
+    );
+    await userEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: "Ngừng sử dụng",
+      }),
     );
     await waitFor(() =>
       expect(writes("/projects/p1/test-cases/c1/archive")).toHaveLength(1),
@@ -704,6 +750,46 @@ describe("Test cases and execution evidence", () => {
     expect(writes("/projects/p1/test-cases/c1/archive")[0].body).toEqual({
       expectedRevision: 3,
     });
+  });
+  test("executions page filters by status, plan, and case and clears filters", async () => {
+    mount(
+      <ExecutionsPage />,
+      "/projects/p1/executions?testPlanId=pl1",
+      "/projects/:projectId/executions",
+    );
+    await screen.findByRole("link", { name: /SHOP-TC-001/ });
+    await userEvent.selectOptions(
+      screen.getByLabelText("Lọc kết quả thực thi"),
+      "FAILED",
+    );
+    await waitFor(() =>
+      expect(
+        requests.some(
+          (r) =>
+            r.path.endsWith("/executions") &&
+            r.query.get("status") === "FAILED" &&
+            r.query.get("testPlanId") === "pl1",
+        ),
+      ).toBe(true),
+    );
+    await userEvent.selectOptions(
+      screen.getByLabelText("Lọc ca kiểm thử"),
+      "c1",
+    );
+    await waitFor(() =>
+      expect(
+        requests.some(
+          (r) =>
+            r.path.endsWith("/executions") && r.query.get("testCaseId") === "c1",
+        ),
+      ).toBe(true),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Xóa bộ lọc" }));
+    await waitFor(() =>
+      expect(screen.getByTestId("location")).toHaveTextContent(
+        /^\/projects\/p1\/executions$/,
+      ),
+    );
   });
   test("records a failed execution with pinned revisions and navigates to its defect offer", async () => {
     mount(

@@ -113,6 +113,10 @@ test("three project roles complete a persisted requirement, failure, fix and fre
     await pm
       .getByRole("button", { name: "Phê duyệt baseline", exact: true })
       .click();
+    await pm
+      .getByRole("dialog")
+      .getByRole("button", { name: "Phê duyệt", exact: true })
+      .click();
     await expect(
       pm.getByText("Baseline v1", { exact: false }).first(),
     ).toBeVisible();
@@ -287,6 +291,10 @@ test("three project roles complete a persisted requirement, failure, fix and fre
     await pm.getByRole("button", { name: "Gửi duyệt", exact: true }).click();
     await pm
       .getByRole("button", { name: "Phê duyệt baseline", exact: true })
+      .click();
+    await pm
+      .getByRole("dialog")
+      .getByRole("button", { name: "Phê duyệt", exact: true })
       .click();
     await expect(
       pm.getByText("Baseline v2", { exact: false }).first(),

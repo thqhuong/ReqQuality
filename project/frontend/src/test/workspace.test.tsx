@@ -556,6 +556,10 @@ describe("Requirement workspace", () => {
       ).toBeEnabled(),
     );
     fireEvent.click(screen.getByRole("button", { name: "Ngừng sử dụng" }));
+    const confirmArchive = await screen.findByRole("dialog");
+    fireEvent.click(
+      within(confirmArchive).getByRole("button", { name: "Ngừng sử dụng" }),
+    );
     expect((await sent("requirements/r1/archive")).body).toEqual({
       expectedRevision: 4,
     });
@@ -566,10 +570,13 @@ describe("Requirement workspace", () => {
     const button = await screen.findByRole("button", {
       name: "Phê duyệt baseline",
     });
-    (window.confirm as jest.Mock).mockReturnValueOnce(false);
     fireEvent.click(button);
+    let confirm = await screen.findByRole("dialog");
+    fireEvent.click(within(confirm).getByRole("button", { name: "Hủy" }));
     expect(requests.some((r) => r.path.endsWith("/approve"))).toBe(false);
     fireEvent.click(button);
+    confirm = await screen.findByRole("dialog");
+    fireEvent.click(within(confirm).getByRole("button", { name: "Phê duyệt" }));
     expect((await sent("requirements/r1/approve")).body).toEqual({
       expectedRevision: 4,
     });
@@ -595,6 +602,10 @@ describe("Requirement workspace", () => {
       expect(screen.getByRole("button", { name: "Gỡ liên kết" })).toBeEnabled(),
     );
     fireEvent.click(screen.getByRole("button", { name: "Gỡ liên kết" }));
+    const confirmUnlink = await screen.findByRole("dialog");
+    fireEvent.click(
+      within(confirmUnlink).getByRole("button", { name: "Gỡ liên kết" }),
+    );
     await sent("links/l1", "DELETE");
     expect(
       screen.queryByRole("button", { name: "Chỉnh sửa" }),
@@ -637,8 +648,13 @@ describe("Test planning and immutable executions", () => {
     change(/Mục tiêu/, "Verify fixes", form);
     change(/Ngày bắt đầu/, "2026-09-24", form);
     change(/Ngày kết thúc/, "2026-09-25", form);
-    await form.findByRole("option", { name: /RQ-TC-001/ });
-    change(/Ca kiểm thử trong kế hoạch/, "tc1", form);
+    const caseGroup = form.getByRole("group", {
+      name: /Ca kiểm thử trong kế hoạch/,
+    });
+    const checkbox = await within(caseGroup).findByRole("checkbox", {
+      name: /RQ-TC-001/,
+    });
+    fireEvent.click(checkbox);
     save(dialog);
     expect((await sent("test-plans")).body).toMatchObject({
       title: "Regression cycle",
@@ -662,6 +678,10 @@ describe("Test planning and immutable executions", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
     fireEvent.click(screen.getByRole("button", { name: "Lưu trữ" }));
+    const confirmPlanArchive = await screen.findByRole("dialog");
+    fireEvent.click(
+      within(confirmPlanArchive).getByRole("button", { name: "Lưu trữ" }),
+    );
     expect((await sent("test-plans/pl1/archive")).body).toEqual({
       expectedRevision: 2,
     });
@@ -680,8 +700,11 @@ describe("Test planning and immutable executions", () => {
       form,
     );
     change(/Kết quả kỳ vọng tổng thể/, "Reset email delivered", form);
-    await form.findByRole("option", { name: /RQ-TP-001/ });
-    change(/Thuộc kế hoạch/, "pl1", form);
+    const planGroup = form.getByRole("group", { name: /Thuộc kế hoạch/ });
+    const planCheckbox = await within(planGroup).findByRole("checkbox", {
+      name: /RQ-TP-001/,
+    });
+    fireEvent.click(planCheckbox);
     save(dialog);
     expect((await sent("test-cases")).body).toMatchObject({
       testSteps: [
@@ -767,6 +790,10 @@ describe("Test planning and immutable executions", () => {
       ).toBeEnabled(),
     );
     fireEvent.click(screen.getByRole("button", { name: "Ngừng sử dụng" }));
+    const confirmCaseArchive = await screen.findByRole("dialog");
+    fireEvent.click(
+      within(confirmCaseArchive).getByRole("button", { name: "Ngừng sử dụng" }),
+    );
     expect((await sent("test-cases/tc1/archive")).body).toEqual({
       expectedRevision: 3,
     });
@@ -801,8 +828,13 @@ describe("Defect lifecycle and role controls", () => {
     change(/Tiêu đề lỗi/, "Missing audit", form);
     change(/Mô tả \/ kết quả thực tế/, "Audit empty", form);
     change(/Các bước tái hiện/, "Sign in then inspect audit", form);
-    await form.findByRole("option", { name: /RQ-REQ-001/ });
-    change(/Baseline yêu cầu liên quan/, "v1", form);
+    const reqGroup = form.getByRole("group", {
+      name: /Baseline yêu cầu liên quan/,
+    });
+    const reqCheckbox = await within(reqGroup).findByRole("checkbox", {
+      name: /RQ-REQ-001/,
+    });
+    fireEvent.click(reqCheckbox);
     save(dialog, "Tạo lỗi");
     expect((await sent("defects")).body).toMatchObject({
       source: "MANUAL",
@@ -989,15 +1021,30 @@ describe("Defect lifecycle and role controls", () => {
     await screen.findByRole("link", { name: "RQ-BUG-001" });
     fireEvent.click(screen.getByLabelText("Được giao cho tôi"));
     change("Trạng thái lỗi", "RESOLVED");
+    change("Lọc mức độ lỗi", "MAJOR");
+    change("Lọc ưu tiên lỗi", "HIGH");
+    change("Lọc nguồn lỗi", "EXECUTION");
     await waitFor(() =>
       expect(
         requests.some(
           (r) =>
             r.query.get("assigneeId") === "u1" &&
-            r.query.get("status") === "RESOLVED",
+            r.query.get("status") === "RESOLVED" &&
+            r.query.get("severity") === "MAJOR" &&
+            r.query.get("priority") === "HIGH" &&
+            r.query.get("source") === "EXECUTION",
         ),
       ).toBe(true),
     );
+    fireEvent.click(await screen.findByRole("link", { name: "RQ-BUG-001" }));
+    await screen.findByRole("heading", { name: "Login failure" });
+    const back = document.querySelector(".back-link") as HTMLAnchorElement;
+    expect(back.getAttribute("href")).toContain("severity=MAJOR");
+    expect(back.getAttribute("href")).toContain("source=EXECUTION");
+    fireEvent.click(back);
+    await screen.findByRole("button", { name: "Xóa bộ lọc" });
+    fireEvent.click(screen.getByRole("button", { name: "Xóa bộ lọc" }));
+    await waitFor(() => expect(window.location.search).toBe(""));
   });
 });
 
@@ -1017,6 +1064,10 @@ describe("Evidence views and workspace navigation", () => {
     expect(
       screen.getByRole("link", { name: "RQ-BUG-001" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Có rủi ro" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Đã xác minh" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Xóa bộ lọc" }));
+    expect(screen.getByRole("link", { name: "RQ-REQ-002" })).toBeInTheDocument();
     change("Tìm kiếm", "missing");
     expect(
       await screen.findByText("Không có yêu cầu phù hợp"),
@@ -1113,11 +1164,13 @@ describe("Evidence views and workspace navigation", () => {
   test("project picker resets context and mobile navigation closes on route selection", async () => {
     await open("requirements");
     await screen.findByRole("link", { name: "RQ-REQ-001" });
+    expect(document.title).toBe("Yêu cầu & backlog · RQ · ReqQuality");
     fireEvent.click(screen.getByRole("button", { name: "Mở menu" }));
     expect(
       screen.getByRole("button", { name: "Đóng điều hướng" }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("link", { name: "Ma trận truy vết" }));
+    expect(document.title).toBe("Ma trận truy vết · RQ · ReqQuality");
     expect(
       screen.queryByRole("button", { name: "Đóng điều hướng" }),
     ).not.toBeInTheDocument();
@@ -1157,6 +1210,17 @@ describe("Evidence views and workspace navigation", () => {
     expect(
       await screen.findByText("Đã đánh dấu thông báo đã đọc."),
     ).toBeInTheDocument();
+  });
+  test("notifications page disables mark-all button when unread count is zero", async () => {
+    state.notifications = state.notifications.map((n: any) => ({
+      ...n,
+      readAt: timestamp,
+    }));
+    await open("notifications");
+    const markAll = await screen.findByRole("button", {
+      name: "Đánh dấu tất cả đã đọc",
+    });
+    await waitFor(() => expect(markAll).toBeDisabled());
   });
   test("reports page supports resource selection and HTML export alongside CSV", async () => {
     const click = jest

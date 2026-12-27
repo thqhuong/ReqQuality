@@ -204,6 +204,8 @@ export const labels: Record<string, string> = {
   VALID: "Hợp lệ",
   NEEDS_REVIEW: "Cần rà soát",
   BROKEN: "Mất liên kết",
+  MANUAL: "Thủ công",
+  EXECUTION: "Lượt kiểm thử",
   true: "Cần rà soát",
   false: "Không cần rà soát",
 };
@@ -235,3 +237,13 @@ export const defectStatuses = [
   "REOPENED",
   "REJECTED",
 ];
+export const defectSeverities = [
+  "BLOCKER",
+  "CRITICAL",
+  "MAJOR",
+  "MINOR",
+  "TRIVIAL",
+];
+export const defectSources = ["EXECUTION", "MANUAL"];
+export const testPlanStatuses = ["PLANNING", "ACTIVE", "COMPLETED", "ARCHIVED"];
+export const executionStatuses = ["PASSED", "FAILED", "BLOCKED", "SKIPPED"];

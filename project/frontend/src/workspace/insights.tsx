@@ -4,7 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   Bell,
+  Bug,
   CheckCheck,
+  CheckCircle2,
   Download,
   FileCode2,
   GitBranch,
@@ -446,10 +448,20 @@ export function TraceabilityPage() {
     ORPHAN: allRows.filter((r) => r.coverageStatus === "ORPHAN").length,
     NEEDS_REVIEW: allRows.filter((r) => r.coverageStatus === "NEEDS_REVIEW")
       .length,
+    AT_RISK: allRows.filter((r) => r.coverageStatus === "AT_RISK").length,
+    VERIFIED: allRows.filter((r) => r.coverageStatus === "VERIFIED").length,
     OPEN_DEFECTS: allRows.filter((r) =>
       r.defects.some((d) => !["CLOSED", "REJECTED"].includes(d.status)),
     ).length,
   };
+  const filtered = filter !== "ALL" || Boolean(search);
+  const clearFilters = () =>
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete("filter");
+      next.delete("search");
+      return next;
+    });
   const verifiedCount = allRows.filter(
     (r) => r.coverageStatus === "VERIFIED",
   ).length;
@@ -512,20 +524,24 @@ export function TraceabilityPage() {
           value={search}
           onChange={(v) =>
             setParams((prev) => {
-              prev.set("search", v);
-              return prev;
+              const next = new URLSearchParams(prev);
+              v ? next.set("search", v) : next.delete("search");
+              return next;
             })
           }
         />
         <span className="muted text-small">
           {rows.length}/{allRows.length} yêu cầu
         </span>
+        {filtered && <Button onClick={clearFilters}>Xóa bộ lọc</Button>}
       </div>
       <div className="tabs">
         {[
           ["ALL", "Tất cả"],
           ["ORPHAN", "Chưa có test"],
           ["NEEDS_REVIEW", "Cần rà soát"],
+          ["AT_RISK", "Có rủi ro"],
+          ["VERIFIED", "Đã xác minh"],
           ["OPEN_DEFECTS", "Có lỗi đang mở"],
         ].map(([value, title]) => (
           <button
@@ -533,8 +549,11 @@ export function TraceabilityPage() {
             className={filter === value ? "active" : ""}
             onClick={() =>
               setParams((prev) => {
-                prev.set("filter", value);
-                return prev;
+                const next = new URLSearchParams(prev);
+                value === "ALL"
+                  ? next.delete("filter")
+                  : next.set("filter", value);
+                return next;
               })
             }
           >
@@ -688,6 +707,17 @@ export function NotificationsPage() {
     TestCase: "test-cases",
     Defect: "defects",
   };
+  const notificationMeta = (n: Notification) => {
+    const type = (n.type || "").toUpperCase();
+    const entity = (n.entityType || "").toLowerCase();
+    if (type === "BASELINE_CHANGED" || entity === "requirement")
+      return { icon: GitBranch, label: "Thay đổi baseline", tone: "amber" };
+    if (type.includes("DEFECT") || entity === "defect")
+      return { icon: Bug, label: "Lỗi", tone: "rose" };
+    if (type.includes("TEST") || entity.includes("test"))
+      return { icon: CheckCircle2, label: "Kiểm thử", tone: "emerald" };
+    return { icon: Bell, label: "Hoạt động", tone: "blue" };
+  };
   return (
     <>
       <PageHead
@@ -696,7 +726,7 @@ export function NotificationsPage() {
         description="Các thay đổi liên quan đến công việc của bạn trong dự án."
         actions={
           <Button
-            disabled={action.isPending}
+            disabled={action.isPending || unreadCount === 0}
             onClick={() => markRead("all")}
           >
             <CheckCheck size={16} />
@@ -742,34 +772,46 @@ export function NotificationsPage() {
         />
       ) : (
         <div className="panel notification-list">
-          {items(result.data).map((n) => (
-            <div key={n.id} className={n.readAt ? "read" : "unread"}>
-              <Bell size={18} />
-              <div>
-                <strong>{n.title}</strong>
-                <p>{n.message}</p>
-                <span className="cell-sub">{date(n.createdAt)}</span>
-                <div className="actions">
-                  {paths[n.entityType] && (
-                    <Link
-                      to={`/projects/${project.id}/${paths[n.entityType]}/${n.entityId}`}
-                    >
-                      Xem chi tiết →
-                    </Link>
-                  )}
-                  {!n.readAt && (
-                    <Button
-                      kind="ghost"
-                      disabled={action.isPending}
-                      onClick={() => markRead(n.id)}
-                    >
-                      Đã đọc
-                    </Button>
-                  )}
+          {items(result.data).map((n) => {
+            const meta = notificationMeta(n);
+            const Icon = meta.icon;
+            return (
+              <div key={n.id} className={n.readAt ? "read" : "unread"}>
+                <span
+                  className={`notification-icon tone-${meta.tone}`}
+                  aria-hidden="true"
+                >
+                  <Icon size={17} />
+                </span>
+                <div>
+                  <div className="notification-head">
+                    <strong>{n.title}</strong>
+                    <span className="notification-type-chip">{meta.label}</span>
+                  </div>
+                  <p>{n.message}</p>
+                  <span className="cell-sub">{date(n.createdAt)}</span>
+                  <div className="actions">
+                    {paths[n.entityType] && (
+                      <Link
+                        to={`/projects/${project.id}/${paths[n.entityType]}/${n.entityId}`}
+                      >
+                        Xem chi tiết →
+                      </Link>
+                    )}
+                    {!n.readAt && (
+                      <Button
+                        kind="ghost"
+                        disabled={action.isPending}
+                        onClick={() => markRead(n.id)}
+                      >
+                        Đã đọc
+                      </Button>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
           <Pagination data={result.data} onPage={setPage} />
         </div>
       )}

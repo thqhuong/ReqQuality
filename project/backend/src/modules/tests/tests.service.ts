@@ -4,6 +4,7 @@ import {
   ConflictException,
 } from "@nestjs/common";
 import {
+  ExecutionStatus,
   Prisma,
   ProjectRole,
   TestCaseStatus,
@@ -64,8 +65,16 @@ export class TestsService {
     await this.access.requireMember(projectId, userId);
     const { page, pageSize, skip, take } = pageArgs(query);
     if (kind === "executions") {
+      if (
+        query.status &&
+        !Object.values(ExecutionStatus).includes(
+          query.status as ExecutionStatus,
+        )
+      )
+        throw new BadRequestException("Kết quả thực thi không hợp lệ.");
       const where = {
         projectId,
+        ...(query.status ? { status: query.status as ExecutionStatus } : {}),
         ...(query.testCaseId ? { testCaseId: query.testCaseId } : {}),
         ...(query.testPlanId ? { testPlanId: query.testPlanId } : {}),
       };
@@ -81,21 +90,33 @@ export class TestsService {
       ]);
       return { items, total, page, pageSize };
     }
-    const where = {
-      projectId,
-      ...(query.search
-        ? { title: { contains: query.search, mode: "insensitive" as const } }
-        : {}),
-    };
     if (kind === "plans") {
       if (
         query.status &&
         !Object.values(TestPlanStatus).includes(query.status as TestPlanStatus)
       )
         throw new BadRequestException("Trạng thái kế hoạch không hợp lệ.");
-      const planWhere = {
-        ...where,
+      const planWhere: Prisma.TestPlanWhereInput = {
+        projectId,
         ...(query.status ? { status: query.status as TestPlanStatus } : {}),
+        ...(query.search
+          ? {
+              OR: [
+                {
+                  title: {
+                    contains: query.search,
+                    mode: "insensitive" as const,
+                  },
+                },
+                {
+                  planCode: {
+                    contains: query.search,
+                    mode: "insensitive" as const,
+                  },
+                },
+              ],
+            }
+          : {}),
       };
       const [items, total] = await this.prisma.$transaction([
         this.prisma.testPlan.findMany({
@@ -115,7 +136,25 @@ export class TestsService {
     )
       throw new BadRequestException("Trạng thái ca kiểm thử không hợp lệ.");
     const caseWhere: Prisma.TestCaseWhereInput = {
-      ...where,
+      projectId,
+      ...(query.search
+        ? {
+            OR: [
+              {
+                title: {
+                  contains: query.search,
+                  mode: "insensitive" as const,
+                },
+              },
+              {
+                testCode: {
+                  contains: query.search,
+                  mode: "insensitive" as const,
+                },
+              },
+            ],
+          }
+        : {}),
       ...(query.status ? { status: query.status as TestCaseStatus } : {}),
       ...(query.priority ? { priority: query.priority } : {}),
       ...(query.testPlanId

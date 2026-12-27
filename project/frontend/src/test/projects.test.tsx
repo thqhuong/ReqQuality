@@ -106,8 +106,15 @@ beforeEach(() => {
 });
 test("login submits credentials, stores signed session and moves to the project list", async () => {
   renderPage(<AuthPage />);
+  expect(document.title).toBe("Đăng nhập · ReqQuality");
+  const passwordInput = screen.getByLabelText("Mật khẩu");
+  expect(passwordInput).toHaveAttribute("type", "password");
+  await userEvent.click(screen.getByRole("button", { name: "Hiện mật khẩu" }));
+  expect(passwordInput).toHaveAttribute("type", "text");
+  await userEvent.click(screen.getByRole("button", { name: "Ẩn mật khẩu" }));
+  expect(passwordInput).toHaveAttribute("type", "password");
   await userEvent.type(screen.getByLabelText("Email"), "pm@example.test");
-  await userEvent.type(screen.getByLabelText("Mật khẩu"), "Password123!");
+  await userEvent.type(passwordInput, "Password123!");
   await userEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
   expect(await screen.findByText("Dự án sau đăng nhập")).toBeInTheDocument();
   expect(hasToken()).toBe(true);
@@ -242,8 +249,10 @@ test("PM adds an existing account, changes its role, and confirms removal", asyn
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
   await userEvent.click(screen.getByRole("button", { name: "Gỡ" }));
-  expect(window.confirm).toHaveBeenCalledWith(
-    expect.stringContaining(person.fullName),
+  const confirm = await screen.findByRole("dialog");
+  expect(confirm).toHaveTextContent(person.fullName);
+  await userEvent.click(
+    within(confirm).getByRole("button", { name: "Gỡ thành viên" }),
   );
   await waitFor(() =>
     expect(fetch).toHaveBeenCalledWith(
@@ -274,9 +283,10 @@ test.each(["DEVELOPER", "TESTER"] as const)(
   },
 );
 test("cancelled removal does not issue a DELETE", async () => {
-  window.confirm = jest.fn(() => false);
   renderPage(<MembersPage />);
   await userEvent.click(await screen.findByRole("button", { name: "Gỡ" }));
+  const confirm = await screen.findByRole("dialog");
+  await userEvent.click(within(confirm).getByRole("button", { name: "Hủy" }));
   expect(
     (fetch as jest.Mock).mock.calls.some(
       ([, opts]) => opts.method === "DELETE",
