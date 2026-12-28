@@ -74,6 +74,8 @@ export class DefectsService {
       ...(query.status ? { status: query.status as DefectStatus } : {}),
       ...(query.assigneeId ? { assigneeId: query.assigneeId } : {}),
       ...(query.priority ? { priority: query.priority } : {}),
+      ...(query.severity ? { severity: query.severity } : {}),
+      ...(query.source ? { source: query.source } : {}),
       ...(query.search
         ? {
             OR: [

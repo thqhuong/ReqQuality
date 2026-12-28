@@ -327,9 +327,9 @@ try {
   });
   compose(["--profile", "tools", "run", "--rm", "--no-deps", "seed"]);
   const initial = snapshot("seedOnce");
-  assert.equal(initial.users.count, 3);
-  assert.equal(initial.projects.count, 2);
-  assert.equal(initial.requirements.count, 6);
+  assert.equal(initial.users.count, 5);
+  assert.equal(initial.projects.count, 4);
+  assert.equal(initial.requirements.count, 32);
   assert.ok(initial.test_executions.count > 0);
   assert.ok(initial.defect_status_history.count > 0);
   // Mark existing account and historical records to detect destructive reseeding.

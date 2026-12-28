@@ -396,6 +396,25 @@ describe("Untrusted input and export protections", () => {
       expect.arrayContaining(["page", "pageSize", "needsReview"]),
     );
   });
+  it("validates defect severity and source query filters", async () => {
+    expect(
+      await validate(
+        plainToInstance(ListDto, {
+          severity: "CRITICAL",
+          source: "MANUAL",
+        }),
+      ),
+    ).toHaveLength(0);
+    const invalid = await validate(
+      plainToInstance(ListDto, {
+        severity: "EXTREME",
+        source: "IMPORT",
+      }),
+    );
+    expect(invalid.map((e) => e.property)).toEqual(
+      expect.arrayContaining(["severity", "source"]),
+    );
+  });
   it.each([
     '=HYPERLINK("https://example.invalid")',
     "+1+1",

@@ -3,8 +3,8 @@
 | Kiểm soát tài liệu | Nội dung |
 | --- | --- |
 | **Document ID** | `DOC-PROMPT-01` |
-| **Phiên bản** | `2.1` (Cập nhật cuối Sprint 6: `#17`, `#40`, báo cáo Đợt 6) |
-| **Ngày cập nhật** | `05/12/2026` (Asia/Saigon) |
+| **Phiên bản** | `2.2` (Cập nhật Sprint 8: rà soát bố cục UI `#59`) |
+| **Ngày cập nhật** | `23/12/2026` (Asia/Saigon) |
 | **Phụ trách chính** | Trần Hữu Quốc Hướng (MSSV: `24520644` — Trưởng nhóm) |
 | **Phối hợp & Review** | Nguyễn Lê Đức Huy (MSSV: `24520680` — Đồng phát triển) |
 | **Môn học / Đề tài** | Đồ án 1 (`SE121`) · Đề tài STT 119: *Xây dựng hệ thống quản lý yêu cầu và chất lượng dự án phần mềm (ReqQuality)* |
@@ -37,6 +37,7 @@
 | **Sprint 6** | 04/12 | [2026-12-04-issue17-req-tc-verification.md](./2026-12-04-issue17-req-tc-verification.md) | Kiểm chứng AC Requirement–Test Case (`Q17-01..Q17-06`, 135/135 BE + bằng chứng SHA-256, `#17`) |
 | **Sprint 6** | 05/12 | [2026-12-05-issue40-dashboard-notif-export.md](./2026-12-05-issue40-dashboard-notif-export.md) | Hoàn thiện `baselineCoverageRate`, lọc `unreadOnly`/badge và xuất HTML/CSV 3 tài nguyên (`#40`) |
 | **Sprint 6** | 06/12 | [2026-12-06-sprint6-report.md](./2026-12-06-sprint6-report.md) | Chốt Sprint 6, cập nhật bản thảo `v1.2`, xuất `Nhom05_20261206.pdf` và đồng bộ `develop → main` |
+| **Sprint 8** | 23/12 | [2026-12-23-ui-layout-alignment-audit.md](./2026-12-23-ui-layout-alignment-audit.md) | Rà soát & sửa căn chỉnh bố cục đa màn hình (`1440/1024/390px`, `#59`) |
 
 ---
 

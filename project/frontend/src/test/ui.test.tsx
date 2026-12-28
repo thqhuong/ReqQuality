@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -94,7 +94,9 @@ test("form handles choice, multi-choice, number and date fields before saving on
     />,
   );
   await userEvent.selectOptions(screen.getByLabelText("Vai trò *"), "TESTER");
-  await userEvent.selectOptions(screen.getByLabelText("Ca test"), ["1", "2"]);
+  const multiGroup = screen.getByRole("group", { name: "Ca test" });
+  await userEvent.click(within(multiGroup).getByRole("checkbox", { name: "Một" }));
+  await userEvent.click(within(multiGroup).getByRole("checkbox", { name: "Hai" }));
   await userEvent.type(screen.getByLabelText("Số điểm"), "5");
   fireEvent.change(screen.getByLabelText("Ngày"), {
     target: { value: "2026-09-23" },
@@ -137,25 +139,63 @@ test("pending saves disable submission and prevent duplicate requests", async ()
 });
 test("dirty dialog requires confirmation and Escape uses the same guard", async () => {
   const close = jest.fn();
-  window.confirm = jest
-    .fn()
-    .mockReturnValueOnce(false)
-    .mockReturnValueOnce(true);
   render(
     <Dialog title="Chưa lưu" dirty onClose={close}>
       <p>Nội dung</p>
     </Dialog>,
   );
   await userEvent.click(screen.getByRole("button", { name: "Đóng hộp thoại" }));
+  const keepEditing = await screen.findByRole("button", {
+    name: "Tiếp tục chỉnh sửa",
+  });
+  await userEvent.click(keepEditing);
   expect(close).not.toHaveBeenCalled();
   fireEvent(
     screen.getByRole("dialog"),
     new Event("cancel", { bubbles: true, cancelable: true }),
   );
+  const discard = await screen.findByRole("button", { name: "Bỏ thay đổi" });
+  await userEvent.click(discard);
   expect(close).toHaveBeenCalledTimes(1);
   const event = new Event("beforeunload", { cancelable: true });
   window.dispatchEvent(event);
   expect(event.defaultPrevented).toBe(true);
+});
+
+test("FormDialog validates required multiselect and supports Cancel button", async () => {
+  const submit = jest.fn().mockResolvedValue(undefined);
+  const close = jest.fn();
+  render(
+    <FormDialog
+      title="Chọn nhiều"
+      fields={[
+        {
+          name: "ids",
+          label: "Mục liên quan",
+          type: "multiselect",
+          required: true,
+          options: [
+            { value: "a", label: "Mục Alpha" },
+            { value: "b", label: "Mục Beta" },
+          ],
+        },
+      ]}
+      onSubmit={submit}
+      onClose={close}
+    />,
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Lưu thay đổi" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Mục liên quan");
+  expect(submit).not.toHaveBeenCalled();
+
+  const group = screen.getByRole("group", { name: "Mục liên quan *" });
+  await userEvent.type(within(group).getByLabelText("Lọc Mục liên quan"), "Beta");
+  expect(within(group).queryByText("Mục Alpha")).not.toBeInTheDocument();
+  await userEvent.click(within(group).getByRole("button", { name: "Chọn tất cả" }));
+  await userEvent.click(screen.getByRole("button", { name: "Hủy" }));
+  expect(await screen.findByRole("button", { name: "Bỏ thay đổi" })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: "Bỏ thay đổi" }));
+  expect(close).toHaveBeenCalledTimes(1);
 });
 test("clean backdrop closes, inner content does not, focus returns to trigger", async () => {
   function Host() {
@@ -203,20 +243,57 @@ test("pagination exposes bounds and requested page, not a fabricated page change
   view.rerender(<Pagination onPage={onPage} />);
   expect(screen.queryByText(/bản ghi/)).not.toBeInTheDocument();
 });
-test("search and filters pass the exact selection including clearing", async () => {
-  const change = jest.fn();
-  render(
-    <>
-      <SearchBox value="" onChange={change} />
-      <Select value="" onChange={change} options={["DRAFT"]} ariaLabel="Lọc" />
-    </>,
-  );
-  fireEvent.change(screen.getByLabelText("Tìm kiếm"), {
-    target: { value: "Đơn hàng" },
-  });
-  await userEvent.selectOptions(screen.getByLabelText("Lọc"), "DRAFT");
-  expect(change).toHaveBeenCalledWith("Đơn hàng");
-  expect(change).toHaveBeenCalledWith("DRAFT");
+test("search debounces input, clears immediately, and filter passes exact selection", async () => {
+  jest.useFakeTimers();
+  try {
+    const change = jest.fn();
+    render(
+      <>
+        <SearchBox value="" onChange={change} />
+        <Select value="" onChange={change} options={["DRAFT"]} ariaLabel="Lọc" />
+      </>,
+    );
+    fireEvent.change(screen.getByLabelText("Tìm kiếm"), {
+      target: { value: "Đơn hàng" },
+    });
+    expect(change).not.toHaveBeenCalled();
+    act(() => {
+      jest.advanceTimersByTime(260);
+    });
+    expect(change).toHaveBeenCalledWith("Đơn hàng");
+    change.mockClear();
+    fireEvent.change(screen.getByLabelText("Tìm kiếm"), {
+      target: { value: "Thanh toán" },
+    });
+    expect(change).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByLabelText("Tìm kiếm"), { key: "Enter" });
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(change).toHaveBeenCalledWith("Thanh toán");
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
+    expect(change).toHaveBeenCalledTimes(1);
+    change.mockClear();
+    fireEvent.change(screen.getByLabelText("Tìm kiếm"), {
+      target: { value: "Giỏ hàng" },
+    });
+    expect(change).not.toHaveBeenCalled();
+    fireEvent.blur(screen.getByLabelText("Tìm kiếm"));
+    expect(change).toHaveBeenCalledTimes(1);
+    expect(change).toHaveBeenCalledWith("Giỏ hàng");
+    act(() => {
+      jest.advanceTimersByTime(300);
+    });
+    expect(change).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Xóa từ khóa tìm kiếm" }));
+    expect(change).toHaveBeenCalledWith("");
+    fireEvent.change(screen.getByLabelText("Lọc"), {
+      target: { value: "DRAFT" },
+    });
+    expect(change).toHaveBeenCalledWith("DRAFT");
+  } finally {
+    jest.useRealTimers();
+  }
 });
 test("status and feedback components retain accessible names and retry action", async () => {
   const retry = jest.fn();
@@ -291,6 +368,44 @@ test("CSV export preserves filters, creates a file only after successful fetch, 
   await userEvent.click(screen.getByRole("button", { name: "Xuất CSV" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Không kết nối");
   expect(click).toHaveBeenCalledTimes(1);
+  click.mockRestore();
+});
+
+test("ExportButton emits success and error toasts inside ToastProvider without inline ErrorBox", async () => {
+  const project: Project = {
+    id: "p1",
+    name: "Store",
+    key: "EC",
+    status: "ACTIVE",
+    role: "TESTER",
+  };
+  const click = jest
+    .spyOn(HTMLAnchorElement.prototype, "click")
+    .mockImplementation(() => {});
+  global.fetch = jest
+    .fn()
+    .mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      headers: { get: () => "text/csv" },
+      text: async () => "csv-data",
+    })
+    .mockRejectedValueOnce(new Error("offline"));
+  const { container } = render(
+    <QueryClientProvider client={new QueryClient()}>
+      <ProjectContext.Provider value={project}>
+        <ToastProvider>
+          <ExportButton resource="requirements" />
+        </ToastProvider>
+      </ProjectContext.Provider>
+    </QueryClientProvider>,
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Xuất CSV" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Đã xuất báo cáo CSV.");
+  await userEvent.click(screen.getByRole("button", { name: "Xuất CSV" }));
+  const alert = await screen.findByRole("alert");
+  expect(alert).toHaveTextContent("Không kết nối");
+  expect(container.querySelector(".export-action .error-box")).toBeNull();
   click.mockRestore();
 });
 

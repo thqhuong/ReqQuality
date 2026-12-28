@@ -25,6 +25,7 @@ import { ExportButton } from "./export";
 import {
   Badge,
   Button,
+  ConfirmDialog,
   Dialog,
   Empty,
   ErrorBox,
@@ -354,6 +355,16 @@ export function RequirementDetail() {
   const [editing, setEditing] = useState(false);
   const [linking, setLinking] = useState(false);
   const [diff, setDiff] = useState(false);
+  const [confirmAction, setConfirmAction] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    tone?: "primary" | "danger";
+    path: string;
+    body?: unknown;
+    method?: string;
+    successMessage: string;
+  } | null>(null);
   const [leftId, setLeftId] = useState("");
   const [rightId, setRightId] = useState("");
   const action = useAction(
@@ -433,20 +444,18 @@ export function RequirementDetail() {
                 <Button
                   kind="primary"
                   disabled={action.isPending}
-                  onClick={() => {
-                    if (
-                      window.confirm(
+                  onClick={() =>
+                    setConfirmAction({
+                      title: "Phê duyệt baseline mới?",
+                      message:
                         "Phê duyệt baseline mới? Các ca kiểm thử liên quan sẽ cần rà soát.",
-                      )
-                    )
-                      action.mutate(
-                        {
-                          path: `requirements/${id}/approve`,
-                          body: { expectedRevision: req.revision },
-                        },
-                        { onSuccess: () => notify("Đã phê duyệt baseline mới.") },
-                      );
-                  }}
+                      confirmLabel: "Phê duyệt",
+                      tone: "primary",
+                      path: `requirements/${id}/approve`,
+                      body: { expectedRevision: req.revision },
+                      successMessage: "Đã phê duyệt baseline mới.",
+                    })
+                  }
                 >
                   <Check size={16} />
                   Phê duyệt baseline
@@ -538,20 +547,18 @@ export function RequirementDetail() {
                         kind="ghost"
                         aria-label="Gỡ liên kết"
                         disabled={action.isPending}
-                        onClick={() => {
-                          if (
-                            window.confirm(
+                        onClick={() =>
+                          setConfirmAction({
+                            title: "Gỡ liên kết ca kiểm thử?",
+                            message:
                               "Gỡ liên kết hiện tại? Lịch sử thực thi vẫn được giữ lại.",
-                            )
-                          )
-                            action.mutate(
-                              {
-                                path: `links/${link.id}`,
-                                method: "DELETE",
-                              },
-                              { onSuccess: () => notify("Đã gỡ liên kết.") },
-                            );
-                        }}
+                            confirmLabel: "Gỡ liên kết",
+                            tone: "danger",
+                            path: `links/${link.id}`,
+                            method: "DELETE",
+                            successMessage: "Đã gỡ liên kết.",
+                          })
+                        }
                       >
                         Gỡ
                       </Button>
@@ -641,22 +648,18 @@ export function RequirementDetail() {
               <Button
                 kind="danger"
                 disabled={action.isPending}
-                onClick={() => {
-                  if (
-                    window.confirm(
+                onClick={() =>
+                  setConfirmAction({
+                    title: "Ngừng sử dụng yêu cầu?",
+                    message:
                       "Ngừng sử dụng yêu cầu này? Lịch sử sẽ được giữ lại.",
-                    )
-                  )
-                    action.mutate(
-                      {
-                        path: `requirements/${id}/archive`,
-                        body: { expectedRevision: req.revision },
-                      },
-                      {
-                        onSuccess: () => notify("Đã ngừng sử dụng yêu cầu."),
-                      },
-                    );
-                }}
+                    confirmLabel: "Ngừng sử dụng",
+                    tone: "danger",
+                    path: `requirements/${id}/archive`,
+                    body: { expectedRevision: req.revision },
+                    successMessage: "Đã ngừng sử dụng yêu cầu.",
+                  })
+                }
               >
                 Ngừng sử dụng
               </Button>
@@ -679,6 +682,7 @@ export function RequirementDetail() {
               label: "Ca kiểm thử",
               type: "select",
               required: true,
+              emptyMessage: "Chưa có ca kiểm thử hoạt động để liên kết.",
               options: items(cases.data)
                 .filter((tc) => tc.status !== "DEPRECATED")
                 .map((tc) => ({
@@ -741,6 +745,30 @@ export function RequirementDetail() {
             </div>
           </div>
         </Dialog>
+      )}
+      {confirmAction && (
+        <ConfirmDialog
+          title={confirmAction.title}
+          message={confirmAction.message}
+          confirmLabel={confirmAction.confirmLabel}
+          tone={confirmAction.tone}
+          busy={action.isPending}
+          onCancel={() => setConfirmAction(null)}
+          onConfirm={() => {
+            const pending = confirmAction;
+            setConfirmAction(null);
+            action.mutate(
+              {
+                path: pending.path,
+                body: pending.body,
+                method: pending.method,
+              },
+              {
+                onSuccess: () => notify(pending.successMessage),
+              },
+            );
+          }}
+        />
       )}
     </>
   );

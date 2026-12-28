@@ -117,7 +117,7 @@ async function openEditor(spec: Scenario, failFirstWrite = false) {
   await screen.findByRole("heading", { name: spec.title });
   await userEvent.click(screen.getByRole("button", { name: "Chỉnh sửa" }));
   const dialog = screen.getByRole("dialog");
-  await within(dialog).findByRole("option", { name: new RegExp(spec.activeCode) });
+  await within(dialog).findByRole("checkbox", { name: new RegExp(spec.activeCode) });
   return dialog;
 }
 
@@ -132,14 +132,14 @@ afterEach(() => clients.splice(0).forEach((client) => client.clear()));
 describe("Archived test memberships", () => {
   test.each(scenarios)("editing $name shows history and submits only active IDs", async (spec) => {
     const dialog = await openEditor(spec);
-    const selector = within(dialog).getByLabelText(spec.membershipLabel);
+    const selector = within(dialog).getByRole("group", { name: spec.membershipLabel });
     expect(dialog).toHaveTextContent(spec.archivedCode);
     expect(dialog).toHaveTextContent(/lịch sử|chỉ đọc|giữ nguyên|giữ lại/i);
-    expect(within(selector).getAllByRole("option")).toHaveLength(1);
-    expect(within(selector).queryByRole("option", {
+    expect(within(selector).getAllByRole("checkbox")).toHaveLength(1);
+    expect(within(selector).queryByRole("checkbox", {
       name: new RegExp(spec.archivedCode),
     })).not.toBeInTheDocument();
-    expect(selector).toHaveValue([spec.activeId]);
+    expect(within(selector).getByRole("checkbox", { name: new RegExp(spec.activeCode) })).toBeChecked();
     await userEvent.clear(within(dialog).getByLabelText(spec.titleLabel));
     await userEvent.type(within(dialog).getByLabelText(spec.titleLabel), "Updated active artifact");
     await userEvent.click(within(dialog).getByRole("button", { name: "Lưu thay đổi" }));
@@ -154,13 +154,14 @@ describe("Archived test memberships", () => {
 
   test.each(scenarios)("clearing active membership in $name survives an API error", async (spec) => {
     const dialog = await openEditor(spec, true);
-    const selector = within(dialog).getByLabelText(spec.membershipLabel);
-    await userEvent.deselectOptions(selector, spec.activeId);
+    const selector = within(dialog).getByRole("group", { name: spec.membershipLabel });
+    const checkbox = within(selector).getByRole("checkbox", { name: new RegExp(spec.activeCode) });
+    await userEvent.click(checkbox);
     await userEvent.clear(within(dialog).getByLabelText(spec.titleLabel));
     await userEvent.type(within(dialog).getByLabelText(spec.titleLabel), "Keep historical association");
     await userEvent.click(within(dialog).getByRole("button", { name: "Lưu thay đổi" }));
     expect(await within(dialog).findByRole("alert")).toHaveTextContent("Membership revision conflict");
-    expect(selector).toHaveValue([]);
+    expect(checkbox).not.toBeChecked();
     expect(dialog).toHaveTextContent(spec.archivedCode);
     expect(within(dialog).getByLabelText(spec.titleLabel)).toHaveValue("Keep historical association");
     await userEvent.click(within(dialog).getByRole("button", { name: "Lưu thay đổi" }));

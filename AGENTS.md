@@ -1,23 +1,22 @@
 # SE121 - Đồ án 1 (Capstone Project 1)
 
 > **Tài liệu ngữ cảnh và chỉ dẫn dành cho AI Agents (Context & Agent Instructions)**
-> **Cập nhật Snapshot: 05/12/2026 (Asia/Ho_Chi_Minh).**
+> **Cập nhật Snapshot: 13/12/2026 (Asia/Ho_Chi_Minh).**
 
-## Hiện trạng, Sản phẩm & Lịch trình (05/12/2026)
+## Hiện trạng, Sản phẩm & Lịch trình (13/12/2026)
 
-- **Sản phẩm & Kho chính thức:** Hệ thống **ReqQuality** ([`thqhuong/ReqQuality`](https://github.com/thqhuong/ReqQuality), nhánh `develop` & `main` đã đồng bộ cuối Sprint 6) — `React + TypeScript + Vite/Tailwind`, `NestJS REST API`, `PostgreSQL/Prisma`; demo dự kiến **Vercel + Render + Supabase**. *(Lưu ý cứng: không đưa RAG/AI, GitHub CI dashboard hay code coverage thành tính năng sản phẩm; xem [`Noi Dung.md`](./Noi%20Dung.md)).*
+- **Sản phẩm & Kho chính thức:** Hệ thống **ReqQuality** ([`thqhuong/ReqQuality`](https://github.com/thqhuong/ReqQuality), nhánh `develop` & `main` đã đồng bộ) — `React + TypeScript + Vite/Tailwind`, `NestJS REST API`, `PostgreSQL/Prisma`.
+- **Môi trường Demo Live (`#45` đã triển khai & kiểm chứng):** Frontend Vercel `https://req-quality.vercel.app` · Backend Render `https://reqquality-api.onrender.com/api/v1` · DB Supabase PostgreSQL (Singapore, Session pooler `5432`, đã seed `ECOMM` & `PRIVATE`). *(Lưu ý cứng: không đưa RAG/AI, GitHub CI dashboard hay code coverage thành tính năng sản phẩm; xem [`Noi Dung.md`](./Noi%20Dung.md)).*
 - **Các đầu ra đi kèm:** Bộ Prompt Engineering Sprint 1–6 (`docs/prompts/`, `#39` v2.1), Báo cáo tiến độ định kỳ 2 tuần/lần (`Nhom05_YYYYMMDD.pdf`), Báo cáo tổng kết Đồ án 1 (bản thảo `v1.2`), Slide & Video thuyết minh.
 - **Tiến độ mã nguồn & Báo cáo:**
-  - Đã hợp nhất lên `develop`: PR `#50` (`#16`), PR `#38` (`#9`), PR `#51` (UI/UX), PR `#52` (`#3`, `#39`, `#42`), PR `#53` (`#43` & review `#42`), PR `#54` (`#17` kiểm chứng Req–TC), PR `#55` (`#40` Dashboard/Notif/Export). Bộ kiểm thử CI: Backend `138/138` (`98,92%` lines), Frontend `147/147` (`93,77%` lines), Docker E2E PASS.
-  - **Báo cáo định kỳ:** Đợt 1–5 (`27/09`, `11/10`, `25/10`, `08/11`, `22/11`) đã nộp; Đợt 6 (`Nhom05_20261206.md/.docx/.pdf`) đã hoàn tất theo chuẩn, sẵn sàng upload lên Google Drive GVHD trước 23:59 `06/12`.
-  - **GitHub Issues còn mở (Sprint 6–8):** Sprint 6 (`8/10` Done, còn `#41` của Đức Huy và `#44` chờ chốt sau `#41` + upload Đợt 6) · Sprint 7 (`#45`, `#46`, `#47`) · Sprint 8 (`#48`, `#49`).
+  - **Mã nguồn:** Đã hợp nhất PR `#50`–`#57`; CI Backend `138/138` (`98,92%` lines), Frontend `147/147` (`93,77%` lines), Docker E2E PASS; checklist sau triển khai cloud (`#45`) đạt toàn bộ kiểm tra 3 vai trò.
+  - **Báo cáo định kỳ:** Đợt 1–6 (`27/09`, `11/10`, `25/10`, `08/11`, `22/11`, `06/12`) đã nộp.
+  - **GitHub Issues còn mở:** Sprint 6 (`#41` của Đức Huy & `#44` chờ chốt sau `#41`) · Sprint 7 (`#46` UAT/Docker dự phòng của Đức Huy, `#47` Slide/Video/HDSD & Đợt 7) · Sprint 8 (`#48`, `#49`).
 
 | Mốc hạn | Giai đoạn / Issue | Việc cần hoàn tất |
 | :---: | :--- | :--- |
-| **06/12** | Chốt Sprint 6 (`#41`, `#44`) | Đức Huy hoàn tất `#41` (E2E + bảng SQA), review chéo & nộp Báo cáo Đợt 6 (`Nhom05_20261206.pdf`) lên Drive `@uit.edu.vn`. |
-| **08/12** | Sprint 7 (`#45`) | Triển khai môi trường demo live trên **Vercel + Render + Supabase** và chạy checklist sau triển khai. |
-| **20/12** | Chốt Sprint 7 (`#46`, `#47`) | UAT/kịch bản dự phòng local, hoàn thiện Slide, Video, HDSD & nộp Báo cáo Đợt 7 (`Nhom05_20261220.pdf`). |
-| **26/12** | Kết thúc Sprint 8 (`#48`, `#49`) | Tự rà soát traceability, test hệ thống cuối, hoàn thiện Báo cáo cuối kỳ, đóng gói & nộp Đợt 8 (`Nhom05_20261226.pdf`). |
+| **13–20/12** | Hoàn tất Sprint 7 (`#41`, `#44`, `#46`, `#47`) | Đức Huy chốt `#41` + UAT/kịch bản dự phòng Docker (`#46`); Quốc Hướng hoàn thiện Slide, Video, HDSD & nộp Báo cáo Đợt 7 (`Nhom05_20261220.pdf`) trước 23:59 `20/12`. |
+| **26/12** | Kết thúc Sprint 8 (`#48`, `#49`) | Tự rà soát traceability, test hệ thống cuối, hoàn thiện Báo cáo cuối kỳ, đóng gói (`v1.0.0`) & nộp Đợt 8 (`Nhom05_20261226.pdf`). |
 
 ---
 
